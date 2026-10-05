@@ -1,4 +1,4 @@
-// @ts-nocheck
+import { runSimulation, calculateMortgagePayment } from './index.js';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
@@ -70,57 +70,37 @@ export function verify(f) {
   const frozenSchema = JSON.parse(readFileSync(new URL('../../schemas/frozen-property-case.schema.json', import.meta.url), 'utf8'));
   if (!f || schemaErrors(f,frozenSchema).length || f.schemaVersion !== SCHEMA_VERSION || f.engineVersion !== VERSION || f.inputHash !== hash(f.case) || !validate(f.case).analysisReady) throw Object.assign(new Error('Frozen input integrity/version invalid'), {code: 4});
 }
-export function mortgage(principal, annual, term) {
-  if (!principal) return 0;
-  const r = annual / 12;
-  return r === 0 ? principal / term : principal * r / -Math.expm1(-term * Math.log1p(r));
-}
-export function simulate(f, options = {}) {
+export function resolveEngineInput(f) {
   verify(f); const c = f.case;
-  const horizon = options.horizon ?? c.decision.holdingPeriodMonths;
-  const checkpoints = options.checkpoints ?? [c.decision.holdingPeriodMonths];
-  if (!Number.isInteger(horizon) || horizon < c.decision.holdingPeriodMonths || horizon > 1200 || !checkpoints.every(x => Number.isInteger(x) && x >= 0 && x <= horizon)) throw Object.assign(new Error('Invalid horizon or checkpoints'), {code: 5});
-  let balance = c.property.purchasePriceYen - c.financing.downPaymentYen;
-  const payment = mortgage(balance, c.financing.annualInterestRate, c.financing.termMonths);
-  const rate = c.financing.annualInterestRate / 12;
-  let buyPortfolio = c.assumptions.initialLiquidAssetsYen - c.financing.downPaymentYen - c.transaction.purchaseCostsYen;
-  let rentPortfolio = c.assumptions.initialLiquidAssetsYen - c.rent.initialCostsYen;
-  const factor = r => Math.exp(Math.log1p(r) / 12);
-  const pf = factor(c.assumptions.annualPropertyGrowthRate), inf = factor(c.assumptions.annualInvestmentReturnRate), rf = factor(c.rent.annualGrowthRate), of = factor(c.assumptions.annualOwnershipCostGrowthRate);
-  let price = c.property.purchasePriceYen, rent = c.rent.comparableRentMonthlyYen;
-  let costs = c.ownershipCosts.managementFeeMonthlyYen + c.ownershipCosts.repairReserveMonthlyYen + c.ownershipCosts.otherMonthlyYen + (c.ownershipCosts.annualPropertyTaxYen + c.ownershipCosts.annualInsuranceYen) / 12;
-  let cumulativeBuy = c.financing.downPaymentYen + c.transaction.purchaseCostsYen, cumulativeRent = c.rent.initialCostsYen, cumulativePrincipal = 0;
-  const series = [];
-  function row(month, cash = {}) {
-    const sellingCosts = price * c.transaction.saleCostRate + c.transaction.saleFixedCostsYen;
-    const saleProceeds = price - sellingCosts - balance;
-    const buyNetWorth = buyPortfolio + saleProceeds, rentNetWorth = rentPortfolio;
-    const r = {month, mortgageBalanceYen: balance, propertyValueYen: price, sellingCostsYen: sellingCosts, saleProceedsYen: saleProceeds, buyPortfolioYen: buyPortfolio, rentPortfolioYen: rentPortfolio, buyNetWorthYen: buyNetWorth, rentNetWorthYen: rentNetWorth, buyMinusRentYen: buyNetWorth - rentNetWorth, buyEconomicCostYen: cumulativeBuy - c.financing.downPaymentYen - cumulativePrincipal + sellingCosts, rentEconomicCostYen: cumulativeRent, ...cash};
-    if (Object.values(r).some(v => typeof v === 'number' && !Number.isFinite(v))) throw Object.assign(new Error('Non-finite simulation'), {code: 5});
-    series.push(r);
-  }
-  row(0, {buyHousingOutflowYen: 0, rentHousingOutflowYen: 0, mortgagePaymentYen: 0, interestYen: 0, principalYen: 0});
-  for (let m = 1; m <= horizon; m++) {
-    const interest = balance * rate;
-    const paid = balance > 0 ? m === c.financing.termMonths ? balance + interest : Math.min(payment, balance + interest) : 0;
-    const principal = paid - interest;
-    balance = Math.max(0, balance - principal);
-    if (m === c.financing.termMonths) balance = 0;
-    const buyOut = paid + costs, budget = Math.max(buyOut, rent);
-    buyPortfolio = buyPortfolio * inf + budget - buyOut;
-    rentPortfolio = rentPortfolio * inf + budget - rent;
-    price *= pf; cumulativeBuy += buyOut; cumulativeRent += rent; cumulativePrincipal += principal;
-    row(m, {buyHousingOutflowYen: buyOut, rentHousingOutflowYen: rent, mortgagePaymentYen: paid, interestYen: interest, principalYen: principal, sharedHousingBudgetYen: budget});
-    rent *= rf; costs *= of;
-  }
-  const ahead = r => r.buyMinusRentYen >= -0.01;
-  let firstCrossingMonth = null, transitions = 0;
-  for (let m = 1; m <= horizon; m++) { if (ahead(series[m]) !== ahead(series[m-1])) transitions++; if (firstCrossingMonth === null && !ahead(series[m-1]) && ahead(series[m])) firstCrossingMonth = m; }
-  let sustainedCrossingMonth = null;
-  if (ahead(series[horizon])) { sustainedCrossingMonth = horizon; while (sustainedCrossingMonth > 0 && ahead(series[sustainedCrossingMonth-1])) sustainedCrossingMonth--; }
-  const decision = series[c.decision.holdingPeriodMonths];
-  const leader = Math.abs(decision.buyMinusRentYen) <= 0.01 ? 'tie' : decision.buyMinusRentYen > 0 ? 'buy' : 'rent';
-  return {schemaVersion: SCHEMA_VERSION, engineVersion: VERSION, inputHash: f.inputHash, horizonMonths: horizon, mortgage: {initialPrincipalYen: c.property.purchasePriceYen - c.financing.downPaymentYen, scheduledMonthlyPaymentYen: payment}, leader, decision, breakEven: {alreadyAheadAtMonthZero: ahead(series[0]), firstCrossingMonth, sustainedCrossingMonth, transitions}, checkpoints: [...new Set(checkpoints)].map(m => series[m]), timeSeries: series, limitations: validate(c).warnings};
+  return {
+    purchasePriceYen: c.property.purchasePriceYen,
+    downPaymentYen: c.financing.downPaymentYen,
+    annualMortgageRate: c.financing.annualInterestRate,
+    mortgageTermMonths: c.financing.termMonths,
+    initialLiquidAssetsYen: c.assumptions.initialLiquidAssetsYen,
+    rentalInitialCostsYen: c.rent.initialCostsYen,
+    annualHousePriceGrowth: c.assumptions.annualPropertyGrowthRate,
+    annualAlternativeReturn: c.assumptions.annualInvestmentReturnRate,
+    annualRentGrowth: c.rent.annualGrowthRate,
+    annualOwnershipCostGrowth: c.assumptions.annualOwnershipCostGrowthRate,
+    comparableRentMonthlyYen: c.rent.comparableRentMonthlyYen,
+    managementFeeMonthlyYen: c.ownershipCosts.managementFeeMonthlyYen,
+    repairReserveMonthlyYen: c.ownershipCosts.repairReserveMonthlyYen,
+    maintenanceMonthlyYen: c.ownershipCosts.otherMonthlyYen,
+    propertyTaxMonthlyYen: c.ownershipCosts.annualPropertyTaxYen / 12,
+    insuranceMonthlyYen: c.ownershipCosts.annualInsuranceYen / 12,
+    holdingPeriodMonths: c.decision.holdingPeriodMonths,
+    purchaseCostRule: {mode: 'fixed_amount', amountYen: c.transaction.purchaseCostsYen},
+    sellingCostRule: {mode: 'combined', rate: c.transaction.saleCostRate, amountYen: c.transaction.saleFixedCostsYen}
+  };
+}
+export const mortgage = calculateMortgagePayment;
+export function simulate(f, options = {}) {
+  const input = resolveEngineInput(f);
+  try {
+    const result = runSimulation(input, {simulationHorizonMonths: options.horizon ?? input.holdingPeriodMonths, checkpointMonths: options.checkpoints ?? [input.holdingPeriodMonths]});
+    return {schemaVersion: SCHEMA_VERSION, engineVersion: VERSION, inputHash: f.inputHash, ...result, limitations: validate(f.case).warnings};
+  } catch (error) { throw Object.assign(error, {code: 5}); }
 }
 export function scenarios(f, definition, options = {}) {
   verify(f);

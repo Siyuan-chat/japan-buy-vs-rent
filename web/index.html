@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>住居选择 · 买房还是租房</title><link rel="stylesheet" href="/web/style.css"></head>
+<body>
+<header><a class="brand" href="/">住居选择<span>BUY / RENT</span></a><span class="local">本地计算 · 日本自住住宅</span></header>
+<main>
+<section class="intro"><p class="eyebrow">把假设放在桌面上</p><h1>买下来，还是继续租？</h1><p>比较同等初始资产下的住房支出与长期净资产。<br>选择你的持有期，看清现金流差额如何改变结果。</p></section>
+<div class="workspace">
+<section class="panel inputs"><div class="section-head"><h2>你的条件</h2><button type="button" id="example" class="secondary">载入合成示例</button></div><p id="case-kind" class="subtle">请输入自己的条件；未知项请先查明，已确认无支出的项填写 0。</p>
+<form id="calculator" novalidate><div id="fields"></div><div class="actions"><button type="submit" class="primary">比较买房与租房 <span>→</span></button><button id="clear" type="button" class="secondary">清空</button></div><p id="form-status" role="status" aria-live="polite"></p></form></section>
+<section class="output" aria-label="计算结果">
+<div id="empty" class="panel empty"><div class="empty-icon">↗</div><h2>让数字回答</h2><p>填入条件后，在这里查看持有期净资产、<br>月支出和两条路径的交叉时点。</p><button id="example-empty" class="secondary" type="button">先体验一个合成案例</button></div>
+<div id="results" hidden>
+<div class="panel verdict"><p class="eyebrow" id="result-period"></p><h2 id="leader"></h2><p id="difference"></p><p id="result-kind" class="subtle"></p><div class="metric-grid"><div><span>买房净资产</span><strong id="buy-worth"></strong></div><div><span>租房净资产</span><strong id="rent-worth"></strong></div></div></div>
+<div class="panel chart-panel"><div class="section-head"><h2>净资产随时间</h2><div class="legend"><span class="buy-dot">买房</span><span class="rent-dot">租房</span></div></div><p class="subtle">买房路径在每个月末假设出售，扣除卖出费用及剩余贷款。</p><svg id="chart" viewBox="0 0 680 300" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">买房与租房净资产曲线</title><desc id="chart-desc"></desc></svg><p id="break-even"></p><p id="sustained" class="subtle"></p></div>
+<div class="panel"><h2>支出与资产拆解</h2><div class="details-grid" id="details"></div></div>
+<div class="panel"><h2>检查点对比</h2><div class="table-wrap"><table><thead><tr><th>时间</th><th>买房净资产</th><th>租房净资产</th><th>买 − 租</th></tr></thead><tbody id="checkpoints"></tbody></table></div></div>
+<div class="panel export"><div><h2>保留这次比较</h2><p class="subtle">保存输入假设和完整月序列，便于复核。</p></div><div><button id="preview-json" type="button" class="secondary">查看 JSON</button> <button id="download" type="button" class="secondary">下载 JSON</button></div><div id="json-panel" hidden><label for="json-output">比较记录（可全选复制）</label><textarea id="json-output" readonly rows="12"></textarea><p class="subtle">若内置浏览器未下载文件，可在此复制记录，或在系统浏览器打开本地页面下载。</p></div></div>
+</div>
+<details class="panel assumptions" open><summary>这次比较怎样计算</summary><p>双方从相同可投资资产开始。每月用较高住房支出作为共同预算，支出较低的一方将差额投入投资账户；投资先获得当月收益，再加入月末投入。</p><p>采用固定利率、等额本息模型。税费与保险按月摊销。未包含税收优惠、资本利得税、投资税或浮动利率调整，也未检查收入能否承担共同预算。</p><p>房价变化与投资收益是你选择的情景假设。净资产较高的一方表示该模型下领先；仍需结合流动性、居住需求与房屋状况判断。</p></details>
+</section>
+</div>
+<footer>所有金额为日元，计算保留小数，展示四舍五入。输入只在当前页面使用，刷新后清空。</footer>
+</main><script type="module" src="/web/app.js"></script>
+</body></html>

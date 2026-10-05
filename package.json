@@ -3,6 +3,23 @@
   "version": "0.1.0-dev",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=20"},
-  "scripts": {"build": "node scripts/build.mjs", "test": "node --test tests/core.test.mjs"}
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "npm run build && node scripts/serve-web.mjs",
+    "start": "node scripts/serve-web.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "exports": {
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    }
+  }
 }

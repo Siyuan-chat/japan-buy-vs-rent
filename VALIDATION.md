@@ -1,22 +1,27 @@
-# Local candidate validation — 2026-10-05
+# Core engine candidate validation — 2026-10-05
 
-Candidate: 0.1.0-dev. Runtime engine: 0.1.0; schema: 1.
+Final candidate: local web form + pure typed core + structured input contract + Node compatibility adapter; engine 0.1.0/schema 1.
 
-Executed on this candidate:
-- `node scripts/build.mjs`: successful; runtime emitted from the same JavaScript-compatible TypeScript source.
-- `node --test tests/core.test.mjs`: 12 tests passed, 0 failed.
-- Bundled skill-creator `quick_validate.py` on repository root: `Skill is valid!`.
-- Local installation: `C:/Users/Siyuan_ye/.codex/skills/japan-buy-vs-rent` is a directory junction to this checkout; SKILL.md is readable through that link. Actual refreshed host discovery has not been observed.
+- `npm test`: strict TypeScript build and 27 tests passed, 0 failed.
+- Strict static checking ran within the final candidate build (`noEmitOnError: true`).
+- Six pre-refactor fixture snapshots cover months 0/1/12/60/120/240/420/421/480.
+  All numeric checkpoint fields remain within 0.01 JPY; leader and break-even match.
+- Pure export dependency graph checked for Node imports, filesystem/network/time/random calls.
+- CLI validate/freeze/analyze/scenario integration and original result schema still pass.
+- New math checks cover zero/tiny/high rates, final settlement, contribution symmetry,
+  investment timing, transaction rules, negative equity, repeated crossings, input validation,
+  deterministic/non-mutating execution and optional output flags.
+- Web contract checks cover unknown/null/string inputs, serializable field-level errors,
+  invalid options, dependent liquidity checks, unchanged safe/throwing results, and immutability.
 
-Code coverage exercised: legacy mortgage regression, zero-rate and cash branches, incomplete drafts, invalid costs/terms/liquidity, provenance/conflict guards, canonical reproducibility, tamper/version protection, buy/rent direction, no crossing, principal conservation, liquidation/net-worth identities, hand-computable equal case, result schema, shared-core scenarios, and CLI validate → freeze → analyze → scenario with overwrite protection and exit codes.
+Actual browser UI main-flow checks passed: missing fields, synthetic example, result changes,
+stale-result clearing, option errors/recovery, form reset, refresh clearing, JSON preview,
+desktop/mobile layout and console errors. See docs/web-tool.md for observations and screenshots.
+Physical JSON download is NOT_VERIFIED: the in-app browser did not emit a download event.
+Independent financial review and Agent behavioral evals remain NOT_RUN. No public release.
+The Node evidence adapter is JavaScript; all financial core modules use strict TypeScript.
+Financial timing/exclusions remain in references/financial-model.md; API and contract
+reconciliation are in docs/core-engine.md. The supplied original spec is unchanged.
 
-These are implementation tests and local static checks, not independent acceptance of the financial model or agent behavior.
-
-Pending v1 gates:
-- Execute trigger, workflow and adversarial cases in `evals/cases.json`; currently NOT_RUN.
-- Validate real host URL/image/PDF extraction and user-resolution workflows.
-- Independently review the initial financial semantics, especially tax exclusions and shared monthly budget, before claiming decision-model acceptance.
-- Replace disabled TypeScript checking with typed source and a real compilation/check pipeline if retaining the proposed TypeScript development requirement.
-- Select a distribution license and validate public release packaging before any release. No public release or remote synchronization is authorized here.
-
-The supplied specification is preserved unchanged in `docs/original-spec-v1.txt`. The model's newly specified timing and exclusions are in `references/financial-model.md`. No market prices, Japanese tax rates, or investment return defaults were invented.
+Skill format validation and local junction installation were observed on the earlier candidate;
+they were not rerun for this engine-only change. Host extraction/eval gates remain pending.

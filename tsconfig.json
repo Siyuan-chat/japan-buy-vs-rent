@@ -1,4 +1,15 @@
 {
-  "compilerOptions": {"target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext", "noEmit": true},
-  "include": ["src/**/*.ts"]
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "declaration": true,
+    "outDir": "dist/core",
+    "rootDir": "src/core",
+    "noEmitOnError": true
+  },
+  "include": [
+    "src/core/**/*.ts"
+  ]
 }
