@@ -1,0 +1,6 @@
+interface:
+  display_name: "Japan Buy vs Rent"
+  short_description: "日本自住房买租比较：证据、现金流、净资产与敏感性分析"
+  default_prompt: "使用 $japan-buy-vs-rent 分析这套日本自住房的买租选择。"
+policy:
+  allow_implicit_invocation: true

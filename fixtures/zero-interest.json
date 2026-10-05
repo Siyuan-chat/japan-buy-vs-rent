@@ -1,0 +1,159 @@
+{
+  "property": {
+    "purchasePriceYen": 64000000
+  },
+  "financing": {
+    "downPaymentYen": 0,
+    "annualInterestRate": 0,
+    "termMonths": 420
+  },
+  "ownershipCosts": {
+    "managementFeeMonthlyYen": 15000,
+    "repairReserveMonthlyYen": 15000,
+    "annualPropertyTaxYen": 120000,
+    "annualInsuranceYen": 12000,
+    "otherMonthlyYen": 0
+  },
+  "rent": {
+    "comparableRentMonthlyYen": 200000,
+    "initialCostsYen": 400000,
+    "annualGrowthRate": 0
+  },
+  "transaction": {
+    "purchaseCostsYen": 2000000,
+    "saleCostRate": 0.03,
+    "saleFixedCostsYen": 100000
+  },
+  "assumptions": {
+    "annualPropertyGrowthRate": 0,
+    "annualInvestmentReturnRate": 0.03,
+    "annualOwnershipCostGrowthRate": 0,
+    "initialLiquidAssetsYen": 10000000
+  },
+  "decision": {
+    "holdingPeriodMonths": 120
+  },
+  "sources": [],
+  "evidence": [
+    {
+      "field": "/property/purchasePriceYen",
+      "value": 64000000,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/financing/downPaymentYen",
+      "value": 0,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/financing/annualInterestRate",
+      "value": 0,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/financing/termMonths",
+      "value": 420,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/ownershipCosts/managementFeeMonthlyYen",
+      "value": 15000,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/ownershipCosts/repairReserveMonthlyYen",
+      "value": 15000,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/ownershipCosts/annualPropertyTaxYen",
+      "value": 120000,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/ownershipCosts/annualInsuranceYen",
+      "value": 12000,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/ownershipCosts/otherMonthlyYen",
+      "value": 0,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/rent/comparableRentMonthlyYen",
+      "value": 200000,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/rent/initialCostsYen",
+      "value": 400000,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/rent/annualGrowthRate",
+      "value": 0,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/transaction/purchaseCostsYen",
+      "value": 2000000,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/transaction/saleCostRate",
+      "value": 0.03,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/transaction/saleFixedCostsYen",
+      "value": 100000,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/assumptions/annualPropertyGrowthRate",
+      "value": 0,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/assumptions/annualInvestmentReturnRate",
+      "value": 0.03,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/assumptions/annualOwnershipCostGrowthRate",
+      "value": 0,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/assumptions/initialLiquidAssetsYen",
+      "value": 10000000,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    },
+    {
+      "field": "/decision/holdingPeriodMonths",
+      "value": 120,
+      "category": "ASSUMPTION",
+      "note": "Synthetic engineering fixture, not market evidence or personal advice."
+    }
+  ]
+}

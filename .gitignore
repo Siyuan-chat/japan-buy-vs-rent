@@ -1,0 +1,6 @@
+node_modules/
+case.frozen.json
+result.json
+scenarios.json
+artifacts/
+*.log

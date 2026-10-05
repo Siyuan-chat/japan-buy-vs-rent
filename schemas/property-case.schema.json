@@ -1,0 +1,335 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "purchasePriceYen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000000,
+          "exclusiveMinimum": 0
+        },
+        "exclusiveAreaSqm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000000,
+          "exclusiveMinimum": 0
+        },
+        "stationName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "walkMinutes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1
+        },
+        "builtYear": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1800,
+          "maximum": 2200
+        },
+        "structure": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "financing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "downPaymentYen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000000
+        },
+        "annualInterestRate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "termMonths": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1200
+        }
+      }
+    },
+    "ownershipCosts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "managementFeeMonthlyYen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000000
+        },
+        "repairReserveMonthlyYen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000000
+        },
+        "annualPropertyTaxYen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000000
+        },
+        "annualInsuranceYen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000000
+        },
+        "otherMonthlyYen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000000
+        }
+      }
+    },
+    "rent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "comparableRentMonthlyYen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000000
+        },
+        "initialCostsYen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000000
+        },
+        "annualGrowthRate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "transaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "purchaseCostsYen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000000
+        },
+        "saleCostRate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "saleFixedCostsYen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000000
+        }
+      }
+    },
+    "assumptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "annualPropertyGrowthRate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": -1,
+          "maximum": 1
+        },
+        "annualInvestmentReturnRate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": -1,
+          "maximum": 1
+        },
+        "annualOwnershipCostGrowthRate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": -1,
+          "maximum": 1
+        },
+        "initialLiquidAssetsYen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000000
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "holdingPeriodMonths": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1200
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "url",
+              "pdf",
+              "image",
+              "text",
+              "user"
+            ],
+            "type": "string"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accessedAt": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "locator",
+          "accessedAt"
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "boolean",
+              "null"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "FACT",
+              "USER INPUT",
+              "ESTIMATE",
+              "ASSUMPTION"
+            ]
+          },
+          "sourceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "conflict": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "field",
+          "value",
+          "category",
+          "note"
+        ]
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Draft PropertyCase v1"
+}

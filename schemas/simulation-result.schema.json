@@ -1,0 +1,346 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1",
+      "type": "string"
+    },
+    "engineVersion": {
+      "const": "0.1.0",
+      "type": "string"
+    },
+    "inputHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "horizonMonths": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mortgage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "initialPrincipalYen": {
+          "type": "number",
+          "minimum": 0
+        },
+        "scheduledMonthlyPaymentYen": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "initialPrincipalYen",
+        "scheduledMonthlyPaymentYen"
+      ]
+    },
+    "leader": {
+      "type": "string",
+      "enum": [
+        "buy",
+        "rent",
+        "tie"
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "month": {
+          "type": "number"
+        },
+        "mortgageBalanceYen": {
+          "type": "number"
+        },
+        "propertyValueYen": {
+          "type": "number"
+        },
+        "sellingCostsYen": {
+          "type": "number"
+        },
+        "saleProceedsYen": {
+          "type": "number"
+        },
+        "buyPortfolioYen": {
+          "type": "number"
+        },
+        "rentPortfolioYen": {
+          "type": "number"
+        },
+        "buyNetWorthYen": {
+          "type": "number"
+        },
+        "rentNetWorthYen": {
+          "type": "number"
+        },
+        "buyMinusRentYen": {
+          "type": "number"
+        },
+        "buyEconomicCostYen": {
+          "type": "number"
+        },
+        "rentEconomicCostYen": {
+          "type": "number"
+        },
+        "buyHousingOutflowYen": {
+          "type": "number"
+        },
+        "rentHousingOutflowYen": {
+          "type": "number"
+        },
+        "mortgagePaymentYen": {
+          "type": "number"
+        },
+        "interestYen": {
+          "type": "number"
+        },
+        "principalYen": {
+          "type": "number"
+        },
+        "sharedHousingBudgetYen": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "month",
+        "mortgageBalanceYen",
+        "propertyValueYen",
+        "sellingCostsYen",
+        "saleProceedsYen",
+        "buyPortfolioYen",
+        "rentPortfolioYen",
+        "buyNetWorthYen",
+        "rentNetWorthYen",
+        "buyMinusRentYen",
+        "buyEconomicCostYen",
+        "rentEconomicCostYen",
+        "buyHousingOutflowYen",
+        "rentHousingOutflowYen",
+        "mortgagePaymentYen",
+        "interestYen",
+        "principalYen"
+      ]
+    },
+    "breakEven": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "alreadyAheadAtMonthZero": {
+          "type": "boolean"
+        },
+        "firstCrossingMonth": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sustainedCrossingMonth": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "transitions": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "alreadyAheadAtMonthZero",
+        "firstCrossingMonth",
+        "sustainedCrossingMonth",
+        "transitions"
+      ]
+    },
+    "checkpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "month": {
+            "type": "number"
+          },
+          "mortgageBalanceYen": {
+            "type": "number"
+          },
+          "propertyValueYen": {
+            "type": "number"
+          },
+          "sellingCostsYen": {
+            "type": "number"
+          },
+          "saleProceedsYen": {
+            "type": "number"
+          },
+          "buyPortfolioYen": {
+            "type": "number"
+          },
+          "rentPortfolioYen": {
+            "type": "number"
+          },
+          "buyNetWorthYen": {
+            "type": "number"
+          },
+          "rentNetWorthYen": {
+            "type": "number"
+          },
+          "buyMinusRentYen": {
+            "type": "number"
+          },
+          "buyEconomicCostYen": {
+            "type": "number"
+          },
+          "rentEconomicCostYen": {
+            "type": "number"
+          },
+          "buyHousingOutflowYen": {
+            "type": "number"
+          },
+          "rentHousingOutflowYen": {
+            "type": "number"
+          },
+          "mortgagePaymentYen": {
+            "type": "number"
+          },
+          "interestYen": {
+            "type": "number"
+          },
+          "principalYen": {
+            "type": "number"
+          },
+          "sharedHousingBudgetYen": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "month",
+          "mortgageBalanceYen",
+          "propertyValueYen",
+          "sellingCostsYen",
+          "saleProceedsYen",
+          "buyPortfolioYen",
+          "rentPortfolioYen",
+          "buyNetWorthYen",
+          "rentNetWorthYen",
+          "buyMinusRentYen",
+          "buyEconomicCostYen",
+          "rentEconomicCostYen",
+          "buyHousingOutflowYen",
+          "rentHousingOutflowYen",
+          "mortgagePaymentYen",
+          "interestYen",
+          "principalYen"
+        ]
+      }
+    },
+    "timeSeries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "month": {
+            "type": "number"
+          },
+          "mortgageBalanceYen": {
+            "type": "number"
+          },
+          "propertyValueYen": {
+            "type": "number"
+          },
+          "sellingCostsYen": {
+            "type": "number"
+          },
+          "saleProceedsYen": {
+            "type": "number"
+          },
+          "buyPortfolioYen": {
+            "type": "number"
+          },
+          "rentPortfolioYen": {
+            "type": "number"
+          },
+          "buyNetWorthYen": {
+            "type": "number"
+          },
+          "rentNetWorthYen": {
+            "type": "number"
+          },
+          "buyMinusRentYen": {
+            "type": "number"
+          },
+          "buyEconomicCostYen": {
+            "type": "number"
+          },
+          "rentEconomicCostYen": {
+            "type": "number"
+          },
+          "buyHousingOutflowYen": {
+            "type": "number"
+          },
+          "rentHousingOutflowYen": {
+            "type": "number"
+          },
+          "mortgagePaymentYen": {
+            "type": "number"
+          },
+          "interestYen": {
+            "type": "number"
+          },
+          "principalYen": {
+            "type": "number"
+          },
+          "sharedHousingBudgetYen": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "month",
+          "mortgageBalanceYen",
+          "propertyValueYen",
+          "sellingCostsYen",
+          "saleProceedsYen",
+          "buyPortfolioYen",
+          "rentPortfolioYen",
+          "buyNetWorthYen",
+          "rentNetWorthYen",
+          "buyMinusRentYen",
+          "buyEconomicCostYen",
+          "rentEconomicCostYen",
+          "buyHousingOutflowYen",
+          "rentHousingOutflowYen",
+          "mortgagePaymentYen",
+          "interestYen",
+          "principalYen"
+        ]
+      },
+      "minItems": 2
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "engineVersion",
+    "inputHash",
+    "horizonMonths",
+    "mortgage",
+    "leader",
+    "decision",
+    "breakEven",
+    "checkpoints",
+    "timeSeries",
+    "limitations"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
