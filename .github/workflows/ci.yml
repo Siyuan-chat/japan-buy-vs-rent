@@ -1,0 +1,30 @@
+name: Deterministic core CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['22', '24']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - name: Install exact locked dependencies
+        run: npm ci
+      - name: Test deterministic core and web contracts
+        run: npm test
+      - name: Typecheck public interfaces
+        run: npm run typecheck
