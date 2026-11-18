@@ -51,7 +51,10 @@ function render(result){
   $('result-kind').textContent=origin==='manual'?'手动输入情景 · 尚未核验证据':origin==='synthetic'?'合成示例结果 · 非真实房源分析':'基于合成示例修改的情景 · 非真实房源分析';
   $('buy-worth').textContent=yen(r.buyNetWorthYen);$('rent-worth').textContent=yen(r.rentNetWorthYen);
   const b=result.breakEven;
-  $('break-even').textContent=b.alreadyAheadAtMonthZero?'起始时买房路径已达到或超过租房路径。':b.firstCrossingMonth===null?`截至 ${duration(result.horizonMonths)} 未出现买房净资产由负差额转为非负的交叉。`:`首次由租房领先转为买房不低于租房：${duration(b.firstCrossingMonth)}。`;
+  const initial=b.alreadyAheadAtMonthZero?'起始时买房路径已达到或超过租房路径。 ':'';
+  const crossing=b.firstCrossingMonth===null?`截至 ${duration(result.horizonMonths)} 未出现后续由租房领先转为买房不低于租房的交叉。`:`首次由租房领先转为买房不低于租房：${duration(b.firstCrossingMonth)}。`;
+  const reversals=b.transitions>1?` 期间两条路径的相对领先状态切换 ${b.transitions} 次，首次交叉不代表此后一直领先。`:'';
+  $('break-even').textContent=initial+crossing+reversals;
   $('sustained').textContent=b.sustainedCrossingMonth===null?'在模拟终点，买房路径没有持续领先。':`从 ${duration(b.sustainedCrossingMonth)} 起直到模拟终点，买房净资产持续不低于租房；此后不作外推。`;
   const first=result.timeSeries[1];
   const items=[['房贷月供（合同计划值）',result.mortgage.scheduledMonthlyPaymentYen],['第 1 月买房总支出',first.buyHousingOutflowYen],['第 1 月租房支出',first.rentHousingOutflowYen],['第 1 月共同住房预算',first.sharedHousingBudgetYen],['持有期末房屋价值',r.propertyValueYen],['持有期末剩余贷款',r.mortgageBalanceYen],['持有期末出售净所得',r.saleProceedsYen],['持有期末买方投资账户',r.buyPortfolioYen]];

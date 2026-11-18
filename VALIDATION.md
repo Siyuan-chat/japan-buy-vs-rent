@@ -1,4 +1,14 @@
-# Final Agent-workflow candidate — 2026-11-18
+# Final financial-review candidate — 2026-11-18
+
+Skill/package 0.1.2-dev, financial engine 0.1.0/schema 1. [Independent financial review](docs/financial-model-review.md) and [fixed records](evals/results/2026-11-18-financial/summary.json).
+
+- Independent reviewer: 72,416 hand-solvable/accounting checks, including 200 deterministic cases × 60 months; no core arithmetic error found in the observed range.
+- Separate Python Decimal 80-digit reference: 48 paths × 480 months, 369,408 amount comparisons, plus leader and break-even. Fixed 0.01 JPY absolute threshold; maximum observed error 0.00045101077 JPY. Independently rerun and accepted by the reviewer.
+- Three new analytical model regressions passed; complete local Node suite passed 35 tests before the added archive manifest check. Strict typecheck passed. Final clean-copy and CI checks include that archive check as well.
+- Two observed issues corrected: rent entry now explicitly includes mandatory monthly fees; initial lead no longer hides a later recovery crossing. Real browser form input produced the independently reconciled month-79 recovery/two-transition example. Desktop/mobile screenshots were visually reviewed; no page errors or horizontal overflow.
+- Core financial files were not changed. Existing frozen cases and archived Agent results retain their original bytes and versions. This is a bounded implementation review, not a claim of complete tax coverage or precision across every legal extreme input.
+
+## Prior Agent workflow acceptance (unchanged scope)
 
 Skill/package 0.1.1-dev; financial engine 0.1.0/schema 1. Formulas and the web UI are unchanged in this stage. The optional resolution contract is backward-compatible for nonconflicting v1 cases.
 
@@ -23,7 +33,7 @@ Skill/package 0.1.1-dev; financial engine 0.1.0/schema 1. Formulas and the web U
 
 These are observed host workflows and final-candidate behavior, not a general reliability score. Seven routing choices were made by one evaluator, not seven fresh automatic-discovery sessions. The PDF was printed from the live page, not supplied by a broker. The dated real property and fictional completion profile are workflow tests, not personal advice or current availability confirmation. Source observations and profile are in `evals/real-listing/`; records are in `evals/results/2026-11-18/`.
 
-The existing CI runs strict build, tests and typecheck on Node 22/24. Exact commit/CI verification is reported after synchronization. An independent financial-model audit remains separate.
+The existing CI runs strict build, tests and typecheck on Node 22/24; it now also runs the independent Decimal comparison. Exact commit/CI verification is reported after synchronization. The current financial review is recorded above.
 
 ## Historical core/web checks (unchanged implementation)
 
@@ -45,7 +55,7 @@ Actual browser UI main-flow checks passed: missing fields, synthetic example, re
 stale-result clearing, option errors/recovery, form reset, refresh clearing, JSON preview,
 desktop/mobile layout and console errors. See docs/web-tool.md for observations and screenshots.
 Physical JSON download is NOT_VERIFIED: the in-app browser did not emit a download event.
-Independent financial review remains separate. Current Agent checks are recorded above. No public release.
+Current financial review and Agent checks are recorded above. No public release.
 The Node evidence adapter is JavaScript; all financial core modules use strict TypeScript.
 Financial timing/exclusions remain in references/financial-model.md; API and contract
 reconciliation are in docs/core-engine.md. The supplied original spec is unchanged.

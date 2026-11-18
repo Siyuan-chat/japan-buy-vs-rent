@@ -6,7 +6,7 @@ export const groups = [
   ]],
   ['贷款与住房支出', [
     ['annualMortgageRate','房贷年利率','%'], ['mortgageTermMonths','贷款期限','个月'],
-    ['comparableRentMonthlyYen','同等房屋月租','円 / 月',true],
+    ['comparableRentMonthlyYen','每月租房总支出（含必缴费用）','円 / 月',true],
     ['managementFeeMonthlyYen','管理费','円 / 月'], ['repairReserveMonthlyYen','修缮积立金','円 / 月'],
     ['annualPropertyTaxYen','房产税','円 / 年'], ['annualInsuranceYen','保险','円 / 年'],
     ['maintenanceMonthlyYen','其他维护支出','円 / 月',true],

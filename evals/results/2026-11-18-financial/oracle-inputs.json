@@ -1,0 +1,1860 @@
+[
+  {
+    "name": "cash-rent-savings",
+    "input": {
+      "purchasePriceYen": 64000000,
+      "downPaymentYen": 64000000,
+      "annualMortgageRate": 0.015,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 100000000,
+      "rentalInitialCostsYen": 600000,
+      "annualHousePriceGrowth": 0,
+      "annualAlternativeReturn": 0,
+      "annualRentGrowth": 0.01,
+      "annualOwnershipCostGrowth": 0.01,
+      "comparableRentMonthlyYen": 220000,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "fixed_amount",
+        "amountYen": 3000000
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.033,
+        "amountYen": 100000
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "cash-opportunity-cost",
+    "input": {
+      "purchasePriceYen": 64000000,
+      "downPaymentYen": 64000000,
+      "annualMortgageRate": 0.015,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 100000000,
+      "rentalInitialCostsYen": 600000,
+      "annualHousePriceGrowth": 0,
+      "annualAlternativeReturn": 0.1,
+      "annualRentGrowth": 0.01,
+      "annualOwnershipCostGrowth": 0.01,
+      "comparableRentMonthlyYen": 220000,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "fixed_amount",
+        "amountYen": 3000000
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.033,
+        "amountYen": 100000
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "zero-mortgage-rate",
+    "input": {
+      "purchasePriceYen": 64000000,
+      "downPaymentYen": 12000000,
+      "annualMortgageRate": 0,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 30000000,
+      "rentalInitialCostsYen": 600000,
+      "annualHousePriceGrowth": 0,
+      "annualAlternativeReturn": 0.03,
+      "annualRentGrowth": 0.01,
+      "annualOwnershipCostGrowth": 0.01,
+      "comparableRentMonthlyYen": 220000,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "fixed_amount",
+        "amountYen": 3000000
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.033,
+        "amountYen": 100000
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "tiny-mortgage-rate",
+    "input": {
+      "purchasePriceYen": 64000000,
+      "downPaymentYen": 12000000,
+      "annualMortgageRate": 1e-12,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 30000000,
+      "rentalInitialCostsYen": 600000,
+      "annualHousePriceGrowth": 0,
+      "annualAlternativeReturn": 0.03,
+      "annualRentGrowth": 0.01,
+      "annualOwnershipCostGrowth": 0.01,
+      "comparableRentMonthlyYen": 220000,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "fixed_amount",
+        "amountYen": 3000000
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.033,
+        "amountYen": 100000
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "payoff-contribution-reversal",
+    "input": {
+      "purchasePriceYen": 64000000,
+      "downPaymentYen": 12000000,
+      "annualMortgageRate": 0.015,
+      "mortgageTermMonths": 12,
+      "initialLiquidAssetsYen": 30000000,
+      "rentalInitialCostsYen": 600000,
+      "annualHousePriceGrowth": 0,
+      "annualAlternativeReturn": 0.03,
+      "annualRentGrowth": 0.01,
+      "annualOwnershipCostGrowth": 0.01,
+      "comparableRentMonthlyYen": 220000,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "fixed_amount",
+        "amountYen": 3000000
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.033,
+        "amountYen": 100000
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "negative-return",
+    "input": {
+      "purchasePriceYen": 64000000,
+      "downPaymentYen": 12000000,
+      "annualMortgageRate": 0.015,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 30000000,
+      "rentalInitialCostsYen": 600000,
+      "annualHousePriceGrowth": 0,
+      "annualAlternativeReturn": -0.15,
+      "annualRentGrowth": 0.01,
+      "annualOwnershipCostGrowth": 0.01,
+      "comparableRentMonthlyYen": 220000,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "fixed_amount",
+        "amountYen": 3000000
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.033,
+        "amountYen": 100000
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "negative-equity",
+    "input": {
+      "purchasePriceYen": 64000000,
+      "downPaymentYen": 0,
+      "annualMortgageRate": 0.015,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 30000000,
+      "rentalInitialCostsYen": 600000,
+      "annualHousePriceGrowth": -0.08,
+      "annualAlternativeReturn": 0.03,
+      "annualRentGrowth": 0.01,
+      "annualOwnershipCostGrowth": 0.01,
+      "comparableRentMonthlyYen": 220000,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "fixed_amount",
+        "amountYen": 3000000
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.1,
+        "amountYen": 10000000
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "already-ahead",
+    "input": {
+      "purchasePriceYen": 64000000,
+      "downPaymentYen": 12000000,
+      "annualMortgageRate": 0.015,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 30000000,
+      "rentalInitialCostsYen": 12000000,
+      "annualHousePriceGrowth": 0,
+      "annualAlternativeReturn": 0.03,
+      "annualRentGrowth": 0.01,
+      "annualOwnershipCostGrowth": 0.01,
+      "comparableRentMonthlyYen": 220000,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "fixed_amount",
+        "amountYen": 0
+      },
+      "sellingCostRule": {
+        "mode": "fixed_amount",
+        "amountYen": 0
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "sale-cost-100-percent",
+    "input": {
+      "purchasePriceYen": 64000000,
+      "downPaymentYen": 12000000,
+      "annualMortgageRate": 0.015,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 30000000,
+      "rentalInitialCostsYen": 600000,
+      "annualHousePriceGrowth": 0,
+      "annualAlternativeReturn": 0.03,
+      "annualRentGrowth": 0.01,
+      "annualOwnershipCostGrowth": 0.01,
+      "comparableRentMonthlyYen": 220000,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "fixed_amount",
+        "amountYen": 3000000
+      },
+      "sellingCostRule": {
+        "mode": "percentage",
+        "rate": 1
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "zero-rent",
+    "input": {
+      "purchasePriceYen": 64000000,
+      "downPaymentYen": 12000000,
+      "annualMortgageRate": 0.015,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 30000000,
+      "rentalInitialCostsYen": 600000,
+      "annualHousePriceGrowth": 0,
+      "annualAlternativeReturn": 0.03,
+      "annualRentGrowth": 0.01,
+      "annualOwnershipCostGrowth": 0.01,
+      "comparableRentMonthlyYen": 0,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "fixed_amount",
+        "amountYen": 3000000
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.033,
+        "amountYen": 100000
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "one-month-loan",
+    "input": {
+      "purchasePriceYen": 64000000,
+      "downPaymentYen": 12000000,
+      "annualMortgageRate": 0.015,
+      "mortgageTermMonths": 1,
+      "initialLiquidAssetsYen": 30000000,
+      "rentalInitialCostsYen": 600000,
+      "annualHousePriceGrowth": 0,
+      "annualAlternativeReturn": 0.03,
+      "annualRentGrowth": 0.01,
+      "annualOwnershipCostGrowth": 0.01,
+      "comparableRentMonthlyYen": 220000,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "fixed_amount",
+        "amountYen": 3000000
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.033,
+        "amountYen": 100000
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "maximum-loan-term",
+    "input": {
+      "purchasePriceYen": 64000000,
+      "downPaymentYen": 12000000,
+      "annualMortgageRate": 0.015,
+      "mortgageTermMonths": 1200,
+      "initialLiquidAssetsYen": 30000000,
+      "rentalInitialCostsYen": 600000,
+      "annualHousePriceGrowth": 0,
+      "annualAlternativeReturn": 0.03,
+      "annualRentGrowth": 0.01,
+      "annualOwnershipCostGrowth": 0.01,
+      "comparableRentMonthlyYen": 220000,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 480,
+      "purchaseCostRule": {
+        "mode": "fixed_amount",
+        "amountYen": 3000000
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.033,
+        "amountYen": 100000
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        480
+      ]
+    }
+  },
+  {
+    "name": "seeded-0",
+    "input": {
+      "purchasePriceYen": 137375257,
+      "downPaymentYen": 68721397,
+      "annualMortgageRate": 0.06611261850222945,
+      "mortgageTermMonths": 12,
+      "initialLiquidAssetsYen": 147375257,
+      "rentalInitialCostsYen": 1129946,
+      "annualHousePriceGrowth": -0.016535366708412765,
+      "annualAlternativeReturn": 0.10132229497656225,
+      "annualRentGrowth": -0.00861757670994848,
+      "annualOwnershipCostGrowth": 0.010242459480650723,
+      "comparableRentMonthlyYen": 425033,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 12,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 645598,
+        "rate": 0.019126159728039056
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.04110433736350388,
+        "amountYen": 179067
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        12
+      ]
+    }
+  },
+  {
+    "name": "seeded-1",
+    "input": {
+      "purchasePriceYen": 181456497,
+      "downPaymentYen": 112341650,
+      "annualMortgageRate": 0.054790353812277315,
+      "mortgageTermMonths": 60,
+      "initialLiquidAssetsYen": 191456497,
+      "rentalInitialCostsYen": 314120,
+      "annualHousePriceGrowth": 0.05066977869719267,
+      "annualAlternativeReturn": 0.007142626710701735,
+      "annualRentGrowth": -0.013545669307932258,
+      "annualOwnershipCostGrowth": 0.032466077024582776,
+      "comparableRentMonthlyYen": 127964,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 60,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 258046,
+        "rate": 0.027557247518561784
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.0028218515333719553,
+        "amountYen": 84539
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        60
+      ]
+    }
+  },
+  {
+    "name": "seeded-2",
+    "input": {
+      "purchasePriceYen": 140016280,
+      "downPaymentYen": 13407571,
+      "annualMortgageRate": 0.009831881616264582,
+      "mortgageTermMonths": 180,
+      "initialLiquidAssetsYen": 150016280,
+      "rentalInitialCostsYen": 1790818,
+      "annualHousePriceGrowth": 0.004692703457549214,
+      "annualAlternativeReturn": 0.018188542309217157,
+      "annualRentGrowth": 0.02751897824462503,
+      "annualOwnershipCostGrowth": 0.026188927376642825,
+      "comparableRentMonthlyYen": 375305,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 526270,
+        "rate": 0.019078170720022172
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.03474464500322938,
+        "amountYen": 840547
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "seeded-3",
+    "input": {
+      "purchasePriceYen": 85398100,
+      "downPaymentYen": 5694361,
+      "annualMortgageRate": 0.06224481575191021,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 95398100,
+      "rentalInitialCostsYen": 1770622,
+      "annualHousePriceGrowth": 0.018804549369961024,
+      "annualAlternativeReturn": 0.01858523889211938,
+      "annualRentGrowth": -0.02792915962636471,
+      "annualOwnershipCostGrowth": 0.033114169712644075,
+      "comparableRentMonthlyYen": 276299,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 240,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 804060,
+        "rate": 0.016067470302805305
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.0232360964990221,
+        "amountYen": 506568
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        240
+      ]
+    }
+  },
+  {
+    "name": "seeded-4",
+    "input": {
+      "purchasePriceYen": 100654098,
+      "downPaymentYen": 65381423,
+      "annualMortgageRate": 0.05010830445215106,
+      "mortgageTermMonths": 600,
+      "initialLiquidAssetsYen": 110654098,
+      "rentalInitialCostsYen": 1608841,
+      "annualHousePriceGrowth": 0.00864004167728126,
+      "annualAlternativeReturn": -0.027873708335682746,
+      "annualRentGrowth": 0.020417097439058125,
+      "annualOwnershipCostGrowth": 0.02773235549684614,
+      "comparableRentMonthlyYen": 147531,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 480,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 275796,
+        "rate": 0.026959477274212988
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.03602472676429898,
+        "amountYen": 402414
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        480
+      ]
+    }
+  },
+  {
+    "name": "seeded-5",
+    "input": {
+      "purchasePriceYen": 171926846,
+      "downPaymentYen": 89267993,
+      "annualMortgageRate": 0.018066433779895304,
+      "mortgageTermMonths": 12,
+      "initialLiquidAssetsYen": 181926846,
+      "rentalInitialCostsYen": 1239322,
+      "annualHousePriceGrowth": -0.02951819725334644,
+      "annualAlternativeReturn": 0.04380628781626001,
+      "annualRentGrowth": 0.018655022447928785,
+      "annualOwnershipCostGrowth": 0.046170180861372506,
+      "comparableRentMonthlyYen": 338915,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 12,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 37797,
+        "rate": 0.011655399356968701
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.00724244030425325,
+        "amountYen": 695016
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        12
+      ]
+    }
+  },
+  {
+    "name": "seeded-6",
+    "input": {
+      "purchasePriceYen": 188251019,
+      "downPaymentYen": 26261216,
+      "annualMortgageRate": 0.07897985326126218,
+      "mortgageTermMonths": 60,
+      "initialLiquidAssetsYen": 198251019,
+      "rentalInitialCostsYen": 978378,
+      "annualHousePriceGrowth": 0.057327821189537644,
+      "annualAlternativeReturn": 0.004867089861072601,
+      "annualRentGrowth": -0.02873552088160068,
+      "annualOwnershipCostGrowth": 0.026057193335145713,
+      "comparableRentMonthlyYen": 153856,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 60,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 692580,
+        "rate": 0.059096823649015286
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.01922081089578569,
+        "amountYen": 641194
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        60
+      ]
+    }
+  },
+  {
+    "name": "seeded-7",
+    "input": {
+      "purchasePriceYen": 180057303,
+      "downPaymentYen": 132951109,
+      "annualMortgageRate": 0.06357539117336274,
+      "mortgageTermMonths": 180,
+      "initialLiquidAssetsYen": 190057303,
+      "rentalInitialCostsYen": 1171956,
+      "annualHousePriceGrowth": -0.049572185967117544,
+      "annualAlternativeReturn": 0.08685155050596222,
+      "annualRentGrowth": 0.025006453078240155,
+      "annualOwnershipCostGrowth": 0.04206178005551919,
+      "comparableRentMonthlyYen": 466252,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 238636,
+        "rate": 0.013749920558184386
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.03074419283075258,
+        "amountYen": 787500
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "seeded-8",
+    "input": {
+      "purchasePriceYen": 183683876,
+      "downPaymentYen": 22076984,
+      "annualMortgageRate": 0.04268373211845756,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 193683876,
+      "rentalInitialCostsYen": 1952247,
+      "annualHousePriceGrowth": 0.047957831611856815,
+      "annualAlternativeReturn": 0.07748985338956117,
+      "annualRentGrowth": 0.013449382097460329,
+      "annualOwnershipCostGrowth": 0.030749877938069405,
+      "comparableRentMonthlyYen": 71404,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 240,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 820961,
+        "rate": 0.02666369625600055
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.01823948386590928,
+        "amountYen": 773706
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        240
+      ]
+    }
+  },
+  {
+    "name": "seeded-9",
+    "input": {
+      "purchasePriceYen": 66522377,
+      "downPaymentYen": 24384496,
+      "annualMortgageRate": 0.021966813988983633,
+      "mortgageTermMonths": 600,
+      "initialLiquidAssetsYen": 76522377,
+      "rentalInitialCostsYen": 248511,
+      "annualHousePriceGrowth": 0.04164536867290735,
+      "annualAlternativeReturn": 0.01202303481521085,
+      "annualRentGrowth": -0.009025606093928218,
+      "annualOwnershipCostGrowth": 0.03098381875315681,
+      "comparableRentMonthlyYen": 74421,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 480,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 907382,
+        "rate": 0.046387642542831606
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.03373454633401707,
+        "amountYen": 150800
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        480
+      ]
+    }
+  },
+  {
+    "name": "seeded-10",
+    "input": {
+      "purchasePriceYen": 119288742,
+      "downPaymentYen": 8424195,
+      "annualMortgageRate": 0.04841434800997377,
+      "mortgageTermMonths": 12,
+      "initialLiquidAssetsYen": 129288742,
+      "rentalInitialCostsYen": 787668,
+      "annualHousePriceGrowth": -0.03855274627916515,
+      "annualAlternativeReturn": 0.10290978671517222,
+      "annualRentGrowth": -0.0007430928060784936,
+      "annualOwnershipCostGrowth": 0.03967586713843048,
+      "comparableRentMonthlyYen": 360967,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 12,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 413318,
+        "rate": 0.027066565572749827
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.008274813927710057,
+        "amountYen": 929128
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        12
+      ]
+    }
+  },
+  {
+    "name": "seeded-11",
+    "input": {
+      "purchasePriceYen": 144834476,
+      "downPaymentYen": 83028311,
+      "annualMortgageRate": 0.033818125799298285,
+      "mortgageTermMonths": 60,
+      "initialLiquidAssetsYen": 154834476,
+      "rentalInitialCostsYen": 368287,
+      "annualHousePriceGrowth": -0.00964368699118495,
+      "annualAlternativeReturn": 0.06779894326580688,
+      "annualRentGrowth": -0.011420114748179912,
+      "annualOwnershipCostGrowth": 0.04805238683475182,
+      "comparableRentMonthlyYen": 148995,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 60,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 553769,
+        "rate": 0.002237764718011022
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.044172860996332025,
+        "amountYen": 865066
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        60
+      ]
+    }
+  },
+  {
+    "name": "seeded-12",
+    "input": {
+      "purchasePriceYen": 168591498,
+      "downPaymentYen": 65390166,
+      "annualMortgageRate": 0.07045749662443995,
+      "mortgageTermMonths": 180,
+      "initialLiquidAssetsYen": 178591498,
+      "rentalInitialCostsYen": 1086355,
+      "annualHousePriceGrowth": -0.004039617525413632,
+      "annualAlternativeReturn": -0.04004166548140347,
+      "annualRentGrowth": -0.027130094873718917,
+      "annualOwnershipCostGrowth": 0.0191620011581108,
+      "comparableRentMonthlyYen": 426029,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 46064,
+        "rate": 0.05731950085842982
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.02763652571011335,
+        "amountYen": 995220
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "seeded-13",
+    "input": {
+      "purchasePriceYen": 135351622,
+      "downPaymentYen": 37290313,
+      "annualMortgageRate": 0.040717740319669245,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 145351622,
+      "rentalInitialCostsYen": 889775,
+      "annualHousePriceGrowth": -0.019671739786863325,
+      "annualAlternativeReturn": -0.012925714922603217,
+      "annualRentGrowth": -0.01608854007907212,
+      "annualOwnershipCostGrowth": 0.005824134044814855,
+      "comparableRentMonthlyYen": 306719,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 240,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 912946,
+        "rate": 0.03613057686481625
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.032129047403577714,
+        "amountYen": 288656
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        240
+      ]
+    }
+  },
+  {
+    "name": "seeded-14",
+    "input": {
+      "purchasePriceYen": 138336074,
+      "downPaymentYen": 72098161,
+      "annualMortgageRate": 0.013210534472018481,
+      "mortgageTermMonths": 600,
+      "initialLiquidAssetsYen": 148336074,
+      "rentalInitialCostsYen": 94436,
+      "annualHousePriceGrowth": -0.0008371157851070165,
+      "annualAlternativeReturn": -0.034780060644261535,
+      "annualRentGrowth": -0.018013477404601873,
+      "annualOwnershipCostGrowth": 0.017239319533109667,
+      "comparableRentMonthlyYen": 411343,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 480,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 776852,
+        "rate": 0.022501640093978495
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.006430134037509561,
+        "amountYen": 613243
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        480
+      ]
+    }
+  },
+  {
+    "name": "seeded-15",
+    "input": {
+      "purchasePriceYen": 142513053,
+      "downPaymentYen": 78316390,
+      "annualMortgageRate": 0.05448579505085945,
+      "mortgageTermMonths": 12,
+      "initialLiquidAssetsYen": 152513053,
+      "rentalInitialCostsYen": 672311,
+      "annualHousePriceGrowth": -0.049591306317597623,
+      "annualAlternativeReturn": 0.053974821937736124,
+      "annualRentGrowth": -0.009641557540744543,
+      "annualOwnershipCostGrowth": 0.04216547546675429,
+      "comparableRentMonthlyYen": 498692,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 12,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 53931,
+        "rate": 0.05255614306777716
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.00040332133648917083,
+        "amountYen": 5020
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        12
+      ]
+    }
+  },
+  {
+    "name": "seeded-16",
+    "input": {
+      "purchasePriceYen": 156816694,
+      "downPaymentYen": 77576331,
+      "annualMortgageRate": 0.008676427956670523,
+      "mortgageTermMonths": 60,
+      "initialLiquidAssetsYen": 166816694,
+      "rentalInitialCostsYen": 1753250,
+      "annualHousePriceGrowth": 0.032728861486539244,
+      "annualAlternativeReturn": -0.02438245190307498,
+      "annualRentGrowth": 0.013862492018379271,
+      "annualOwnershipCostGrowth": 0.007242475938983262,
+      "comparableRentMonthlyYen": 446591,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 60,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 578953,
+        "rate": 0.0046478569437749685
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.014717210805974901,
+        "amountYen": 542404
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        60
+      ]
+    }
+  },
+  {
+    "name": "seeded-17",
+    "input": {
+      "purchasePriceYen": 149725279,
+      "downPaymentYen": 88254436,
+      "annualMortgageRate": 0.029223254062235356,
+      "mortgageTermMonths": 180,
+      "initialLiquidAssetsYen": 159725279,
+      "rentalInitialCostsYen": 1396334,
+      "annualHousePriceGrowth": -0.05032435242086649,
+      "annualAlternativeReturn": 0.037018517435062674,
+      "annualRentGrowth": -0.026742482548579572,
+      "annualOwnershipCostGrowth": 0.027833253296557815,
+      "comparableRentMonthlyYen": 119721,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 797173,
+        "rate": 0.044832144579850144
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.02998680939199403,
+        "amountYen": 114132
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "seeded-18",
+    "input": {
+      "purchasePriceYen": 29571279,
+      "downPaymentYen": 7447666,
+      "annualMortgageRate": 0.026722695026546717,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 39571279,
+      "rentalInitialCostsYen": 1320612,
+      "annualHousePriceGrowth": 0.0008731864113360644,
+      "annualAlternativeReturn": 0.06617435737978666,
+      "annualRentGrowth": 0.0030511141335591674,
+      "annualOwnershipCostGrowth": 0.04993103411979974,
+      "comparableRentMonthlyYen": 197344,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 240,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 926473,
+        "rate": 0.007725700910668821
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.006309349369257689,
+        "amountYen": 631245
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        240
+      ]
+    }
+  },
+  {
+    "name": "seeded-19",
+    "input": {
+      "purchasePriceYen": 151227197,
+      "downPaymentYen": 62416611,
+      "annualMortgageRate": 0.07131633304059505,
+      "mortgageTermMonths": 600,
+      "initialLiquidAssetsYen": 161227197,
+      "rentalInitialCostsYen": 1953495,
+      "annualHousePriceGrowth": 0.009887581709772348,
+      "annualAlternativeReturn": 0.0740920194494538,
+      "annualRentGrowth": 0.0016337192058563231,
+      "annualOwnershipCostGrowth": 0.025521005305927248,
+      "comparableRentMonthlyYen": 168442,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 480,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 445237,
+        "rate": 0.04273165310733021
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.008152312075253576,
+        "amountYen": 781209
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        480
+      ]
+    }
+  },
+  {
+    "name": "seeded-20",
+    "input": {
+      "purchasePriceYen": 106950147,
+      "downPaymentYen": 55773425,
+      "annualMortgageRate": 0.04272438002750278,
+      "mortgageTermMonths": 12,
+      "initialLiquidAssetsYen": 116950147,
+      "rentalInitialCostsYen": 1438767,
+      "annualHousePriceGrowth": 0.03886125105433166,
+      "annualAlternativeReturn": 0.07029921018518508,
+      "annualRentGrowth": -0.00870252355467528,
+      "annualOwnershipCostGrowth": 0.030120193748734893,
+      "comparableRentMonthlyYen": 295727,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 12,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 143316,
+        "rate": 0.047076296231243764
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.0060779065126553185,
+        "amountYen": 782827
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        12
+      ]
+    }
+  },
+  {
+    "name": "seeded-21",
+    "input": {
+      "purchasePriceYen": 59891802,
+      "downPaymentYen": 6816532,
+      "annualMortgageRate": 0.023538824729621412,
+      "mortgageTermMonths": 60,
+      "initialLiquidAssetsYen": 69891802,
+      "rentalInitialCostsYen": 527962,
+      "annualHousePriceGrowth": 0.04237600542604923,
+      "annualAlternativeReturn": -0.03405006082495674,
+      "annualRentGrowth": 0.02316621392033994,
+      "annualOwnershipCostGrowth": 0.038658193510491407,
+      "comparableRentMonthlyYen": 422208,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 60,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 112867,
+        "rate": 0.04718777787405998
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.0017789841280318798,
+        "amountYen": 507182
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        60
+      ]
+    }
+  },
+  {
+    "name": "seeded-22",
+    "input": {
+      "purchasePriceYen": 149187465,
+      "downPaymentYen": 45165851,
+      "annualMortgageRate": 0.06416332738474012,
+      "mortgageTermMonths": 180,
+      "initialLiquidAssetsYen": 159187465,
+      "rentalInitialCostsYen": 1035013,
+      "annualHousePriceGrowth": 0.035065470719709994,
+      "annualAlternativeReturn": 0.00622235252056271,
+      "annualRentGrowth": -0.021304205772466958,
+      "annualOwnershipCostGrowth": 0.034208885673433546,
+      "comparableRentMonthlyYen": 115060,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 282131,
+        "rate": 0.016218369433190674
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.034218242717906834,
+        "amountYen": 645268
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "seeded-23",
+    "input": {
+      "purchasePriceYen": 146582150,
+      "downPaymentYen": 10729801,
+      "annualMortgageRate": 0.008535527884960174,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 156582150,
+      "rentalInitialCostsYen": 460953,
+      "annualHousePriceGrowth": 0.03367284273728728,
+      "annualAlternativeReturn": -0.02389320018002763,
+      "annualRentGrowth": 0.02255221417173743,
+      "annualOwnershipCostGrowth": 0.007048574683722109,
+      "comparableRentMonthlyYen": 415209,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 240,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 482728,
+        "rate": 0.01712767669931054
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.0018447699840180576,
+        "amountYen": 551220
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        240
+      ]
+    }
+  },
+  {
+    "name": "seeded-24",
+    "input": {
+      "purchasePriceYen": 64622413,
+      "downPaymentYen": 41694884,
+      "annualMortgageRate": 0.07033414473757148,
+      "mortgageTermMonths": 600,
+      "initialLiquidAssetsYen": 74622413,
+      "rentalInitialCostsYen": 28868,
+      "annualHousePriceGrowth": -0.0013074363861232995,
+      "annualAlternativeReturn": -0.010278068929910658,
+      "annualRentGrowth": 0.013089854554273188,
+      "annualOwnershipCostGrowth": 0.02859669162426144,
+      "comparableRentMonthlyYen": 229363,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 480,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 679356,
+        "rate": 0.054607934851665055
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.02091694704722613,
+        "amountYen": 861743
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        480
+      ]
+    }
+  },
+  {
+    "name": "seeded-25",
+    "input": {
+      "purchasePriceYen": 36620661,
+      "downPaymentYen": 14418295,
+      "annualMortgageRate": 0.059235607869923115,
+      "mortgageTermMonths": 12,
+      "initialLiquidAssetsYen": 46620661,
+      "rentalInitialCostsYen": 1226878,
+      "annualHousePriceGrowth": 0.03850046832114458,
+      "annualAlternativeReturn": 0.005450512405950577,
+      "annualRentGrowth": -0.020170915676280855,
+      "annualOwnershipCostGrowth": 0.02562334748217836,
+      "comparableRentMonthlyYen": 178440,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 12,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 673461,
+        "rate": 0.02140834319870919
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.03499113536672667,
+        "amountYen": 627993
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        12
+      ]
+    }
+  },
+  {
+    "name": "seeded-26",
+    "input": {
+      "purchasePriceYen": 186892831,
+      "downPaymentYen": 76743672,
+      "annualMortgageRate": 0.052510371152311566,
+      "mortgageTermMonths": 60,
+      "initialLiquidAssetsYen": 196892831,
+      "rentalInitialCostsYen": 1110693,
+      "annualHousePriceGrowth": 0.03229781781323254,
+      "annualAlternativeReturn": -0.028095340454019603,
+      "annualRentGrowth": -0.004463612423278391,
+      "annualOwnershipCostGrowth": 0.04141268408857286,
+      "comparableRentMonthlyYen": 138073,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 60,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 751437,
+        "rate": 0.03618640177650378
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.004958423599600793,
+        "amountYen": 636910
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        60
+      ]
+    }
+  },
+  {
+    "name": "seeded-27",
+    "input": {
+      "purchasePriceYen": 138403510,
+      "downPaymentYen": 28289522,
+      "annualMortgageRate": 0.004135342016816139,
+      "mortgageTermMonths": 180,
+      "initialLiquidAssetsYen": 148403510,
+      "rentalInitialCostsYen": 976399,
+      "annualHousePriceGrowth": 0.047775781620293854,
+      "annualAlternativeReturn": 0.04403709546430037,
+      "annualRentGrowth": -0.02730483580380678,
+      "annualOwnershipCostGrowth": 0.035289789072703574,
+      "comparableRentMonthlyYen": 481636,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 649873,
+        "rate": 0.050105879092589026
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.01780096417060122,
+        "amountYen": 233789
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "seeded-28",
+    "input": {
+      "purchasePriceYen": 108506115,
+      "downPaymentYen": 21060184,
+      "annualMortgageRate": 0.020752491038292648,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 118506115,
+      "rentalInitialCostsYen": 475773,
+      "annualHousePriceGrowth": 0.05113224397413432,
+      "annualAlternativeReturn": -0.011588496649637816,
+      "annualRentGrowth": -0.02279021698515862,
+      "annualOwnershipCostGrowth": 0.031864047679118816,
+      "comparableRentMonthlyYen": 191898,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 240,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 367771,
+        "rate": 0.0547119762771763
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.020598232117481532,
+        "amountYen": 682374
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        240
+      ]
+    }
+  },
+  {
+    "name": "seeded-29",
+    "input": {
+      "purchasePriceYen": 104445741,
+      "downPaymentYen": 41624739,
+      "annualMortgageRate": 0.058905327878892424,
+      "mortgageTermMonths": 600,
+      "initialLiquidAssetsYen": 114445741,
+      "rentalInitialCostsYen": 1244326,
+      "annualHousePriceGrowth": -0.019509376287460325,
+      "annualAlternativeReturn": 0.009704089800361545,
+      "annualRentGrowth": -0.005805942909792065,
+      "annualOwnershipCostGrowth": 0.03920179727720097,
+      "comparableRentMonthlyYen": 350746,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 480,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 293546,
+        "rate": 0.060923632481135435
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.04705744289094582,
+        "amountYen": 38629
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        480
+      ]
+    }
+  },
+  {
+    "name": "seeded-30",
+    "input": {
+      "purchasePriceYen": 52430443,
+      "downPaymentYen": 10753183,
+      "annualMortgageRate": 0.0729925593920052,
+      "mortgageTermMonths": 12,
+      "initialLiquidAssetsYen": 62430443,
+      "rentalInitialCostsYen": 970185,
+      "annualHousePriceGrowth": -0.04226430027745664,
+      "annualAlternativeReturn": 0.08488602903205901,
+      "annualRentGrowth": 0.021153913582675158,
+      "annualOwnershipCostGrowth": 0.01847523394972086,
+      "comparableRentMonthlyYen": 55342,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 12,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 70541,
+        "rate": 0.047328215127345176
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.024149715946987272,
+        "amountYen": 354801
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        12
+      ]
+    }
+  },
+  {
+    "name": "seeded-31",
+    "input": {
+      "purchasePriceYen": 132427900,
+      "downPaymentYen": 66807156,
+      "annualMortgageRate": 0.04741785749793053,
+      "mortgageTermMonths": 60,
+      "initialLiquidAssetsYen": 142427900,
+      "rentalInitialCostsYen": 1703429,
+      "annualHousePriceGrowth": 0.02922927914187312,
+      "annualAlternativeReturn": -0.0022602711268700643,
+      "annualRentGrowth": 0.0230450970120728,
+      "annualOwnershipCostGrowth": 0.03689008237561211,
+      "comparableRentMonthlyYen": 285526,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 60,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 448425,
+        "rate": 0.00010762982070446016
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.027894332993309946,
+        "amountYen": 528581
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        60
+      ]
+    }
+  },
+  {
+    "name": "seeded-32",
+    "input": {
+      "purchasePriceYen": 161493923,
+      "downPaymentYen": 82839140,
+      "annualMortgageRate": 0.04710832899436355,
+      "mortgageTermMonths": 180,
+      "initialLiquidAssetsYen": 171493923,
+      "rentalInitialCostsYen": 1255119,
+      "annualHousePriceGrowth": -0.04250624083913863,
+      "annualAlternativeReturn": 0.08974423689767717,
+      "annualRentGrowth": 0.004532920815981925,
+      "annualOwnershipCostGrowth": 0.020154417236335577,
+      "comparableRentMonthlyYen": 438383,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 120,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 822690,
+        "rate": 0.046954448625911034
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.03580271617975086,
+        "amountYen": 559049
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "name": "seeded-33",
+    "input": {
+      "purchasePriceYen": 179381413,
+      "downPaymentYen": 103329557,
+      "annualMortgageRate": 0.020055785812437533,
+      "mortgageTermMonths": 420,
+      "initialLiquidAssetsYen": 189381413,
+      "rentalInitialCostsYen": 394122,
+      "annualHousePriceGrowth": -0.022830257602035997,
+      "annualAlternativeReturn": -0.0027585902879945917,
+      "annualRentGrowth": -0.022835571309551595,
+      "annualOwnershipCostGrowth": 0.02069170583272353,
+      "comparableRentMonthlyYen": 261091,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 240,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 22584,
+        "rate": 0.05986515121068806
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.01953123473795131,
+        "amountYen": 806111
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        240
+      ]
+    }
+  },
+  {
+    "name": "seeded-34",
+    "input": {
+      "purchasePriceYen": 88680040,
+      "downPaymentYen": 26257359,
+      "annualMortgageRate": 0.06240289518609643,
+      "mortgageTermMonths": 600,
+      "initialLiquidAssetsYen": 98680040,
+      "rentalInitialCostsYen": 1949876,
+      "annualHousePriceGrowth": 0.016618288429453967,
+      "annualAlternativeReturn": 0.06109524201136082,
+      "annualRentGrowth": -0.002752337479032576,
+      "annualOwnershipCostGrowth": 0.008018159726634623,
+      "comparableRentMonthlyYen": 402101,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 480,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 665525,
+        "rate": 0.0062605234864167875
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.03884356142953038,
+        "amountYen": 817837
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        480
+      ]
+    }
+  },
+  {
+    "name": "seeded-35",
+    "input": {
+      "purchasePriceYen": 132247548,
+      "downPaymentYen": 90408310,
+      "annualMortgageRate": 0.000054846331477165225,
+      "mortgageTermMonths": 12,
+      "initialLiquidAssetsYen": 142247548,
+      "rentalInitialCostsYen": 799383,
+      "annualHousePriceGrowth": -0.04281113376840949,
+      "annualAlternativeReturn": 0.062365368667524304,
+      "annualRentGrowth": 0.02027660273015499,
+      "annualOwnershipCostGrowth": 0.04693624133942649,
+      "comparableRentMonthlyYen": 130270,
+      "managementFeeMonthlyYen": 15000,
+      "repairReserveMonthlyYen": 13000,
+      "maintenanceMonthlyYen": 1000,
+      "propertyTaxMonthlyYen": 12000,
+      "insuranceMonthlyYen": 1000,
+      "holdingPeriodMonths": 12,
+      "purchaseCostRule": {
+        "mode": "combined",
+        "amountYen": 126750,
+        "rate": 0.04774909547530115
+      },
+      "sellingCostRule": {
+        "mode": "combined",
+        "rate": 0.028336274100001904,
+        "amountYen": 968994
+      }
+    },
+    "options": {
+      "simulationHorizonMonths": 480,
+      "checkpointMonths": [
+        0,
+        12
+      ]
+    }
+  }
+]

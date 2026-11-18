@@ -28,3 +28,5 @@ jobs:
         run: npm test
       - name: Typecheck public interfaces
         run: npm run typecheck
+      - name: Independently reconcile financial paths with Decimal reference
+        run: node evals/financial-review/run.mjs --python python3

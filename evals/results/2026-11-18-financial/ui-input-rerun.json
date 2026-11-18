@@ -1,0 +1,13 @@
+{
+  "monthZero": 1000,
+  "month60": -546.6686109410584,
+  "month78": -6.668610941058432,
+  "month79": 23.331389058941568,
+  "breakEven": {
+    "alreadyAheadAtMonthZero": true,
+    "firstCrossingMonth": 79,
+    "sustainedCrossingMonth": 79,
+    "transitions": 2
+  },
+  "equalsBrowserReceipt": true
+}

@@ -1,0 +1,241 @@
+{
+  "ok": true,
+  "checks": 72416,
+  "maxAbsoluteErrorYen": 6.693881005048752e-10,
+  "randomizedCases": 200,
+  "monthsPerCase": 60,
+  "records": [
+    {
+      "name": "zero-rate loan: principal is wealth, not consumption",
+      "decision": {
+        "month": 12,
+        "mortgageBalanceYen": 0,
+        "propertyValueYen": 1200,
+        "sellingCostsYen": 0,
+        "saleProceedsYen": 1200,
+        "buyPortfolioYen": 2000,
+        "rentPortfolioYen": 2000,
+        "buyNetWorthYen": 3200,
+        "rentNetWorthYen": 2000,
+        "buyMinusRentYen": 1200,
+        "buyEconomicCostYen": 0,
+        "rentEconomicCostYen": 1200,
+        "buyHousingOutflowYen": 100,
+        "rentHousingOutflowYen": 100,
+        "mortgagePaymentYen": 100,
+        "interestYen": 0,
+        "principalYen": 100,
+        "sharedHousingBudgetYen": 100
+      },
+      "breakEven": {
+        "alreadyAheadAtMonthZero": true,
+        "firstCrossingMonth": null,
+        "sustainedCrossingMonth": 0,
+        "transitions": 0
+      }
+    },
+    {
+      "name": "rent mandatory monthly fees change the comparison",
+      "decision": {
+        "month": 12,
+        "mortgageBalanceYen": 0,
+        "propertyValueYen": 1200,
+        "sellingCostsYen": 0,
+        "saleProceedsYen": 1200,
+        "buyPortfolioYen": 2120,
+        "rentPortfolioYen": 2000,
+        "buyNetWorthYen": 3320,
+        "rentNetWorthYen": 2000,
+        "buyMinusRentYen": 1320,
+        "buyEconomicCostYen": 0,
+        "rentEconomicCostYen": 1320,
+        "buyHousingOutflowYen": 100,
+        "rentHousingOutflowYen": 110,
+        "mortgagePaymentYen": 100,
+        "interestYen": 0,
+        "principalYen": 100,
+        "sharedHousingBudgetYen": 110
+      },
+      "breakEven": {
+        "alreadyAheadAtMonthZero": true,
+        "firstCrossingMonth": null,
+        "sustainedCrossingMonth": 0,
+        "transitions": 0
+      }
+    },
+    {
+      "name": "cash purchase is equivalent when alternative return zero",
+      "decision": {
+        "month": 12,
+        "mortgageBalanceYen": 0,
+        "propertyValueYen": 1200,
+        "sellingCostsYen": 0,
+        "saleProceedsYen": 1200,
+        "buyPortfolioYen": 2000,
+        "rentPortfolioYen": 2000,
+        "buyNetWorthYen": 3200,
+        "rentNetWorthYen": 2000,
+        "buyMinusRentYen": 1200,
+        "buyEconomicCostYen": 0,
+        "rentEconomicCostYen": 1200,
+        "buyHousingOutflowYen": 0,
+        "rentHousingOutflowYen": 100,
+        "mortgagePaymentYen": 0,
+        "interestYen": 0,
+        "principalYen": 0,
+        "sharedHousingBudgetYen": 100
+      },
+      "breakEven": {
+        "alreadyAheadAtMonthZero": true,
+        "firstCrossingMonth": null,
+        "sustainedCrossingMonth": 0,
+        "transitions": 0
+      }
+    },
+    {
+      "name": "month zero subtracts transaction costs, never down payment twice",
+      "decision": {
+        "month": 12,
+        "mortgageBalanceYen": 0,
+        "propertyValueYen": 1200,
+        "sellingCostsYen": 130,
+        "saleProceedsYen": 1070,
+        "buyPortfolioYen": 1950,
+        "rentPortfolioYen": 1980,
+        "buyNetWorthYen": 3020,
+        "rentNetWorthYen": 1980,
+        "buyMinusRentYen": 1040,
+        "buyEconomicCostYen": 180,
+        "rentEconomicCostYen": 1220,
+        "buyHousingOutflowYen": 75,
+        "rentHousingOutflowYen": 100,
+        "mortgagePaymentYen": 75,
+        "interestYen": 0,
+        "principalYen": 75,
+        "sharedHousingBudgetYen": 100
+      },
+      "breakEven": {
+        "alreadyAheadAtMonthZero": false,
+        "firstCrossingMonth": 2,
+        "sustainedCrossingMonth": 2,
+        "transitions": 1
+      }
+    },
+    {
+      "name": "negative sale proceeds survive liquidation",
+      "decision": {
+        "month": 1,
+        "mortgageBalanceYen": 1100,
+        "propertyValueYen": 817.5504828695537,
+        "sellingCostsYen": 500,
+        "saleProceedsYen": -782.4495171304463,
+        "buyPortfolioYen": 2000,
+        "rentPortfolioYen": 2000,
+        "buyNetWorthYen": 1217.5504828695537,
+        "rentNetWorthYen": 2000,
+        "buyMinusRentYen": -782.4495171304463,
+        "buyEconomicCostYen": 500,
+        "rentEconomicCostYen": 100,
+        "buyHousingOutflowYen": 100,
+        "rentHousingOutflowYen": 100,
+        "mortgagePaymentYen": 100,
+        "interestYen": 0,
+        "principalYen": 100,
+        "sharedHousingBudgetYen": 100
+      },
+      "breakEven": {
+        "alreadyAheadAtMonthZero": false,
+        "firstCrossingMonth": null,
+        "sustainedCrossingMonth": null,
+        "transitions": 0
+      }
+    },
+    {
+      "name": "full payoff: housing payment ceases after maturity",
+      "decision": {
+        "month": 2,
+        "mortgageBalanceYen": 0,
+        "propertyValueYen": 1200,
+        "sellingCostsYen": 0,
+        "saleProceedsYen": 1200,
+        "buyPortfolioYen": 2100,
+        "rentPortfolioYen": 3100,
+        "buyNetWorthYen": 3300,
+        "rentNetWorthYen": 3100,
+        "buyMinusRentYen": 200,
+        "buyEconomicCostYen": 0,
+        "rentEconomicCostYen": 200,
+        "buyHousingOutflowYen": 0,
+        "rentHousingOutflowYen": 100,
+        "mortgagePaymentYen": 0,
+        "interestYen": 0,
+        "principalYen": 0,
+        "sharedHousingBudgetYen": 100
+      },
+      "breakEven": {
+        "alreadyAheadAtMonthZero": true,
+        "firstCrossingMonth": null,
+        "sustainedCrossingMonth": 0,
+        "transitions": 0
+      }
+    },
+    {
+      "name": "opportunity cost of down payment, end-month savings timing",
+      "decision": {
+        "month": 1,
+        "mortgageBalanceYen": 0,
+        "propertyValueYen": 1200,
+        "sellingCostsYen": 0,
+        "saleProceedsYen": 1200,
+        "buyPortfolioYen": 908,
+        "rentPortfolioYen": 2020,
+        "buyNetWorthYen": 2108,
+        "rentNetWorthYen": 2020,
+        "buyMinusRentYen": 88,
+        "buyEconomicCostYen": 0,
+        "rentEconomicCostYen": 100,
+        "buyHousingOutflowYen": 0,
+        "rentHousingOutflowYen": 100,
+        "mortgagePaymentYen": 0,
+        "interestYen": 0,
+        "principalYen": 0,
+        "sharedHousingBudgetYen": 100
+      },
+      "breakEven": {
+        "alreadyAheadAtMonthZero": true,
+        "firstCrossingMonth": null,
+        "sustainedCrossingMonth": 0,
+        "transitions": 0
+      }
+    },
+    {
+      "name": "economic cost excludes appreciation",
+      "decision": {
+        "month": 12,
+        "mortgageBalanceYen": 0,
+        "propertyValueYen": 1344.0000000000014,
+        "sellingCostsYen": 0,
+        "saleProceedsYen": 1344.0000000000014,
+        "buyPortfolioYen": 2000,
+        "rentPortfolioYen": 2000,
+        "buyNetWorthYen": 3344.0000000000014,
+        "rentNetWorthYen": 2000,
+        "buyMinusRentYen": 1344.0000000000014,
+        "buyEconomicCostYen": 0,
+        "rentEconomicCostYen": 1200,
+        "buyHousingOutflowYen": 100,
+        "rentHousingOutflowYen": 100,
+        "mortgagePaymentYen": 100,
+        "interestYen": 0,
+        "principalYen": 100,
+        "sharedHousingBudgetYen": 100
+      },
+      "breakEven": {
+        "alreadyAheadAtMonthZero": true,
+        "firstCrossingMonth": null,
+        "sustainedCrossingMonth": 0,
+        "transitions": 0
+      }
+    }
+  ]
+}

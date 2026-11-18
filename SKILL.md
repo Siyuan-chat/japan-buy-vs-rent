@@ -2,7 +2,7 @@
 name: japan-buy-vs-rent
 description: Analyze buy-versus-rent decisions for owner-occupied residential homes in Japan from listing URLs, screenshots, photos, PDFs, or text. Use for Japanese home purchase versus renting, mortgage cash flow, modeled net worth, sale, break-even, and sensitivity. Do not route standalone REIT, rental investment, tax filing, or market commentary here.
 metadata:
-  version: "0.1.1-dev"
+  version: "0.1.2-dev"
   runtime: "Node.js >=20"
 ---
 

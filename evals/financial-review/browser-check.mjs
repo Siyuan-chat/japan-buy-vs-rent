@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { mkdirSync,writeFileSync } from 'node:fs';
+import { resolve,dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+const [moduleDir,browserPath]=process.argv.slice(2);
+if(!moduleDir||!browserPath)throw new Error('Usage: browser-check NODE_MODULES BROWSER_PATH');
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..'), out=resolve(root,'artifacts/financial-ui-20261118');mkdirSync(out,{recursive:true});
+const {chromium}=createRequire(resolve(moduleDir,'_entry.cjs'))('playwright');
+const server=spawn(process.execPath,[resolve(root,'scripts/serve-web.mjs')],{cwd:root,env:{...process.env,BVR_PORT:'4176'},stdio:['ignore','pipe','pipe'],windowsHide:true});
+let browser;
+try {
+  await new Promise((ok,fail)=>{const timer=setTimeout(()=>fail(new Error('Server readiness deadline')),15000);server.once('error',fail);server.once('exit',code=>{clearTimeout(timer);fail(new Error('Server exit '+code));});server.stdout.once('data',()=>{clearTimeout(timer);ok();});});
+  browser=await chromium.launch({headless:true,executablePath:browserPath});
+  const page=await browser.newPage({viewport:{width:1280,height:1000}}), errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:4176/',{waitUntil:'networkidle'});
+  const label=await page.locator('label[for="comparableRentMonthlyYen"]').innerText();assert.ok(label.includes('含必缴费用'));
+  const values={purchasePriceYen:10000,downPaymentYen:0,initialLiquidAssetsYen:20000,purchaseCostsYen:0,rentalInitialCostsYen:1000,annualMortgageRate:12,mortgageTermMonths:60,comparableRentMonthlyYen:50,managementFeeMonthlyYen:20,repairReserveMonthlyYen:0,annualPropertyTaxYen:0,annualInsuranceYen:0,maintenanceMonthlyYen:0,saleCostRate:0,saleFixedCostsYen:0,annualHousePriceGrowth:0,annualAlternativeReturn:0,annualRentGrowth:0,annualOwnershipCostGrowth:0,holdingPeriodMonths:120,simulationHorizonMonths:120};
+  for(const [key,value]of Object.entries(values))await page.locator('#'+key).fill(String(value));
+  await page.locator('#calculator button[type="submit"]').click();
+  await page.locator('#results').waitFor({state:'visible'});
+  const crossing=await page.locator('#break-even').innerText(),sustained=await page.locator('#sustained').innerText();
+  assert.ok(crossing.includes('起始时'));assert.ok(crossing.includes('79 个月'));assert.ok(crossing.includes('切换 2 次'));assert.ok(sustained.includes('79 个月'));
+  await page.locator('#preview-json').click();const exported=JSON.parse(await page.locator('#json-output').inputValue());
+  assert.deepEqual(exported.result.breakEven,{alreadyAheadAtMonthZero:true,firstCrossingMonth:79,sustainedCrossingMonth:79,transitions:2});
+  await page.locator('#results').screenshot({path:resolve(out,'reentry-desktop.png')});
+  await page.setViewportSize({width:390,height:844});
+  const widths=await page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:innerWidth}));assert.ok(widths.document<=widths.viewport);
+  await page.locator('#results').screenshot({path:resolve(out,'reentry-mobile.png')});
+  assert.deepEqual(errors,[]);
+  const receipt={status:'PASS',input:values,rentLabel:label,crossing,sustained,breakEven:exported.result.breakEven,mobileWidths:widths,pageErrors:errors,method:'Real headless browser form fills and submit; no mocked engine or injected result.'};
+  writeFileSync(resolve(out,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
+} finally {await browser?.close();server.kill();}

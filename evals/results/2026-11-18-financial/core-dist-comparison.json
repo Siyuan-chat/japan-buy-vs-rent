@@ -1,0 +1,58 @@
+[
+  {
+    "name": "break-even.js",
+    "same": true
+  },
+  {
+    "name": "errors.js",
+    "same": true
+  },
+  {
+    "name": "index.js",
+    "same": true
+  },
+  {
+    "name": "investment.js",
+    "same": true
+  },
+  {
+    "name": "liquidation.js",
+    "same": true
+  },
+  {
+    "name": "mortgage.js",
+    "same": true
+  },
+  {
+    "name": "property.js",
+    "same": true
+  },
+  {
+    "name": "rates.js",
+    "same": true
+  },
+  {
+    "name": "recurring-cost.js",
+    "same": true
+  },
+  {
+    "name": "result.js",
+    "same": true
+  },
+  {
+    "name": "simulation.js",
+    "same": true
+  },
+  {
+    "name": "transaction-cost.js",
+    "same": true
+  },
+  {
+    "name": "types.js",
+    "same": true
+  },
+  {
+    "name": "validation.js",
+    "same": true
+  }
+]

@@ -1,6 +1,6 @@
 {
   "name": "japan-buy-vs-rent",
-  "version": "0.1.1-dev",
+  "version": "0.1.2-dev",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,6 +10,7 @@
     "build": "node scripts/build.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "audit:financial": "npm run build && node evals/financial-review/run.mjs",
     "dev": "npm run build && node scripts/serve-web.mjs",
     "start": "node scripts/serve-web.mjs"
   },

@@ -1,6 +1,7 @@
 # Financial model 0.1.0
 
 This is an explicit initial model specification; the pasted product brief did not define these formulas. No empirical tax or market parameters are asserted.
+The 2026-11-18 implementation review independently reconciled cash flows, opportunity cost, sale equity and crossings without changing these formulas. See [review and accounting identities](../docs/financial-model-review.md) for scope, reproducible Decimal checks and observed fixes.
 
 Month 0: both alternatives start with identical liquid assets. Buy pays down payment and purchase costs; rent pays nonrefundable rental initial costs. Assets must cover both. Property begins at purchase price; loan begins at price minus down payment. Both are liquidated hypothetically at each checkpoint, including month 0.
 

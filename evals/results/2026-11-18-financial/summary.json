@@ -1,0 +1,120 @@
+{
+  "status": "ACCEPTED_FOR_OBSERVED_SCOPE",
+  "date": "2026-11-18",
+  "skillVersion": "0.1.2-dev",
+  "engineVersion": "0.1.0",
+  "schemaVersion": "1",
+  "coreFormulaChanges": false,
+  "reviewer": {
+    "checks": 72416,
+    "deterministicCases": 200,
+    "monthsPerCase": 60,
+    "maxAbsoluteErrorYen": 6.693881005048752e-10,
+    "report": "independent-initial-review.md",
+    "finalAcceptance": "independent-final-acceptance.md"
+  },
+  "decimalReference": {
+    "precisionDigits": 80,
+    "caseCount": 48,
+    "monthsPerCase": 480,
+    "amountComparisons": 369408,
+    "additionalChecks": "leader and complete break-even metadata per case",
+    "fixedToleranceYen": "0.01",
+    "maxAbsoluteErrorYen": "0.0004510107693747793345198461695167323916322485939100725605514644378038",
+    "failures": [],
+    "independentlyRerun": true,
+    "method": "Closed-form remaining loan balance; discounted contributions compounded to checkpoint; no production imports."
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "status": "FIXED",
+      "description": "Rental monthly input omitted mandatory-fee guidance."
+    },
+    {
+      "id": "F2",
+      "status": "FIXED",
+      "description": "Initial advantage hid a later recovery crossing in the UI."
+    }
+  ],
+  "browser": {
+    "status": "PASS",
+    "method": "actual form filling and submit, no mocked result",
+    "recoveryMonth": 79,
+    "transitions": 2,
+    "mobileWidth": 390,
+    "errors": []
+  },
+  "limits": [
+    "Finite deterministic examples, not every legal extreme input.",
+    "Standardized monthly cash timing and fixed-rate model; taxes and credits retain existing exclusions.",
+    "Independent implementation/model review, not licensed professional certification."
+  ],
+  "archive": [
+    {
+      "path": "independent-initial-review.md",
+      "bytes": 6199,
+      "sha256": "b6e88bfe9ee57bc8def340b329a7d3955532556154e92f87b95f9b2987ac8a2b"
+    },
+    {
+      "path": "independent-final-acceptance.md",
+      "bytes": 4766,
+      "sha256": "b3e154c1afb7c31bd4f2b995e71b5f11bcc9b3127e98db5fdb9c04da7c8a3cd8"
+    },
+    {
+      "path": "independent-receipt.json",
+      "bytes": 7186,
+      "sha256": "5aaa5fbd50f780e798d41d9b3c77f9ca59f490b53ba27d1995ea9ba786323df0"
+    },
+    {
+      "path": "independent-review-source.txt",
+      "bytes": 5989,
+      "sha256": "0e1b3927a670132d9653e4210834c112e92f62ff4e48a6a970c4953932fe26cb"
+    },
+    {
+      "path": "ui-input-rerun.json",
+      "bytes": 298,
+      "sha256": "7fadda39d5ccc04e7ead870f8d864fac113d2155612efdd518c019a4218f95ec"
+    },
+    {
+      "path": "oracle-rerun.json",
+      "bytes": 9632,
+      "sha256": "265e82e1bf290d0fdd8071a2685fa8a6e96ca454e6124cf5ac96d716a99df0fa"
+    },
+    {
+      "path": "core-dist-comparison.json",
+      "bytes": 815,
+      "sha256": "360d54ab70c800d3536654cfb220b4babac10c43ee27ee6e4184e8a0fba9c837"
+    },
+    {
+      "path": "final-file-hashes.json",
+      "bytes": 1073,
+      "sha256": "56068037d2032fb0c06a36ae413582d00866704fc53d14bd0f3df9e7e6a82100"
+    },
+    {
+      "path": "decimal-receipt.json",
+      "bytes": 9632,
+      "sha256": "265e82e1bf290d0fdd8071a2685fa8a6e96ca454e6124cf5ac96d716a99df0fa"
+    },
+    {
+      "path": "browser-receipt.json",
+      "bytes": 1477,
+      "sha256": "1fb68e51533429d64c149d6405921ef87d6332007d87aaed8afb41d4c17d2d9f"
+    },
+    {
+      "path": "reentry-desktop.png",
+      "bytes": 109818,
+      "sha256": "acb0a36a905c4b0696b635cb77c9a9ed9a53f91b57bb0752715c31fb644a8f5b"
+    },
+    {
+      "path": "reentry-mobile.png",
+      "bytes": 94927,
+      "sha256": "1d49aaa1a00e58326658710295f255167f3df3d19c62a95d9097d8a2306fe9ac"
+    },
+    {
+      "path": "oracle-inputs.json",
+      "bytes": 53625,
+      "sha256": "2bafac75a365198dfd66f29f87fab776713a3e4d185364d541db5a71016c91f2"
+    }
+  ]
+}

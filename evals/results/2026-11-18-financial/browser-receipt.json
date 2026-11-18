@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "input": {
+    "purchasePriceYen": 10000,
+    "downPaymentYen": 0,
+    "initialLiquidAssetsYen": 20000,
+    "purchaseCostsYen": 0,
+    "rentalInitialCostsYen": 1000,
+    "annualMortgageRate": 12,
+    "mortgageTermMonths": 60,
+    "comparableRentMonthlyYen": 50,
+    "managementFeeMonthlyYen": 20,
+    "repairReserveMonthlyYen": 0,
+    "annualPropertyTaxYen": 0,
+    "annualInsuranceYen": 0,
+    "maintenanceMonthlyYen": 0,
+    "saleCostRate": 0,
+    "saleFixedCostsYen": 0,
+    "annualHousePriceGrowth": 0,
+    "annualAlternativeReturn": 0,
+    "annualRentGrowth": 0,
+    "annualOwnershipCostGrowth": 0,
+    "holdingPeriodMonths": 120,
+    "simulationHorizonMonths": 120
+  },
+  "rentLabel": "每月租房总支出（含必缴费用） 円 / 月",
+  "crossing": "起始时买房路径已达到或超过租房路径。 首次由租房领先转为买房不低于租房：6.58 年（79 个月）。 期间两条路径的相对领先状态切换 2 次，首次交叉不代表此后一直领先。",
+  "sustained": "从 6.58 年（79 个月） 起直到模拟终点，买房净资产持续不低于租房；此后不作外推。",
+  "breakEven": {
+    "alreadyAheadAtMonthZero": true,
+    "firstCrossingMonth": 79,
+    "sustainedCrossingMonth": 79,
+    "transitions": 2
+  },
+  "mobileWidths": {
+    "document": 390,
+    "viewport": 390
+  },
+  "pageErrors": [],
+  "method": "Real headless browser form fills and submit; no mocked engine or injected result."
+}

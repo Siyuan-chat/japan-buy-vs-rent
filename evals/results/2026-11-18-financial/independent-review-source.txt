@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+import {runSimulation,analyzeBreakEven} from './core/index.js';
+const base={purchasePriceYen:1200,downPaymentYen:0,initialLiquidAssetsYen:2000,rentalInitialCostsYen:0,annualMortgageRate:0,mortgageTermMonths:12,annualHousePriceGrowth:0,annualAlternativeReturn:0,annualRentGrowth:0,annualOwnershipCostGrowth:0,comparableRentMonthlyYen:100,managementFeeMonthlyYen:0,repairReserveMonthlyYen:0,maintenanceMonthlyYen:0,propertyTaxMonthlyYen:0,insuranceMonthlyYen:0,holdingPeriodMonths:12,purchaseCostRule:{mode:'fixed_amount',amountYen:0},sellingCostRule:{mode:'fixed_amount',amountYen:0}};
+let count=0,maxError=0; const records=[];
+function eq(actual,expected,label,tol=1e-6){const e=Math.abs(actual-expected);maxError=Math.max(maxError,e);assert.ok(e<=tol,`${label}: ${actual} != ${expected}`);count++;}
+function record(name,input,check){const r=runSimulation({...base,...input});check(r);records.push({name,decision:r.decision,breakEven:r.breakEven});}
+record('zero-rate loan: principal is wealth, not consumption',{},r=>{eq(r.decision.buyNetWorthYen,3200,'buy');eq(r.decision.rentNetWorthYen,2000,'rent');eq(r.decision.buyEconomicCostYen,0,'economic');});
+record('rent mandatory monthly fees change the comparison',{comparableRentMonthlyYen:110},r=>eq(r.decision.buyMinusRentYen,1320,'rent inclusive fee'));
+record('cash purchase is equivalent when alternative return zero',{downPaymentYen:1200},r=>eq(r.decision.buyMinusRentYen,1200,'cash-v-loan differential'));
+record('month zero subtracts transaction costs, never down payment twice',{downPaymentYen:300,purchaseCostRule:{mode:'fixed_amount',amountYen:50},rentalInitialCostsYen:20,sellingCostRule:{mode:'combined',rate:.1,amountYen:10}},r=>eq(r.timeSeries[0].buyMinusRentYen,-160,'month zero'));
+record('negative sale proceeds survive liquidation',{holdingPeriodMonths:1,annualHousePriceGrowth:-.99,sellingCostRule:{mode:'fixed_amount',amountYen:500}},r=>assert.ok(r.decision.saleProceedsYen<0));
+record('full payoff: housing payment ceases after maturity',{mortgageTermMonths:1,holdingPeriodMonths:2},r=>{eq(r.timeSeries[1].mortgagePaymentYen,1200,'payoff');eq(r.timeSeries[2].mortgagePaymentYen,0,'after payoff');});
+// Effective return of 2^12-1 is outside the model domain; choose 1% monthly,
+// then independently use 1.01 rather than the production rate converter.
+record('opportunity cost of down payment, end-month savings timing',{downPaymentYen:1200,annualAlternativeReturn:1.01**12-1,holdingPeriodMonths:1},r=>{eq(r.decision.buyPortfolioYen,800*1.01+100,'cash buyer saving');eq(r.decision.rentPortfolioYen,2000*1.01,'rent portfolio');eq(r.decision.buyMinusRentYen,88,'opportunity cost');});
+record('economic cost excludes appreciation',{annualHousePriceGrowth:.12},r=>{eq(r.decision.propertyValueYen,1344,'annual appreciation');eq(r.decision.buyEconomicCostYen,0,'no financing or transaction consumption');});
+// Independent deterministic cases: month-by-month balance-sheet identity does
+// not depend on the engine investment-contribution implementation.
+for(let k=0;k<200;k++){
+ const input={...base,purchasePriceYen:100000+k*791,downPaymentYen:k%3?0:50000,initialLiquidAssetsYen:300000,rentalInitialCostsYen:k*7,annualMortgageRate:(k%9)/100,mortgageTermMonths:1+k%48,annualHousePriceGrowth:(k%13-6)/100,annualAlternativeReturn:(k%17-8)/100,annualRentGrowth:(k%7-3)/100,annualOwnershipCostGrowth:(k%5-2)/100,comparableRentMonthlyYen:1000+k*11,managementFeeMonthlyYen:300+k,holdingPeriodMonths:60,purchaseCostRule:{mode:'fixed_amount',amountYen:k*13},sellingCostRule:{mode:'combined',rate:.03,amountYen:200}};
+ const r=runSimulation(input),p0=input.purchasePriceYen-input.downPaymentYen;
+ let cumPrincipal=0,cumInterest=0,cumOwner=0,cumRent=0;
+ eq(r.timeSeries[0].buyMinusRentYen,-k*13+k*7-input.purchasePriceYen*.03-200,'initial wealth');
+ for(let m=1;m<=60;m++){
+  const a=r.timeSeries[m-1],b=r.timeSeries[m];
+  const own=(300+k)*Math.pow(1+input.annualOwnershipCostGrowth,(m-1)/12);
+  const rent=input.comparableRentMonthlyYen*Math.pow(1+input.annualRentGrowth,(m-1)/12);
+  const gainRate=Math.pow(1+input.annualAlternativeReturn,1/12)-1;
+  const expectedChange=(b.propertyValueYen-a.propertyValueYen)-(b.sellingCostsYen-a.sellingCostsYen)-a.mortgageBalanceYen*input.annualMortgageRate/12-own+rent+(a.buyPortfolioYen-a.rentPortfolioYen)*gainRate;
+  eq(b.buyMinusRentYen-a.buyMinusRentYen,expectedChange,'wealth identity',1e-5);
+  eq(b.mortgageBalanceYen,a.mortgageBalanceYen-b.principalYen,'loan balance');
+  eq(b.buyHousingOutflowYen+b.buyPortfolioYen-a.buyPortfolioYen*(1+gainRate),b.sharedHousingBudgetYen,'buy funding',1e-5);
+  eq(b.rentHousingOutflowYen+b.rentPortfolioYen-a.rentPortfolioYen*(1+gainRate),b.sharedHousingBudgetYen,'rent funding',1e-5);
+  cumPrincipal+=b.principalYen;cumInterest+=a.mortgageBalanceYen*input.annualMortgageRate/12;cumOwner+=own;cumRent+=rent;
+  eq(b.buyEconomicCostYen,k*13+cumInterest+cumOwner+b.sellingCostsYen,'consumption identity',1e-5);
+  eq(b.rentEconomicCostYen,k*7+cumRent,'rent consumption',1e-5);
+ }
+ eq(cumPrincipal,p0,'full principal repaid',1e-5);
+}
+for(const [path,expected] of [[[-1,0,-1,0],{alreadyAheadAtMonthZero:false,firstCrossingMonth:1,sustainedCrossingMonth:3,transitions:3}],[[0,-1,0,-1],{alreadyAheadAtMonthZero:true,firstCrossingMonth:2,sustainedCrossingMonth:null,transitions:3}],[[-.02,-.005,.005],{alreadyAheadAtMonthZero:false,firstCrossingMonth:1,sustainedCrossingMonth:1,transitions:1}]]){assert.deepEqual(analyzeBreakEven(path.map((v,month)=>({month,buyMinusRentYen:v}))),expected);count++;}
+const receipt={ok:true,checks:count,maxAbsoluteErrorYen:maxError,randomizedCases:200,monthsPerCase:60,records};
+writeFileSync(new URL('./receipt.json',import.meta.url),JSON.stringify(receipt,null,2));
+console.log(JSON.stringify({ok:true,checks:count,maxAbsoluteErrorYen:maxError,randomizedCases:200,monthsPerCase:60,receipt:'artifacts/financial-review-20261118/receipt.json'}));

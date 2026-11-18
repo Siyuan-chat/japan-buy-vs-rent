@@ -58,7 +58,8 @@ Mortgage principal/interest semantics were cross-checked against [CFPB's amortiz
 
 ## Acceptance status
 
-This is a **0.1.1-dev candidate**, with financial engine 0.1.0/schema 1. Latest checks are in [VALIDATION.md](VALIDATION.md).
+This is a **0.1.2-dev candidate**, with financial engine 0.1.0/schema 1. Latest checks are in [VALIDATION.md](VALIDATION.md).
+The [independent financial-model review](docs/financial-model-review.md) reconciled cash flow, opportunity cost, sale equity and break-even using a separately written 80-digit Decimal reference and independent accounting checks. Core formulas were unchanged; rental-fee input guidance and repeated-crossing display were corrected. The reproducible audit is `npm run audit:financial` (Python 3 standard library required for development only).
 The 2026-11-18 evaluation executed seven model routing choices, eight host workflow scenarios and five adversarial scenarios, including actual screenshot/PDF reads and a dated public listing. See [behavioral evidence](evals/results/2026-11-18/summary.json). Routing choices were not seven fresh automatic-discovery sessions. Initial failures and the final corrections are retained.
 
 The real-page demonstration preserves unknowns, then uses an explicit fictional completion profile to exercise freeze, analysis and seven sensitivity scenarios. It does not confirm current availability or personal financing. Source excerpts, retrieval dates and test assumptions are in `evals/real-listing/`; replay the recorded workflow without network access:
