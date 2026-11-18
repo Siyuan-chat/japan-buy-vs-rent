@@ -1,0 +1,14 @@
+{
+  "property": {
+    "purchasePriceYen": 64000000
+  },
+  "sources": [],
+  "evidence": [
+    {
+      "field": "/property/purchasePriceYen",
+      "value": 64000000,
+      "category": "USER INPUT",
+      "note": "本任务用户明确说明东京房屋价格6400万。"
+    }
+  ]
+}

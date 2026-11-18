@@ -14,11 +14,12 @@ const sections={
   assumptions:object({annualPropertyGrowthRate:rate(),annualInvestmentReturnRate:rate(),annualOwnershipCostGrowthRate:rate(),initialLiquidAssetsYen:n()}),
   decision:object({holdingPeriodMonths:months()}),
   sources:{type:'array',items:{...object({id:str(),kind:{enum:['url','pdf','image','text','user'],type:'string'},locator:str(),accessedAt:str()}),required:['id','kind','locator','accessedAt']}},
-  evidence:{type:'array',items:{...object({field:{type:'string',pattern:'^/'},value:{type:['number','string','boolean','null']},category:{type:'string',enum:['FACT','USER INPUT','ESTIMATE','ASSUMPTION']},sourceId:str(),note:str(),method:str(),conflict:{type:'boolean'}}),required:['field','value','category','note']}}
+  evidence:{type:'array',items:{...object({field:{type:'string',pattern:'^/'},value:{type:['number','string','boolean','null']},category:{type:'string',enum:['FACT','USER INPUT','ESTIMATE','ASSUMPTION']},sourceId:str(),note:str(),method:str(),conflict:{type:'boolean'}}),required:['field','value','category','note']}},
+  resolutions:{type:'array',items:{...object({field:{type:'string',pattern:'^/'},value:{type:['number','string','boolean']},reason:str()}),required:['field','value','reason']}}
 };
 const draft={...object(sections),$schema:'https://json-schema.org/draft/2020-12/schema',title:'Draft PropertyCase v1'};
 write('schemas/property-case.schema.json',draft);
-const ready=structuredClone(draft);ready.required=Object.keys(sections);
+const ready=structuredClone(draft);ready.required=Object.keys(sections).filter(k=>k!=='resolutions');
 for(const [k,s] of Object.entries(ready.properties)) if(s.type==='object') {s.required=Object.keys(s.properties).filter(p=>!['exclusiveAreaSqm','stationName','walkMinutes','address','builtYear','structure'].includes(p));for(const p of s.required) s.properties[p].type=s.properties[p].type.filter(t=>t!=='null');}
 write('schemas/frozen-property-case.schema.json',{...object({schemaVersion:{const:'1',type:'string'},engineVersion:{const:'0.1.0',type:'string'},inputHash:{type:'string',pattern:'^[a-f0-9]{64}$'},case:ready}),$schema:draft.$schema,required:['schemaVersion','engineVersion','inputHash','case']});
 const row=object(Object.fromEntries(['month','mortgageBalanceYen','propertyValueYen','sellingCostsYen','saleProceedsYen','buyPortfolioYen','rentPortfolioYen','buyNetWorthYen','rentNetWorthYen','buyMinusRentYen','buyEconomicCostYen','rentEconomicCostYen','buyHousingOutflowYen','rentHousingOutflowYen','mortgagePaymentYen','interestYen','principalYen','sharedHousingBudgetYen'].map(k=>[k,{type:'number'}])));row.required=Object.keys(row.properties).filter(k=>k!=='sharedHousingBudgetYen');

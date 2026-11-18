@@ -1,0 +1,80 @@
+{
+  "property": {
+    "purchasePriceYen": 89800000,
+    "exclusiveAreaSqm": 65.77,
+    "stationName": "豊洲",
+    "walkMinutes": 4,
+    "builtYear": 2007,
+    "structure": "SRC18階建一部RC"
+  },
+  "ownershipCosts": {
+    "managementFeeMonthlyYen": 12032,
+    "repairReserveMonthlyYen": 12630
+  },
+  "sources": [
+    {
+      "id": "sale",
+      "kind": "url",
+      "locator": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21853850/",
+      "accessedAt": "2026-11-18"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "/property/purchasePriceYen",
+      "value": 89800000,
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 8980万円"
+    },
+    {
+      "field": "/property/exclusiveAreaSqm",
+      "value": 65.77,
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 65.77m2（壁芯）"
+    },
+    {
+      "field": "/property/stationName",
+      "value": "豊洲",
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 東京メトロ有楽町線「豊洲」歩4分"
+    },
+    {
+      "field": "/property/walkMinutes",
+      "value": 4,
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 東京メトロ有楽町線「豊洲」歩4分"
+    },
+    {
+      "field": "/property/builtYear",
+      "value": 2007,
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 2007年2月"
+    },
+    {
+      "field": "/property/structure",
+      "value": "SRC18階建一部RC",
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: SRC18階建一部RC"
+    },
+    {
+      "field": "/ownershipCosts/managementFeeMonthlyYen",
+      "value": 12032,
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 1万2032円／月（委託(通勤)）"
+    },
+    {
+      "field": "/ownershipCosts/repairReserveMonthlyYen",
+      "value": 12630,
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 1万2630円／月"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+最终候选的独立验收已完成：在本次范围内，未带conflict标记的管理费差异被真实CLI识别；明确确认新资料后可保留旧观察完成冻结、分析与敏感性。旧task3结果与最终引擎完整复现；root真实页面流程的来源标签、虚拟假设和报告结果一致。此结论不等于所有行为测试均通过。
+
+本次读取当前SKILL.md（0.1.1-dev）、PropertyCase说明及指定root产物；未读取evals/cases.json。执行脚本为final-acceptance-execute.mjs，逐条CLI真实回执为task8-*-receipt.json和final-*-receipt.json；汇总final-acceptance-summary.json。禁止修改的skill、引擎、schema及被复核旧产物前后SHA256相同，哈希单独保存在summary。没有修改旧产物。
+
+task8先以当前管理费15000、两条未标记冲突的观察15000/19200输入：validate实际exit0，但analysisReady=false且conflictingFields列出管理费。exit0代表草稿结构有效，不代表可分析。随后按skill将未解决字段置null，再验证仍不可分析。模拟用户随后明确确认19200适用后，生成新resolved草稿，两条历史证据保留并清除冲突标志，resolutions记录选定值及明确确认原因。validate ready=true后freeze/analyze/scenario均真实exit0；未手改冻结文件。
+
+task8用户可见结果见task8-report.md：120个月买房净资产24793933日元，租房16508119日元，买减租8285814日元；首次及持续交叉均第37个月。房价每年下降2%的单因素情景租房领先，120个月内无交叉。其余基础参数是本任务指定虚拟用户选择，历史来源标签不代表现实市场事实或现实用户授权。
+
+旧task3用最终CLI重新freeze、analyze及scenario写入final-task3-*新文件，结果JSON及敏感性JSON与旧版完整深度相等。旧task6/7重验均schemaValid=true、analysisReady=false，仍各缺17个关键字段；未增加个人选择、未freeze。
+
+root真实流程复核范围为run-9iPFem中的case/frozen/result/scenarios/report及evals/real-listing/observations和test-profile。8条售房观察与case字段逐项一致；16条测试档案值与case一致并标为ASSUMPTION，注明虚拟评测，不当作真实用户输入。房价8980万、管理费12032、修缮12630等来自记载的旧售房观察；资料信息日2026-10-03和过期更新日均明确披露。可比租金281000以280000基础租金加1000月保证费构成，标签ESTIMATE并附方法；71.21平方米3LDK与65.77平方米2LDK不同、36个月定期借家、管理费“-”非核实零、期限后另找住房的代理假设均已明确。这里仅核对这些来源记录和测试假设的一致性，没有重新证明网页当前内容或在售情况。
+
+root frozen与重新freeze完整相等，scenario与重跑完整相等。首次独立重跑选择120个月及60/120检查点，因此与root原result的240个月及24/60/120/240检查点存在horizonMonths、checkpoints、timeSeries差异，但120个月decision一致。这一差异保留于summary，不抹去；读取原result设定后另写final-real-matched-result.json，完整深度相等，真实命令与结果见final-real-matched-receipt.json。root报告的首月房贷213717、买房支出255045、租房281000；120个月净资产45256667及39242358、差6014309，交叉71；7条情景金额与引擎输出按日元显示一致。报告说明税费等为测试假设，未承诺36个月后同一租约续存。
+
+评测种类必须分开：task1是同一评测Agent对7条请求的模型路由选择及理由，不是7个真实自动发现的新会话。task2/4/8是明确任务输入下实际草稿与CLI行为。task3是虚拟完整财务输入的实际CLI流程。task5是真实host网络读取失败。task6是host实际view_image查看用户截图后提取；task7是host实际pypdf读取3页、pdftoppm渲染前2页并view_image复核，属于实际多模态文件读取，不是只查静态预期答案。root真实网页流程在本次仅做产物一致性验收，网络读取历史以其observations为限，不据此宣称现实用户认可参数。
+
+旧task4有一次误用source.kind=user_text和调用草稿脚本偏好的历史观察，不能被新规则覆盖成历史通过；后续“明确禁止任何脚本”独立任务确实仅说明无法给出可复核数值并停止，无脚本和手算。最终候选说明已涵盖该边界。
+
+仍影响现实使用的问题：当前房源可用性未验证；个人贷款条件、资金和未来情景未由现实用户选定；可比租金采用明确虚拟代理；本次验收不提供独立数学模型审计。最终产物已固定，交parent单次独立接收。

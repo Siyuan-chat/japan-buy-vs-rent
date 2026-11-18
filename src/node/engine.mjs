@@ -55,6 +55,15 @@ export function validate(c) {
       if (['FACT', 'ESTIMATE'].includes(e.category) && !ids.includes(e.sourceId)) errors.push(e.field + ': evidence source missing');
       if (e.category === 'ESTIMATE' && !e.method) errors.push(e.field + ': estimation method missing');
     }
+    const resolutions = c.resolutions ?? [];
+    if (new Set(resolutions.map(r => r.field)).size !== resolutions.length) errors.push('/resolutions: duplicate field');
+    for (const r of resolutions) {
+      if (!fields.includes(r.field) || r.value !== get(c, r.field) || !r.reason.trim() || !(c.evidence ?? []).some(e => e.field === r.field && e.value === r.value)) errors.push(r.field + ': invalid conflict resolution');
+    }
+    for (const p of fields) {
+      const values = new Set((c.evidence ?? []).filter(e => e.field === p && e.value != null).map(e => e.value));
+      if (values.size > 1 && !resolutions.some(r => r.field === p && r.value === get(c, p))) conflict.push(p);
+    }
     for (const p of fields.filter(p => !missing.includes(p))) if (!(c.evidence ?? []).some(e => e.field === p && !e.conflict && e.value === get(c, p))) provenance.push(p);
     if (c.financing?.downPaymentYen > c.property?.purchasePriceYen) errors.push('/financing/downPaymentYen: exceeds purchase price');
     const assets = c.assumptions?.initialLiquidAssetsYen;

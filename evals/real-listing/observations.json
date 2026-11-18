@@ -1,0 +1,81 @@
+{
+  "retrievedAt": "2026-11-18",
+  "purpose": "Real public listing workflow test; not the user's selected home or current availability confirmation",
+  "sale": {
+    "url": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21853850/",
+    "scrapeId": "01a1ecf7-44b6-775a-a631-c12d06b55b3d",
+    "status": 200,
+    "listingInformationDate": "2026-10-03",
+    "nextUpdateDate": "2026-10-11",
+    "freshness": "STALE_AS_OF_RETRIEVAL",
+    "facts": [
+      {
+        "field": "/property/purchasePriceYen",
+        "value": 89800000,
+        "quote": "8980万円",
+        "normalization": "8980 × 10000 JPY"
+      },
+      {
+        "field": "/property/exclusiveAreaSqm",
+        "value": 65.77,
+        "quote": "65.77m2（壁芯）"
+      },
+      {
+        "field": "/property/stationName",
+        "value": "豊洲",
+        "quote": "東京メトロ有楽町線「豊洲」歩4分"
+      },
+      {
+        "field": "/property/walkMinutes",
+        "value": 4,
+        "quote": "東京メトロ有楽町線「豊洲」歩4分"
+      },
+      {
+        "field": "/property/builtYear",
+        "value": 2007,
+        "quote": "2007年2月"
+      },
+      {
+        "field": "/property/structure",
+        "value": "SRC18階建一部RC",
+        "quote": "SRC18階建一部RC"
+      },
+      {
+        "field": "/ownershipCosts/managementFeeMonthlyYen",
+        "value": 12032,
+        "quote": "1万2032円／月（委託(通勤)）",
+        "normalization": "1 × 10000 + 2032 JPY"
+      },
+      {
+        "field": "/ownershipCosts/repairReserveMonthlyYen",
+        "value": 12630,
+        "quote": "1万2630円／月",
+        "normalization": "1 × 10000 + 2630 JPY"
+      }
+    ]
+  },
+  "rental": {
+    "url": "https://suumo.jp/chintai/bc_100529400289/",
+    "scrapeId": "01a1ecf7-a745-742f-9c8f-641d3d5b1e0a",
+    "status": 200,
+    "listingInformationDate": "2026-11-17",
+    "baseRentMonthlyYen": 280000,
+    "mandatoryGuaranteeFeeMonthlyYen": 1000,
+    "managementFeeAdvertised": "-",
+    "exclusiveAreaSqm": 71.21,
+    "layout": "3LDK",
+    "fixedTermMonths": 36,
+    "quotes": [
+      "28万円",
+      "71.21m2",
+      "定期借家 3年",
+      "月額保証委託料：１０００円",
+      "2026/11/17"
+    ],
+    "limitations": "Different size/layout from 65.77sqm 2LDK sale unit; management fee '-' is not a verified zero; cannot promise same lease after 36 months."
+  },
+  "excludedComparable": {
+    "url": "https://suumo.jp/chintai/bc_100534240535/",
+    "reason": "Fixed-term 24 months, 75.93sqm; unnecessary duplicate for this bounded test."
+  }
+}

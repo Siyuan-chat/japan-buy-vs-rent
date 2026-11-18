@@ -328,6 +328,35 @@
           "note"
         ]
       }
+    },
+    "resolutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "field",
+          "value",
+          "reason"
+        ]
+      }
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",

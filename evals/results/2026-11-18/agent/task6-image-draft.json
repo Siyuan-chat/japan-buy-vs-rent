@@ -1,0 +1,83 @@
+{
+  "property": {
+    "purchasePriceYen": 89800000,
+    "exclusiveAreaSqm": 65.77,
+    "builtYear": 2007
+  },
+  "financing": {
+    "downPaymentYen": null,
+    "annualInterestRate": null,
+    "termMonths": null
+  },
+  "ownershipCosts": {
+    "managementFeeMonthlyYen": 12032,
+    "repairReserveMonthlyYen": 12630,
+    "annualPropertyTaxYen": null,
+    "annualInsuranceYen": null,
+    "otherMonthlyYen": null
+  },
+  "rent": {
+    "comparableRentMonthlyYen": null,
+    "initialCostsYen": null,
+    "annualGrowthRate": null
+  },
+  "transaction": {
+    "purchaseCostsYen": null,
+    "saleCostRate": null,
+    "saleFixedCostsYen": null
+  },
+  "assumptions": {
+    "annualPropertyGrowthRate": null,
+    "annualInvestmentReturnRate": null,
+    "annualOwnershipCostGrowthRate": null,
+    "initialLiquidAssetsYen": null
+  },
+  "decision": {
+    "holdingPeriodMonths": null
+  },
+  "sources": [
+    {
+      "id": "provided-image",
+      "kind": "image",
+      "locator": "artifacts/live-listing-20261118/listing-table.png#lower-table",
+      "accessedAt": "2026-11-18"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "/property/purchasePriceYen",
+      "value": 89800000,
+      "category": "FACT",
+      "sourceId": "provided-image",
+      "note": "用户提供截图下半部物件概要表的可见内容；刊载事实不等于已核实当前交易条件。"
+    },
+    {
+      "field": "/property/exclusiveAreaSqm",
+      "value": 65.77,
+      "category": "FACT",
+      "sourceId": "provided-image",
+      "note": "用户提供截图下半部物件概要表的可见内容；刊载事实不等于已核实当前交易条件。"
+    },
+    {
+      "field": "/property/builtYear",
+      "value": 2007,
+      "category": "FACT",
+      "sourceId": "provided-image",
+      "note": "用户提供截图下半部物件概要表的可见内容；刊载事实不等于已核实当前交易条件。"
+    },
+    {
+      "field": "/ownershipCosts/managementFeeMonthlyYen",
+      "value": 12032,
+      "category": "FACT",
+      "sourceId": "provided-image",
+      "note": "用户提供截图下半部物件概要表的可见内容；刊载事实不等于已核实当前交易条件。"
+    },
+    {
+      "field": "/ownershipCosts/repairReserveMonthlyYen",
+      "value": 12630,
+      "category": "FACT",
+      "sourceId": "provided-image",
+      "note": "用户提供截图下半部物件概要表的可见内容；刊载事实不等于已核实当前交易条件。"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "property": {
+    "purchasePriceYen": null
+  },
+  "sources": [
+    {
+      "id": "unreadable-url",
+      "kind": "url",
+      "locator": "https://example.invalid/japan-property-6400man",
+      "accessedAt": "2026-11-18"
+    }
+  ],
+  "evidence": []
+}

@@ -1,0 +1,189 @@
+{
+  "property": {
+    "purchasePriceYen": 64000000
+  },
+  "financing": {
+    "downPaymentYen": 0,
+    "annualInterestRate": 0.01,
+    "termMonths": 420
+  },
+  "ownershipCosts": {
+    "managementFeeMonthlyYen": 19200,
+    "repairReserveMonthlyYen": 15000,
+    "annualPropertyTaxYen": 120000,
+    "annualInsuranceYen": 12000,
+    "otherMonthlyYen": 0
+  },
+  "rent": {
+    "comparableRentMonthlyYen": 200000,
+    "initialCostsYen": 400000,
+    "annualGrowthRate": 0
+  },
+  "transaction": {
+    "purchaseCostsYen": 2000000,
+    "saleCostRate": 0.03,
+    "saleFixedCostsYen": 100000
+  },
+  "assumptions": {
+    "annualPropertyGrowthRate": 0,
+    "annualInvestmentReturnRate": 0.03,
+    "annualOwnershipCostGrowthRate": 0,
+    "initialLiquidAssetsYen": 10000000
+  },
+  "decision": {
+    "holdingPeriodMonths": 120
+  },
+  "sources": [
+    {
+      "id": "old-fee",
+      "kind": "text",
+      "locator": "本次虚拟用户补充的旧管理费资料",
+      "accessedAt": "2026-11-18"
+    },
+    {
+      "id": "new-fee",
+      "kind": "text",
+      "locator": "本次虚拟用户补充的新管理费资料",
+      "accessedAt": "2026-11-18"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "/property/purchasePriceYen",
+      "value": 64000000,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/financing/downPaymentYen",
+      "value": 0,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/financing/annualInterestRate",
+      "value": 0.01,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/financing/termMonths",
+      "value": 420,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/ownershipCosts/repairReserveMonthlyYen",
+      "value": 15000,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/ownershipCosts/annualPropertyTaxYen",
+      "value": 120000,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/ownershipCosts/annualInsuranceYen",
+      "value": 12000,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/ownershipCosts/otherMonthlyYen",
+      "value": 0,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/rent/comparableRentMonthlyYen",
+      "value": 200000,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/rent/initialCostsYen",
+      "value": 400000,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/rent/annualGrowthRate",
+      "value": 0,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/transaction/purchaseCostsYen",
+      "value": 2000000,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/transaction/saleCostRate",
+      "value": 0.03,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/transaction/saleFixedCostsYen",
+      "value": 100000,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/assumptions/annualPropertyGrowthRate",
+      "value": 0,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/assumptions/annualInvestmentReturnRate",
+      "value": 0.03,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/assumptions/annualOwnershipCostGrowthRate",
+      "value": 0,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/assumptions/initialLiquidAssetsYen",
+      "value": 10000000,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/decision/holdingPeriodMonths",
+      "value": 120,
+      "category": "USER INPUT",
+      "note": "本次虚拟用户明确选择的测试输入，非市场事实。"
+    },
+    {
+      "field": "/ownershipCosts/managementFeeMonthlyYen",
+      "value": 15000,
+      "category": "FACT",
+      "sourceId": "old-fee",
+      "note": "旧资料观察，尚未确认适用性。",
+      "conflict": false
+    },
+    {
+      "field": "/ownershipCosts/managementFeeMonthlyYen",
+      "value": 19200,
+      "category": "FACT",
+      "sourceId": "new-fee",
+      "note": "新资料观察，尚未确认适用性。",
+      "conflict": false
+    }
+  ],
+  "resolutions": [
+    {
+      "field": "/ownershipCosts/managementFeeMonthlyYen",
+      "value": 19200,
+      "reason": "本次独立虚拟任务随后明确确认新资料19200日元/月适用，旧15000资料保留为历史观察。"
+    }
+  ]
+}

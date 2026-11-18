@@ -1,0 +1,72 @@
+{
+  "reportNumbers": [
+    {
+      "field": "firstMonthMortgage",
+      "display": "213,717",
+      "present": true
+    },
+    {
+      "field": "firstMonthBuyOutflow",
+      "display": "255,045",
+      "present": true
+    },
+    {
+      "field": "firstMonthRentOutflow",
+      "display": "281,000",
+      "present": true
+    },
+    {
+      "field": "buyNetWorth",
+      "display": "45,256,667",
+      "present": true
+    },
+    {
+      "field": "rentNetWorth",
+      "display": "39,242,358",
+      "present": true
+    },
+    {
+      "field": "difference",
+      "display": "6,014,309",
+      "present": true
+    }
+  ],
+  "scenarioNumbers": [
+    {
+      "name": "price-down",
+      "display": "-9,870,467",
+      "present": true
+    },
+    {
+      "name": "price-up",
+      "display": "25,031,039",
+      "present": true
+    },
+    {
+      "name": "return-down",
+      "display": "11,356,116",
+      "present": true
+    },
+    {
+      "name": "return-up",
+      "display": "-383,326",
+      "present": true
+    },
+    {
+      "name": "interest-up",
+      "display": "-1,164,779",
+      "present": true
+    },
+    {
+      "name": "rent-down",
+      "display": "1,906,018",
+      "present": true
+    },
+    {
+      "name": "rent-up",
+      "display": "10,122,599",
+      "present": true
+    }
+  ],
+  "matchingResultReceipt": true
+}

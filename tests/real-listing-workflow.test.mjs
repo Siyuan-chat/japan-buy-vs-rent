@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+test('recorded real listing replay blocks unknowns and runs only after explicit test assumptions',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'bvr-real-listing-'));
+  const run=spawnSync(process.execPath,['evals/run-real-listing.mjs',dir],{encoding:'utf8'});
+  assert.equal(run.status,0,run.stderr);
+  const receipt=JSON.parse(run.stdout);
+  assert.equal(receipt.completedAnalysisReady,true);
+  assert.equal(receipt.sourceOnlyAnalysisReady,false);
+  assert.equal(receipt.researchOnlyAnalysisReady,false);
+  assert.equal(receipt.reproducibleFreeze,true);
+  assert.equal(receipt.sensitivityScenarios,7);
+  assert.equal(existsSync(join(receipt.outputDir,'must-not-exist.json')),false);
+  const c=JSON.parse(readFileSync(join(receipt.outputDir,'case.json'),'utf8'));
+  const fixed=c.evidence.filter(e=>e.category==='ASSUMPTION');
+  assert.ok(fixed.every(e=>e.note.includes('Fictional evaluation')));
+  assert.ok(c.evidence.find(e=>e.field==='/rent/comparableRentMonthlyYen').note.includes('36-month'));
+});

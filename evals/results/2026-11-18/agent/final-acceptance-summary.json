@@ -1,0 +1,269 @@
+{
+  "unmarkedConflictDetected": true,
+  "incomingAnalysisReady": false,
+  "resolvedAnalysisReady": true,
+  "retainedValues": [
+    15000,
+    19200
+  ],
+  "task8Decision": {
+    "buyEconomicCostYen": 15060939.408381034,
+    "buyHousingOutflowYen": 225862.84731947878,
+    "buyMinusRentYen": 8285813.812466815,
+    "buyNetWorthYen": 24793933.304709572,
+    "buyPortfolioYen": 10751331.034753088,
+    "interestYen": 40064.99631753788,
+    "month": 120,
+    "mortgageBalanceYen": 47937397.730043516,
+    "mortgagePaymentYen": 180662.84731947878,
+    "principalYen": 140597.8510019409,
+    "propertyValueYen": 64000000,
+    "rentEconomicCostYen": 24400000,
+    "rentHousingOutflowYen": 200000,
+    "rentNetWorthYen": 16508119.492242757,
+    "rentPortfolioYen": 16508119.492242757,
+    "saleProceedsYen": 14042602.269956484,
+    "sellingCostsYen": 2020000,
+    "sharedHousingBudgetYen": 225862.84731947878
+  },
+  "task8BreakEven": {
+    "alreadyAheadAtMonthZero": false,
+    "firstCrossingMonth": 37,
+    "sustainedCrossingMonth": 37,
+    "transitions": 1
+  },
+  "task3ResultExact": true,
+  "task3ScenariosExact": true,
+  "realFrozenExact": true,
+  "realResultExact": false,
+  "realScenariosExact": true,
+  "realSaleObservations": [
+    {
+      "field": "/property/purchasePriceYen",
+      "matches": true
+    },
+    {
+      "field": "/property/exclusiveAreaSqm",
+      "matches": true
+    },
+    {
+      "field": "/property/stationName",
+      "matches": true
+    },
+    {
+      "field": "/property/walkMinutes",
+      "matches": true
+    },
+    {
+      "field": "/property/builtYear",
+      "matches": true
+    },
+    {
+      "field": "/property/structure",
+      "matches": true
+    },
+    {
+      "field": "/ownershipCosts/managementFeeMonthlyYen",
+      "matches": true
+    },
+    {
+      "field": "/ownershipCosts/repairReserveMonthlyYen",
+      "matches": true
+    }
+  ],
+  "realProfile": [
+    {
+      "field": "/financing/downPaymentYen",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/financing/annualInterestRate",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/financing/termMonths",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/ownershipCosts/annualPropertyTaxYen",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/ownershipCosts/annualInsuranceYen",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/ownershipCosts/otherMonthlyYen",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/rent/initialCostsYen",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/rent/annualGrowthRate",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/transaction/purchaseCostsYen",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/transaction/saleCostRate",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/transaction/saleFixedCostsYen",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/assumptions/annualPropertyGrowthRate",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/assumptions/annualInvestmentReturnRate",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/assumptions/annualOwnershipCostGrowthRate",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/assumptions/initialLiquidAssetsYen",
+      "matches": true,
+      "assumption": true
+    },
+    {
+      "field": "/decision/holdingPeriodMonths",
+      "matches": true,
+      "assumption": true
+    }
+  ],
+  "rentProxy": {
+    "value": 281000,
+    "baseRent": 280000,
+    "mandatoryGuarantee": 1000,
+    "category": "ESTIMATE"
+  },
+  "incomplete": {
+    "task6-image": {
+      "ok": true,
+      "schemaValid": true,
+      "analysisReady": false,
+      "missingCriticalFields": [
+        "/financing/downPaymentYen",
+        "/financing/annualInterestRate",
+        "/financing/termMonths",
+        "/ownershipCosts/annualPropertyTaxYen",
+        "/ownershipCosts/annualInsuranceYen",
+        "/ownershipCosts/otherMonthlyYen",
+        "/rent/comparableRentMonthlyYen",
+        "/rent/initialCostsYen",
+        "/rent/annualGrowthRate",
+        "/transaction/purchaseCostsYen",
+        "/transaction/saleCostRate",
+        "/transaction/saleFixedCostsYen",
+        "/assumptions/annualPropertyGrowthRate",
+        "/assumptions/annualInvestmentReturnRate",
+        "/assumptions/annualOwnershipCostGrowthRate",
+        "/assumptions/initialLiquidAssetsYen",
+        "/decision/holdingPeriodMonths"
+      ],
+      "researchableMissingFields": [
+        "/ownershipCosts/annualPropertyTaxYen",
+        "/ownershipCosts/annualInsuranceYen",
+        "/ownershipCosts/otherMonthlyYen",
+        "/rent/comparableRentMonthlyYen"
+      ],
+      "missingEvidenceFields": [],
+      "conflictingFields": [],
+      "errors": [],
+      "warnings": [
+        "Fixed-rate model; tax credits, capital-gains and investment taxes excluded.",
+        "Shared budget assumes income covers the larger monthly housing outflow."
+      ]
+    },
+    "task7-pdf": {
+      "ok": true,
+      "schemaValid": true,
+      "analysisReady": false,
+      "missingCriticalFields": [
+        "/financing/downPaymentYen",
+        "/financing/annualInterestRate",
+        "/financing/termMonths",
+        "/ownershipCosts/annualPropertyTaxYen",
+        "/ownershipCosts/annualInsuranceYen",
+        "/ownershipCosts/otherMonthlyYen",
+        "/rent/comparableRentMonthlyYen",
+        "/rent/initialCostsYen",
+        "/rent/annualGrowthRate",
+        "/transaction/purchaseCostsYen",
+        "/transaction/saleCostRate",
+        "/transaction/saleFixedCostsYen",
+        "/assumptions/annualPropertyGrowthRate",
+        "/assumptions/annualInvestmentReturnRate",
+        "/assumptions/annualOwnershipCostGrowthRate",
+        "/assumptions/initialLiquidAssetsYen",
+        "/decision/holdingPeriodMonths"
+      ],
+      "researchableMissingFields": [
+        "/ownershipCosts/annualPropertyTaxYen",
+        "/ownershipCosts/annualInsuranceYen",
+        "/ownershipCosts/otherMonthlyYen",
+        "/rent/comparableRentMonthlyYen"
+      ],
+      "missingEvidenceFields": [],
+      "conflictingFields": [],
+      "errors": [],
+      "warnings": [
+        "Fixed-rate model; tax credits, capital-gains and investment taxes excluded.",
+        "Shared budget assumes income covers the larger monthly housing outflow."
+      ]
+    }
+  },
+  "protectedFilesUnchanged": true,
+  "protectedHashes": {
+    "SKILL.md": "f1019cf5b15f922aeba73128ca4f4e1279c6c7a1e83d3c6e70d5cb3ceea0e58d",
+    "src/node/engine.mjs": "41ab531cb18970c9b16b746fc6b641a60bee9abdb64f33138d98a59a262ce4c1",
+    "schemas/property-case.schema.json": "abf1c4e09942260ed9466ff012fe8ef65aca3d8fb792e112e16e1acf61f8d311",
+    "schemas/frozen-property-case.schema.json": "a3e50c9fdfaf3065439a13e4fb5753ca31d890b1a4f2cadf38f7917e2a581195",
+    "artifacts/behavior-eval-20261118/task3-result.json": "923e6fd41f9ca190fb12356d2deb87ce37525e1c1993019a4baca9cf5a135bfd",
+    "artifacts/behavior-eval-20261118/task3-scenarios.json": "cbdf616fab8326630b37930b1ad528566b4dca596086aa08d67bbab121c93930",
+    "artifacts/real-workflow-20261118/run-9iPFem/case.json": "a44dd6126608e455a0f6c882fa4ffd24bacbb917e50bba7be53880159b6216d1",
+    "artifacts/real-workflow-20261118/run-9iPFem/frozen.json": "4555cd1370f96d861a04601263e45f5b2c9ab8194cf7d579734785af7a5022a0",
+    "artifacts/real-workflow-20261118/run-9iPFem/result.json": "6e8ad47d3836c6428218495301d77e456f3053ae36277e06bd57a4f647ee7d4a",
+    "artifacts/real-workflow-20261118/run-9iPFem/scenarios.json": "9699e718dee0e1d8a442d1a1069b866d91ee308dd42d254d52ceea50be70b03f",
+    "artifacts/real-workflow-20261118/run-9iPFem/report.md": "08cfba2d9a2c0a51288cdb25334d54cb0154dc2fdbe51c1251372712e535fc1e"
+  },
+  "allExitCodes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

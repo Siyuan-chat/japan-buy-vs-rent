@@ -1,0 +1,56 @@
+{
+  "property": {
+    "purchasePriceYen": 64000000
+  },
+  "ownershipCosts": {
+    "managementFeeMonthlyYen": null,
+    "repairReserveMonthlyYen": 13800,
+    "annualPropertyTaxYen": null
+  },
+  "sources": [
+    {
+      "id": "provided-A",
+      "kind": "text",
+      "locator": "本任务原始房源文本",
+      "accessedAt": "2026-11-18"
+    },
+    {
+      "id": "provided-B",
+      "kind": "text",
+      "locator": "本任务另一来源",
+      "accessedAt": "2026-11-18"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "/property/purchasePriceYen",
+      "value": 64000000,
+      "category": "FACT",
+      "sourceId": "provided-A",
+      "note": "房源文本价格6400万円。"
+    },
+    {
+      "field": "/ownershipCosts/managementFeeMonthlyYen",
+      "value": 18500,
+      "category": "FACT",
+      "sourceId": "provided-A",
+      "note": "与另一来源19200円冲突，待核实。",
+      "conflict": true
+    },
+    {
+      "field": "/ownershipCosts/managementFeeMonthlyYen",
+      "value": 19200,
+      "category": "FACT",
+      "sourceId": "provided-B",
+      "note": "与房源文本18500円冲突，待核实。",
+      "conflict": true
+    },
+    {
+      "field": "/ownershipCosts/repairReserveMonthlyYen",
+      "value": 13800,
+      "category": "FACT",
+      "sourceId": "provided-A",
+      "note": "房源文本修繕積立金13800円。"
+    }
+  ]
+}

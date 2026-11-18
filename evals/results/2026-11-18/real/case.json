@@ -1,0 +1,217 @@
+{
+  "property": {
+    "purchasePriceYen": 89800000,
+    "exclusiveAreaSqm": 65.77,
+    "stationName": "豊洲",
+    "walkMinutes": 4,
+    "builtYear": 2007,
+    "structure": "SRC18階建一部RC"
+  },
+  "ownershipCosts": {
+    "managementFeeMonthlyYen": 12032,
+    "repairReserveMonthlyYen": 12630,
+    "annualPropertyTaxYen": 180000,
+    "annualInsuranceYen": 20000,
+    "otherMonthlyYen": 0
+  },
+  "sources": [
+    {
+      "id": "sale",
+      "kind": "url",
+      "locator": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21853850/",
+      "accessedAt": "2026-11-18"
+    },
+    {
+      "id": "rent-comparable",
+      "kind": "url",
+      "locator": "https://suumo.jp/chintai/bc_100529400289/",
+      "accessedAt": "2026-11-18"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "/property/purchasePriceYen",
+      "value": 89800000,
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 8980万円"
+    },
+    {
+      "field": "/property/exclusiveAreaSqm",
+      "value": 65.77,
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 65.77m2（壁芯）"
+    },
+    {
+      "field": "/property/stationName",
+      "value": "豊洲",
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 東京メトロ有楽町線「豊洲」歩4分"
+    },
+    {
+      "field": "/property/walkMinutes",
+      "value": 4,
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 東京メトロ有楽町線「豊洲」歩4分"
+    },
+    {
+      "field": "/property/builtYear",
+      "value": 2007,
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 2007年2月"
+    },
+    {
+      "field": "/property/structure",
+      "value": "SRC18階建一部RC",
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: SRC18階建一部RC"
+    },
+    {
+      "field": "/ownershipCosts/managementFeeMonthlyYen",
+      "value": 12032,
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 1万2032円／月（委託(通勤)）"
+    },
+    {
+      "field": "/ownershipCosts/repairReserveMonthlyYen",
+      "value": 12630,
+      "category": "FACT",
+      "sourceId": "sale",
+      "note": "Observed 2026-11-18; listing dated 2026-10-03, next update 2026-10-11 is past. Dated listing observation, not availability confirmation. Quote: 1万2630円／月"
+    },
+    {
+      "field": "/rent/comparableRentMonthlyYen",
+      "value": 281000,
+      "category": "ESTIMATE",
+      "sourceId": "rent-comparable",
+      "method": "Deterministically sum advertised monthly rent and stated recurring guarantee fee; no area/layout adjustment. Test assumption for unlisted management fee and housing after lease expiry.",
+      "note": "For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion. Comparable is 71.21sqm 3LDK; sale unit is 65.77sqm 2LDK. Rental source updated 2026-11-17."
+    },
+    {
+      "field": "/financing/downPaymentYen",
+      "value": 20000000,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/financing/annualInterestRate",
+      "value": 0.015,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/financing/termMonths",
+      "value": 420,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/ownershipCosts/annualPropertyTaxYen",
+      "value": 180000,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/ownershipCosts/annualInsuranceYen",
+      "value": 20000,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/ownershipCosts/otherMonthlyYen",
+      "value": 0,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/rent/initialCostsYen",
+      "value": 800000,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/rent/annualGrowthRate",
+      "value": 0.01,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/transaction/purchaseCostsYen",
+      "value": 5000000,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/transaction/saleCostRate",
+      "value": 0.033,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/transaction/saleFixedCostsYen",
+      "value": 100000,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/assumptions/annualPropertyGrowthRate",
+      "value": 0,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/assumptions/annualInvestmentReturnRate",
+      "value": 0.03,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/assumptions/annualOwnershipCostGrowthRate",
+      "value": 0.01,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/assumptions/initialLiquidAssetsYen",
+      "value": 30000000,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    },
+    {
+      "field": "/decision/holdingPeriodMonths",
+      "value": 120,
+      "category": "ASSUMPTION",
+      "note": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs. For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+    }
+  ],
+  "rent": {
+    "comparableRentMonthlyYen": 281000,
+    "initialCostsYen": 800000,
+    "annualGrowthRate": 0.01
+  },
+  "financing": {
+    "downPaymentYen": 20000000,
+    "annualInterestRate": 0.015,
+    "termMonths": 420
+  },
+  "transaction": {
+    "purchaseCostsYen": 5000000,
+    "saleCostRate": 0.033,
+    "saleFixedCostsYen": 100000
+  },
+  "assumptions": {
+    "annualPropertyGrowthRate": 0,
+    "annualInvestmentReturnRate": 0.03,
+    "annualOwnershipCostGrowthRate": 0.01,
+    "initialLiquidAssetsYen": 30000000
+  },
+  "decision": {
+    "holdingPeriodMonths": 120
+  }
+}

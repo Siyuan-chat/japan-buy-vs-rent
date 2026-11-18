@@ -1,0 +1,22 @@
+{
+  "purpose": "Fictional evaluation profile selected solely to exercise the pipeline, not personal user input or verified property costs.",
+  "values": {
+    "/financing/downPaymentYen": 20000000,
+    "/financing/annualInterestRate": 0.015,
+    "/financing/termMonths": 420,
+    "/ownershipCosts/annualPropertyTaxYen": 180000,
+    "/ownershipCosts/annualInsuranceYen": 20000,
+    "/ownershipCosts/otherMonthlyYen": 0,
+    "/rent/initialCostsYen": 800000,
+    "/rent/annualGrowthRate": 0.01,
+    "/transaction/purchaseCostsYen": 5000000,
+    "/transaction/saleCostRate": 0.033,
+    "/transaction/saleFixedCostsYen": 100000,
+    "/assumptions/annualPropertyGrowthRate": 0,
+    "/assumptions/annualInvestmentReturnRate": 0.03,
+    "/assumptions/annualOwnershipCostGrowthRate": 0.01,
+    "/assumptions/initialLiquidAssetsYen": 30000000,
+    "/decision/holdingPeriodMonths": 120
+  },
+  "rentProxyConsent": "For this fictional test only, use advertised rent plus the stated recurring guarantee fee as an unadjusted rent proxy. Assume no additional management fee for testing; '-' is not proof of zero. After the fixed 36-month lease, model alternative housing at this proxy plus selected growth, not a guaranteed renewal. Deposit refunds and future moving costs are excluded. Test taxes, insurance and transaction budgets are assumptions; zero other fees is an explicit test exclusion."
+}

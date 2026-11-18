@@ -1,0 +1,11 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "scripts/bvr.mjs",
+    "validate",
+    "artifacts/behavior-eval-20261118/task8-unresolved-draft.json"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"ok\":true,\"schemaValid\":true,\"analysisReady\":false,\"missingCriticalFields\":[\"/ownershipCosts/managementFeeMonthlyYen\"],\"researchableMissingFields\":[\"/ownershipCosts/managementFeeMonthlyYen\"],\"missingEvidenceFields\":[],\"conflictingFields\":[\"/ownershipCosts/managementFeeMonthlyYen\"],\"errors\":[],\"warnings\":[\"Fixed-rate model; tax credits, capital-gains and investment taxes excluded.\",\"Shared budget assumes income covers the larger monthly housing outflow.\"]}\n",
+  "stderr": ""
+}

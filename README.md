@@ -58,6 +58,16 @@ Mortgage principal/interest semantics were cross-checked against [CFPB's amortiz
 
 ## Acceptance status
 
-This is a local **0.1.0-dev candidate**, not a public v1 release.
-Code tests and skill format validation are recorded in VALIDATION.md. Behavioral eval cases are in evals/cases.json; creating them is not executing them. Full host URL/PDF/image workflows, independent agent behavior, and prompt-injection eval execution remain unaccepted. Private repository synchronization is separate from public release; no public release has been performed.
+This is a **0.1.1-dev candidate**, with financial engine 0.1.0/schema 1. Latest checks are in [VALIDATION.md](VALIDATION.md).
+The 2026-11-18 evaluation executed seven model routing choices, eight host workflow scenarios and five adversarial scenarios, including actual screenshot/PDF reads and a dated public listing. See [behavioral evidence](evals/results/2026-11-18/summary.json). Routing choices were not seven fresh automatic-discovery sessions. Initial failures and the final corrections are retained.
+
+The real-page demonstration preserves unknowns, then uses an explicit fictional completion profile to exercise freeze, analysis and seven sensitivity scenarios. It does not confirm current availability or personal financing. Source excerpts, retrieval dates and test assumptions are in `evals/real-listing/`; replay the recorded workflow without network access:
+
+```sh
+node evals/run-real-listing.mjs
+```
+
+Optional live capture for host image/PDF testing uses `scripts/capture-listing.mjs URL OUTPUT_DIR NODE_MODULES BROWSER_PATH` with an existing Playwright installation and headless Chromium-compatible browser. This creates a screenshot and browser-print PDF; it does not produce or claim an original broker PDF. Keep full captures local; only the minimum source observations and evidence records are versioned. Keep temporary checkouts outside discovered skill directories, or rename their SKILL.md snapshots, so host discovery does not register duplicate skills.
+
+Evidence validation now blocks conflicting retained values even without conflict flags. Resolve them explicitly using `resolutions`, preserving both observations. Current-price freshness, fixed-term rentals, mandatory recurring fees and explicit no-script requests are covered in the skill workflow. Private repository synchronization is separate from public release; no public release has been performed.
 No public distribution license has been selected; public licensing is deferred.

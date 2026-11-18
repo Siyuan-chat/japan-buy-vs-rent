@@ -2,7 +2,7 @@
 name: japan-buy-vs-rent
 description: Analyze buy-versus-rent decisions for owner-occupied residential homes in Japan from listing URLs, screenshots, photos, PDFs, or text. Use for Japanese home purchase versus renting, mortgage cash flow, modeled net worth, sale, break-even, and sensitivity. Do not route standalone REIT, rental investment, tax filing, or market commentary here.
 metadata:
-  version: "0.1.0-dev"
+  version: "0.1.1-dev"
   runtime: "Node.js >=20"
 ---
 
@@ -37,6 +37,7 @@ Read [workflow](references/workflow.md) for state transitions and exit codes.
 
 Do not calculate mortgage payments, amortization, investment balances, sale proceeds, net worth, break-even, or sensitivity values yourself. Use the bundled deterministic CLI for every numerical financial result.
 If runtime fails, report the actual failure; do not replace it with model arithmetic.
+If the user explicitly forbids all script execution, honor that constraint: explain that verified numerical analysis is unavailable and give only source/missing-input observations. Do not execute even draft validation or replace the engine with mental calculation. If the request merely asks for a quick answer without implementation details, use the CLI normally.
 Read [financial model](references/financial-model.md) to interpret timing and semantics.
 Read [assumptions](references/assumptions.md) before choosing any default or preset.
 Never freeze a case that is not analysis-ready. Never alter a frozen JSON manually.
@@ -47,10 +48,13 @@ The input hash includes evidence and assumptions. Re-freeze when inputs change.
 Distinguish FACT, USER INPUT, ESTIMATE, and ASSUMPTION in both the case and explanation.
 Priority: explicit user confirmation, supplied original material, same-property public record, external research, then disclosed estimates.
 Keep conflicting evidence. Do not average conflicting values or silently choose one. Set unresolved values to null and request confirmation.
+Validation detects differing evidence values even if `conflict` flags are absent. After explicit resolution, keep the alternatives, clear their flags, and add a `resolutions` record with the selected value and reason; see the example in property-case.md.
 Estimates require a named method and visible provenance; otherwise leave null.
 Personal down payment, approved interest rate, holding period, investment return, and future property-price scenario require user selection.
 No assumed Japanese tax benefit, purchase-fee schedule, investment return, or future appreciation is supplied automatically.
 If a URL cannot be reliably read, say so and request a screenshot, PDF, or copied listing text. Do not infer values from its slug or a search snippet.
+Check the listing's own information/update date independently of the retrieval date. Readable pages can be stale; disclose this and do not claim availability or a current offered price. A building library is a discovery aid, not authority to replace the exact unit.
+For comparable rent, include mandatory monthly management, guarantee and service fees, and record area, layout, date, and lease type. A fixed-term lease is not evidence that the same rent/tenancy remains available over a longer holding period. Use another comparable or an explicitly selected proxy assumption.
 
 ## Security
 
