@@ -2,6 +2,8 @@ node_modules/
 case.frozen.json
 result.json
 scenarios.json
+!evals/results/**/result.json
+!evals/results/**/scenarios.json
 artifacts/
 *.log
 

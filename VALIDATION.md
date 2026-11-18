@@ -4,7 +4,7 @@ Skill/package 0.1.1-dev; financial engine 0.1.0/schema 1. Formulas and the web U
 
 ## Current checks
 
-- Strict TypeScript build and 30 core/web/evidence tests passed; the later real-listing replay test passed separately (31 total). `npm run typecheck` passed. A clean tracked-file check and exact-commit CI follow synchronization.
+- Strict TypeScript build and 31 core/web/evidence/replay tests passed in a clean tracked-file export with locked dependency installation. The subsequent archive-completeness test also checks every recorded file's size and hash. `npm run typecheck` passed. The final tracked export includes 32 tests; exact-commit CI is verified after synchronization.
 - Skill-creator `quick_validate.py`: `Skill is valid!`.
 - Independent Agent executed seven model routing choices, eight workflow scenarios and five adversarial scenarios. The coordinator inspected the fixed evidence and independently checked the inputs/results. See [summary](evals/results/2026-11-18/summary.json) and [independent acceptance](evals/results/2026-11-18/agent/final-acceptance.md).
 - Screenshot was actually viewed before extraction. A real listing's browser-print PDF was read (three pages), rendered and visually checked (first two data pages). Both retained 17 missing computational fields and stopped before freezing.

@@ -1,0 +1,2 @@
+# Preserve the exact bytes referenced by the recorded evaluation manifest.
+evals/results/** -text
