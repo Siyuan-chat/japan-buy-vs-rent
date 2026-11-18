@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {spawn} from 'node:child_process';
+import {comparePlanning} from '../src/node/web-comparison.mjs';
+import {parseForm} from '../web/form-model.js';
+import {Client} from '@modelcontextprotocol/sdk/client/index.js';
+import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js';
+const [moduleDir,browserPath,caseFile,comparableFile,installedRoot]=process.argv.slice(2);
+if(!moduleDir||!browserPath)throw new Error('Usage: web-planning-browser NODE_MODULES BROWSER_PATH [CASE_JSON COMPARABLES_JSON INSTALLED_PLUGIN_ROOT]');
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),out=resolve(root,'artifacts/web-planning-20261118');mkdirSync(out,{recursive:true});
+const {chromium}=createRequire(resolve(moduleDir,'_entry.cjs'))('playwright');
+const server=spawn(process.execPath,[resolve(root,'scripts/serve-web.mjs')],{cwd:root,env:{...process.env,BVR_PORT:'0'},stdio:['ignore','pipe','pipe'],windowsHide:true});
+let browser;
+try{
+ const url=await new Promise((ok,fail)=>{const timer=setTimeout(()=>fail(new Error('Server readiness deadline')),15000);let text='';server.once('error',fail);server.stdout.on('data',chunk=>{text+=chunk;const found=text.match(/http:\/\/127\.0\.0\.1:\d+/);if(found){clearTimeout(timer);ok(found[0]);}});});
+ browser=await chromium.launch({headless:true,executablePath:browserPath});
+ const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true}),errors=[],checks=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url,{waitUntil:'networkidle'});
+ const submit=async()=>{await page.locator('#compare').click();await page.locator('#results').waitFor({state:'visible'});};
+ const exported=async()=>{await page.locator('#preview-json').click();return JSON.parse(await page.locator('#json-output').inputValue());};
+ assert.equal(await page.locator('html').getAttribute('lang'),'ja');
+ assert.equal(await page.locator('#annualHousePriceGrowth').count(),0);
+ await page.locator('#compare').click();assert.ok((await page.locator('#form-status').innerText()).includes('購入価格'));
+ await page.locator('#purchasePriceYen').fill('9480');await page.locator('#exclusiveAreaSqm').fill('65.77');await submit();
+ const minimal=await exported();assert.deepEqual(minimal.result,comparePlanning(minimal.request).result);
+ assert.equal(minimal.preparation.hypotheticalAssets,true);assert.ok((await page.locator('#research-note').innerText()).includes('市場賃料の調査値ではありません'));
+ assert.ok((await page.locator('#valuation-details').innerText()).includes('60%'));
+ assert.ok((await page.locator('#capital-note').innerText()).includes('本人の貯蓄ではありません'));
+ checks.push('Price and area only complete, freeze, depreciate and run sensitivity through real local endpoint');
+ await page.locator('#downPaymentYen').fill('0');assert.equal(await page.locator('#results').isVisible(),false);await submit();
+ const zero=await exported();assert.equal(zero.preparation.propertyCase.financing.downPaymentYen,0);
+ await page.locator('.group').last().locator('summary').click();
+ await page.locator('#initialLiquidAssetsYen').fill('1');await page.locator('#compare').click();
+ await page.waitForFunction(()=>document.getElementById('form-status').textContent.includes('初期費用を下回'));
+ assert.equal(await page.locator('#results').isVisible(),false);
+ await page.locator('#initialLiquidAssetsYen').fill('');await submit();
+ checks.push('Explicit zero, stale result clearing, known insufficient capital and empty-field recovery');
+ await page.locator('#download').scrollIntoViewIfNeeded();
+ const downloaded=page.waitForEvent('download');await page.locator('#download').click();const download=await downloaded;await download.saveAs(resolve(out,'download.json'));
+ const saved=JSON.parse(readFileSync(resolve(out,'download.json'),'utf8'));assert.deepEqual(saved,await exported());
+ await page.locator('#clear').click();assert.equal(await page.locator('#results').isVisible(),false);
+ await page.locator('#case-file').setInputFiles({name:'saved.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved))});
+ await page.waitForFunction(()=>document.getElementById('import-status').textContent.includes('saved.json'));await submit();
+ assert.deepEqual((await exported()).result.decision,saved.result.decision);
+ checks.push('Physical JSON download and imported export reproduce exact decision');
+ await page.locator('#case-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{')});
+ await page.waitForFunction(()=>document.getElementById('form-status').textContent.includes('JSON ファイルを読み取れません'));
+ assert.equal(await page.locator('#results').isVisible(),false);assert.equal(await page.locator('#purchasePriceYen').inputValue(),'');
+ await page.locator('#example-empty').click();await page.locator('#results').waitFor({state:'visible'});
+ assert.ok((await page.locator('#result-kind').innerText()).includes('架空'));
+ await page.locator('#json-panel').evaluate(e=>e.hidden=true);
+ await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:resolve(out,'sample-desktop.png'),fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ const mobile=await page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:innerWidth}));assert.ok(mobile.document<=mobile.viewport);
+ await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:resolve(out,'sample-mobile.png'),fullPage:true});
+ checks.push('Japanese desktop/mobile layout, examples, bad import reset and no horizontal overflow');
+ let actual;
+ if(caseFile){
+  const propertyCase=JSON.parse(readFileSync(caseFile,'utf8')),rentComparables=JSON.parse(readFileSync(comparableFile,'utf8'));
+  await page.setViewportSize({width:1440,height:1000});
+  await page.locator('#case-file').setInputFiles({name:'actual-listing.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({propertyCase,rentComparables}))});
+  await page.waitForFunction(()=>document.getElementById('import-status').textContent.includes('actual-listing.json'));await submit();
+  actual=await exported();assert.deepEqual(actual.result,comparePlanning(parseForm({},propertyCase,rentComparables).request).result);
+  const old=JSON.parse(readFileSync(resolve(dirname(caseFile),'../mcp-completion-20261118/verified/summary.json'),'utf8'));
+  assert.deepEqual(actual.result.decision,old.decision);assert.deepEqual(actual.result.breakEven,old.breakEven);
+  assert.equal(actual.result.leader,'rent');assert.equal(actual.sensitivity.scenarios.length,15);
+  assert.ok((await page.locator('#research-note').innerText()).includes('定期借家'));
+  assert.ok((await page.locator('#valuation-details').innerText()).includes('28 年'));
+  if(installedRoot){
+   const client=new Client({name:'bvr-web-parity',version:'1.0.0'}),transport=new StdioClientTransport({command:process.execPath,args:[resolve(installedRoot,'dist/mcp/server.mjs')]});
+   try{await client.connect(transport);const response=await client.callTool({name:'bvr_analyze',arguments:{frozenCase:actual.frozenCase,horizonMonths:actual.options.horizon,checkpointMonths:actual.options.checkpoints,includeMonthlyTimeSeries:true}});assert.ok(!response.isError);assert.deepEqual(response.structuredContent,actual.result);}finally{await client.close();}
+   checks.push('Every monthly row and decision match installed MCP exactly');
+  }
+  await page.locator('#json-panel').evaluate(e=>e.hidden=true);
+  await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:resolve(out,'actual-desktop.png'),fullPage:true});
+  await page.setViewportSize({width:390,height:844});await page.screenshot({path:resolve(out,'actual-mobile.png'),fullPage:true});
+  writeFileSync(resolve(out,'actual-result.json'),JSON.stringify(actual,null,2)+'\n');
+  checks.push('Accepted real property imported with financing and comparable rents reproduces accepted numbers');
+ }
+ await page.reload({waitUntil:'networkidle'});assert.equal(await page.locator('#results').isVisible(),false);assert.equal(await page.locator('#purchasePriceYen').inputValue(),'');
+ assert.deepEqual(errors,[]);
+ const receipt={status:'PASS',language:'ja',checks,mobile,pageErrors:errors,download:{filename:download.suggestedFilename(),jsonMatchesPreview:true},actualCase:actual?{status:'PASS',matchesAcceptedDecision:true,matchesInstalledMcp:!!installedRoot,scenarioCount:actual.sensitivity.scenarios.length,personalData:'LOCAL_ONLY'}:null};
+ writeFileSync(resolve(out,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
+}finally{await browser?.close();server.kill();}

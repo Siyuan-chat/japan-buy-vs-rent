@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-18",
+  "status": "PASS_OBSERVED",
+  "scope": "Japanese web minimal-input planning, completion and building depreciation",
+  "engineVersion": "0.2.0",
+  "profile": "japan-resale-condo-planning-v2",
+  "financialFormulasAndMcpUnchanged": true,
+  "tests": 52,
+  "actualBrowser": "headless Microsoft Edge via Playwright; real form, local HTTP and download",
+  "actualCase": {
+    "acceptedDecisionMatches": true,
+    "installedMcpAllMonthlyRowsEqual": true,
+    "scenarioCount": 15,
+    "personalInputsResultsAndScreenshots": "LOCAL_ONLY"
+  },
+  "archive": [
+    {
+      "path": "browser-receipt.json",
+      "bytes": 951,
+      "sha256": "cb88ac41a8aa812659e812c693d1ce26389a4e4a1df72c498b9bc74f11fa30f6"
+    },
+    {
+      "path": "sample-desktop.png",
+      "bytes": 508031,
+      "sha256": "d5a1d9499e126d91df6c801b6c22053a19e9fe53cb5eef2500b08ea432d5e6ba"
+    },
+    {
+      "path": "sample-mobile.png",
+      "bytes": 460737,
+      "sha256": "69fc3a1ebebd7165b82099b0605010514662ee2d91bb1130ac3356a8dd3afcfc"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {comparePlanning} from '../src/node/web-comparison.mjs';
+test('local web comparison endpoint runs real shared engine and validates origin, JSON and paths',async t=>{
+ const server=spawn(process.execPath,['scripts/serve-web.mjs'],{env:{...process.env,BVR_PORT:'0'},stdio:['ignore','pipe','pipe'],windowsHide:true});
+ t.after(async()=>{server.kill();await once(server,'exit');});
+ const url=await new Promise((ok,fail)=>{let output='';const timer=setTimeout(()=>fail(new Error('Server readiness deadline')),15000);server.on('error',fail);server.stdout.on('data',chunk=>{output+=chunk;const match=output.match(/http:\/\/127\.0\.0\.1:\d+/);if(match){clearTimeout(timer);ok(match[0]);}});});
+ const request={propertyCase:{property:{purchasePriceYen:94800000,exclusiveAreaSqm:65.77},evidence:[{field:'/property/purchasePriceYen',value:94800000,category:'USER INPUT',note:'Endpoint input'}]}};
+ const post=(body,headers={})=>fetch(url+'/api/compare',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:typeof body==='string'?body:JSON.stringify(body)});
+ const response=await post(request);assert.equal(response.status,200);assert.deepEqual(await response.json(),comparePlanning(request));
+ assert.equal((await post(request,{Origin:'https://unrelated.example'})).status,403);
+ assert.equal((await post(request,{'Content-Type':'text/plain'})).status,415);
+ assert.equal((await post('{')).status,400);
+ assert.equal((await post({propertyCase:{}})).status,400);
+ assert.equal((await post({propertyCase:{},filePath:'private.json'})).status,400);
+ assert.equal((await post(' '.repeat(1048577))).status,413);
+ assert.equal((await fetch(url+'/artifacts/mcp-real-case-20261118/case.json')).status,404);
+ assert.equal((await fetch(url+'/api/compare')).status,405);
+ const page=await fetch(url);assert.equal(page.status,200);assert.ok(page.headers.get('content-security-policy').includes("connect-src 'self'"));assert.ok((await page.text()).includes('lang="ja"'));
+ assert.equal((await post(request)).status,200);
+});

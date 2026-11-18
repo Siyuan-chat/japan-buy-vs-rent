@@ -1,25 +1,39 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {fields,parseForm,syntheticExample} from '../web/form-model.js';
-import {tryRunSimulation} from '../dist/core/index.js';
-import {freeze,resolveEngineInput,simulate} from '../dist/core/engine.mjs';
+import {fields,parseForm,readImport,syntheticExample} from '../web/form-model.js';
+import {comparePlanning} from '../src/node/web-comparison.mjs';
+import {prepareCase} from '../dist/core/completion.mjs';
+import {freeze,simulate,scenarios} from '../dist/core/engine.mjs';
 const values=()=>Object.fromEntries(Object.entries(syntheticExample).map(([k,v])=>[k,String(v)]));
-test('web input units reproduce the authoritative legacy fixture exactly',()=>{
- const parsed=parseForm(values());assert.equal(parsed.ok,true);
- const frozen=freeze(JSON.parse(readFileSync(new URL('../fixtures/legacy-colab.json',import.meta.url),'utf8')));
- assert.deepEqual(parsed.input,resolveEngineInput(frozen));
- const web=tryRunSimulation(parsed.input,parsed.options);assert.equal(web.ok,true);
- const cli=simulate(frozen,{horizon:480,checkpoints:parsed.options.checkpointMonths});
- assert.deepEqual(web.value.timeSeries,cli.timeSeries);assert.deepEqual(web.value.decision,cli.decision);
+test('web needs price and area only; blank optional values remain missing and share MCP completion',()=>{
+ const parsed=parseForm({purchasePriceYen:'9480',exclusiveAreaSqm:'65.77'});
+ assert.equal(parsed.ok,true);assert.equal(parsed.request.propertyCase.financing,undefined);
+ const web=comparePlanning(parsed.request),p=prepareCase(parsed.request.propertyCase),f=freeze(p.propertyCase);
+ assert.equal(web.preparation.validation.analysisReady,true);
+ assert.deepEqual(web.frozenCase,f);assert.deepEqual(web.result,simulate(f,web.options));
+ assert.deepEqual(web.sensitivity,scenarios(f,p.scenarioDefinition.scenarios,web.options));
+ assert.equal(web.preparation.hypotheticalAssets,true);
+ assert.equal(web.preparation.propertyCase.assumptions.depreciationLandShareRate,.6);
+ assert.ok(web.sensitivity.scenarios.every(s=>s.patches.every(p=>p.path!=='/assumptions/annualPropertyGrowthRate')));
+ for(const key of ['purchasePriceYen','exclusiveAreaSqm']){const v={purchasePriceYen:'9480',exclusiveAreaSqm:'65.77'};v[key]=' ';assert.equal(parseForm(v).error.field,key);}
 });
-test('empty web fields remain missing instead of turning into zero',()=>{
- for(const [key]of fields){for(const raw of ['', ' ', undefined]){const v=values();v[key]=raw;assert.equal(parseForm(v).error.field,key);}}
- const v=values();v.downPaymentYen='0';assert.equal(parseForm(v).ok,true);
+test('web converts yen, percentages and years, preserves explicit zero and rejects invalid inputs',()=>{
+ const v=values();v.downPaymentYen='0';v.annualMortgageRate='1.6';
+ const p=parseForm(v).request.propertyCase;assert.equal(p.property.purchasePriceYen,64000000);assert.equal(p.financing.downPaymentYen,0);assert.equal(p.financing.annualInterestRate,.016);assert.equal(p.financing.termMonths,420);assert.equal(p.decision.holdingPeriodMonths,120);
+ assert.equal(fields.some(x=>x[0]==='annualHousePriceGrowth'),false);
+ assert.equal(parseForm({...v,mortgageTermYears:'0.01'}).error.field,'mortgageTermYears');
+ assert.throws(()=>comparePlanning(parseForm({...v,annualPropertyTaxYen:'-1'}).request),/Invalid draft/);
+ assert.throws(()=>comparePlanning(parseForm({...v,initialLiquidAssetsYen:'1'}).request),e=>e.code===3&&e.detail.errors.some(x=>x.includes('insufficient upfront assets')));
 });
-test('web rate/annual cost parsing and decimal months preserve engine validation',()=>{
- const v=values();v.annualMortgageRate='1.25';v.annualPropertyTaxYen='240000';
- const p=parseForm(v);assert.equal(p.input.annualMortgageRate,.0125);assert.equal(p.input.propertyTaxMonthlyYen,20000);
- v.holdingPeriodMonths='120.5';const q=parseForm(v);assert.equal(tryRunSimulation(q.input,q.options).error.field,'holdingPeriodMonths');
- v.holdingPeriodMonths='120';v.simulationHorizonMonths='60';const r=parseForm(v);assert.equal(tryRunSimulation(r.input,r.options).error.field,'simulationHorizonMonths');
+test('web import retains public evidence and records explicit edits without silently discarding alternatives',()=>{
+ const observations=JSON.parse(readFileSync(new URL('../evals/real-listing/mcp-live-observations.json',import.meta.url)));
+ const base={property:{purchasePriceYen:94800000,exclusiveAreaSqm:65.77},sources:observations.sources,evidence:[{field:'/property/purchasePriceYen',value:94800000,category:'FACT',sourceId:observations.sources[0].id,note:'Observed public listing'}]};
+ const before=structuredClone(base),parsed=parseForm({purchasePriceYen:'9000'},base);
+ assert.deepEqual(base,before);assert.equal(parsed.request.propertyCase.property.purchasePriceYen,90000000);
+ assert.equal(parsed.request.propertyCase.evidence.filter(e=>e.field==='/property/purchasePriceYen').length,2);
+ assert.equal(comparePlanning(parsed.request).preparation.validation.analysisReady,true);
+ const exported={request:parsed.request,frozenCase:comparePlanning(parsed.request).frozenCase};
+ assert.deepEqual(readImport(exported),parsed.request);
+ for(const value of [null,[],{}, {property:{},sources:'invalid'}])assert.throws(()=>readImport(value));
 });

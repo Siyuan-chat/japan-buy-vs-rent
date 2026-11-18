@@ -1,4 +1,13 @@
-# Final minimal-input/depreciation candidate — 2026-11-18
+# Final Japanese web planning candidate — 2026-11-18
+
+The Japanese web UI now uses the same completion, evidence validation, freezing, depreciation valuation and sensitivity flow as MCP/CLI through a localhost-only comparison endpoint. Price and floor area are the only required fields; known personal terms remain optional overrides. Agent case/comparable JSON and saved web exports can be imported. Market-price growth is not requested.
+
+- 52 tests and strict typecheck passed, including real local HTTP requests, completion/MCP parity, explicit zero, known insufficient cash, source-preserving edits and request/data-serving boundaries.
+- Real Edge browser acceptance: minimal input, Japanese errors and recovery, stale-result clearing, actual JSON download, export/import equality, invalid-file reset, examples, page reload and no page errors.
+- Accepted real listing: every monthly result matched the installed MCP exactly, the accepted decision remained identical and fifteen sensitivity scenarios completed. Desktop/mobile screenshots were visually inspected; the 390px page had no horizontal overflow.
+- [Web acceptance details](docs/web-tool.md), [fixed receipts and synthetic screenshots](evals/results/2026-11-18-web-planning/summary.json). Actual personal-case JSON/results/screenshots remain local. This is observed web acceptance; the prior explicit user acceptance below remains attached to the prior real-listing report.
+
+## Prior minimal-input/depreciation acceptance — 2026-11-18
 
 Plugin/skill/package 0.3.0-dev.4; financial engine 0.2.0/schema 1. `bvr_prepare` completes missing resale-condominium costs and comparison assumptions with recorded methods/ranges. New optional depreciation fields keep land constant and write down only the current building allocation over its remaining life. No market-price forecast is used by the planning workflow.
 

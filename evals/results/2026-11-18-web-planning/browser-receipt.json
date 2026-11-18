@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "language": "ja",
+  "checks": [
+    "Price and area only complete, freeze, depreciate and run sensitivity through real local endpoint",
+    "Explicit zero, stale result clearing, known insufficient capital and empty-field recovery",
+    "Physical JSON download and imported export reproduce exact decision",
+    "Japanese desktop/mobile layout, examples, bad import reset and no horizontal overflow",
+    "Every monthly row and decision match installed MCP exactly",
+    "Accepted real property imported with financing and comparable rents reproduces accepted numbers"
+  ],
+  "mobile": {
+    "document": 390,
+    "viewport": 390
+  },
+  "pageErrors": [],
+  "download": {
+    "filename": "buy-vs-rent-comparison.json",
+    "jsonMatchesPreview": true
+  },
+  "actualCase": {
+    "status": "PASS",
+    "matchesAcceptedDecision": true,
+    "matchesInstalledMcp": true,
+    "scenarioCount": 15,
+    "personalData": "LOCAL_ONLY"
+  }
+}
