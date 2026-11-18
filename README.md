@@ -1,13 +1,14 @@
 # Japan Buy vs Rent
 
-Give your AI agent a Japanese residential listing: URL, screenshot, PDF, or text.
-It extracts an auditable property case and uses a deterministic engine for cash flow, modeled net worth, break-even, and sensitivity.
+日本の自宅購入と賃貸を、根拠資料と計算結果に基づいて比較する AI エージェント用スキルです。
 
-Listing → evidence-backed PropertyCase → frozen snapshot → deterministic engine → explanation.
+物件の URL、スクリーンショット、PDF、テキストから情報を整理し、同じ入力から同じ結果を返す計算エンジンで、キャッシュフロー、純資産、購入と賃貸の優劣が逆転する時点、感度分析を確認します。
 
-## Local use
+物件資料 → 出典付き PropertyCase → 入力の固定 → 計算エンジン → 結果の説明
 
-Requires Node.js 20+. No npm install is required for the bundled runtime.
+## CLI の使い方
+
+Node.js 20 以降が必要です。同梱済みの実行ファイルを使う場合、`npm install` は不要です。
 
 ```sh
 node scripts/bvr.mjs version
@@ -17,22 +18,27 @@ node scripts/bvr.mjs analyze case.frozen.json --horizon 360 --checkpoints 60,120
 node scripts/bvr.mjs scenario case.frozen.json --preset core-sensitivity-v1 --out scenarios.json
 ```
 
-Outputs refuse overwriting existing files; choose new names for repeated runs.
-Fixtures contain synthetic values, not Japanese market defaults. The legacy regression covers only the mortgage payment for a ¥64 million loan, 1% nominal annual rate, and 420 months.
+既存の出力ファイルは上書きしません。再実行時は別のファイル名を指定してください。
 
-## Skill installation
+`fixtures/` は検証用の架空データであり、日本市場の標準値ではありません。既存のローン回帰テストでは、借入額 6,400 万円、名目年利 1%、返済期間 420 か月の毎月返済額を確認しています。
 
-The repository root is the skill. Link it as `~/.codex/skills/japan-buy-vs-rent` rather than maintaining a second copy. On Windows, a directory junction can reference this checkout. Keep the checkout available while using the skill. Restart or refresh the host's skill discovery as needed. Explicit invocation: `$japan-buy-vs-rent`.
+## スキルのインストール
 
-Other Agent Skills hosts can load the same root SKILL.md and references; agents/openai.yaml is optional Codex metadata. Runtime compatibility is in metadata/body because the local quick validator does not accept the draft specification's top-level compatibility key.
+リポジトリのルートがスキル本体です。別のコピーを維持せず、`~/.codex/skills/japan-buy-vs-rent` からこのディレクトリへリンクしてください。Windows ではディレクトリジャンクションを利用できます。利用中はリンク先のリポジトリを保持してください。
 
-## 本地网页版
+必要に応じてホストを再起動するか、スキル一覧を更新します。明示的に呼び出す場合は `$japan-buy-vs-rent` を指定します。
 
-运行 `npm run dev`，打开 [本地工具](http://127.0.0.1:4173)。支持手动输入、
-净资产曲线、持有期结果、检查点与盈亏平衡。点击按钮才载入合成示例。
-启动与验收说明见 [web-tool.md](docs/web-tool.md)。
+Agent Skills に対応した他のホストでも、同じ `SKILL.md` と参照資料を読み込めます。`agents/openai.yaml` は Codex 向けの任意メタデータです。実行環境の要件はメタデータと本文に記載しています。ローカルの簡易検証ツールが、仕様案にあるトップレベルの `compatibility` キーに対応していないためです。
 
-## Development
+## ローカル Web ツール
+
+`npm run dev` を実行し、[ローカルツール](http://127.0.0.1:4173)を開きます。
+
+条件の手入力、純資産の推移、保有期間末の比較、指定時点の結果、損益分岐点を確認できます。架空のサンプルデータは、サンプルボタンを押したときだけ読み込まれます。
+
+起動方法と動作確認の記録は [Web ツールの説明](docs/web-tool.md)を参照してください。現時点の画面表示は中国語です。
+
+## 開発
 
 ```sh
 npm ci
@@ -40,35 +46,40 @@ npm test
 npm run typecheck
 ```
 
-`src/core/index.ts` exports the strictly typed, browser-compatible financial library.
-TypeScript 5.9.3 compiles ESM and declarations into `dist/core/`. There are no runtime
-third-party dependencies. `src/node/engine.mjs` owns evidence validation, filesystem
-schema loading, canonical hashes and frozen-input integrity. The CLI delegates its
-financial calculations to the same pure core used by the web client.
+`src/core/index.ts` は、厳密な型チェックを行うブラウザー対応の金融計算ライブラリを公開します。TypeScript 5.9.3 で ESM と型宣言を `dist/core/` に生成します。実行時にサードパーティーのライブラリは不要です。
 
-See [Core API](docs/core-engine.md) for the integration contract and model decisions.
+`src/node/engine.mjs` は、出典情報の検証、スキーマの読み込み、入力の正規化とハッシュ計算、固定済み入力の整合性確認を担当します。CLI と Web ツールは同じ計算コアを使用します。
 
-Schemas use only the JSON Schema keywords implemented in the small runtime validator. Do not add new keywords without updating its interpreter and tests. `scripts/create-contracts.mjs` regenerates schemas and synthetic fixtures; it does not gather real property evidence.
+連携仕様とモデル上の判断は [Core API](docs/core-engine.md)を参照してください。
 
-## Model boundaries
+スキーマでは、同梱の検証処理が対応する JSON Schema キーワードのみを使用しています。新しいキーワードを追加する場合は、検証処理とテストも更新してください。`scripts/create-contracts.mjs` はスキーマと架空の検証データを再生成するスクリプトで、実際の物件情報を収集するものではありません。
 
-Fixed-rate owner-occupied residential comparison only; see references/financial-model.md for exact timing and exclusions. No variable-rate mortgage reset, tax-credit calculation, capital-gains tax, investment-tax calculation, affordability assessment, forecast, or investment property is included. The local web form uses explicit manual assumptions; evidence-backed frozen cases remain a separate CLI workflow. No Japan-specific transaction defaults are silently inserted.
+## 計算モデルの対象範囲
 
-Mortgage principal/interest semantics were cross-checked against [CFPB's amortization explanation](https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/) and the [Japan Housing Finance Agency repayment-method material](https://www.jhf.go.jp/files/a/public/jhf/300201738.pdf), accessed 2026-10-05. Neither is evidence for synthetic fixture costs or individual eligibility.
+固定金利ローンを用いた、日本の自己居住用住宅の購入・賃貸比較を対象とします。計算時点の扱いと除外項目は [金融モデルの定義](references/financial-model.md)に記載しています。
 
-## Acceptance status
+変動金利の見直し、住宅ローン控除、譲渡所得税、投資への課税、返済能力の審査、価格予測、投資用不動産の分析には対応していません。Web フォームでは利用者が前提条件を入力します。出典を付けて入力を固定する処理は、CLI のワークフローで行います。日本の取引費用などを、根拠なく自動入力することはありません。
 
-This is a **0.1.2-dev candidate**, with financial engine 0.1.0/schema 1. Latest checks are in [VALIDATION.md](VALIDATION.md).
-The [independent financial-model review](docs/financial-model-review.md) reconciled cash flow, opportunity cost, sale equity and break-even using a separately written 80-digit Decimal reference and independent accounting checks. Core formulas were unchanged; rental-fee input guidance and repeated-crossing display were corrected. The reproducible audit is `npm run audit:financial` (Python 3 standard library required for development only).
-The 2026-11-18 evaluation executed seven model routing choices, eight host workflow scenarios and five adversarial scenarios, including actual screenshot/PDF reads and a dated public listing. See [behavioral evidence](evals/results/2026-11-18/summary.json). Routing choices were not seven fresh automatic-discovery sessions. Initial failures and the final corrections are retained.
+元金・利息の扱いは、[CFPB の返済説明](https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/)と[住宅金融支援機構の返済方法に関する資料](https://www.jhf.go.jp/files/a/public/jhf/300201738.pdf)を参照して確認しました（2026-10-05）。これらは、架空データの費用設定や個人の融資適格性を裏付ける資料ではありません。
 
-The real-page demonstration preserves unknowns, then uses an explicit fictional completion profile to exercise freeze, analysis and seven sensitivity scenarios. It does not confirm current availability or personal financing. Source excerpts, retrieval dates and test assumptions are in `evals/real-listing/`; replay the recorded workflow without network access:
+## 検証状況
+
+現在は **0.1.2-dev** の開発版です。金融エンジンは 0.1.0、スキーマは 1 です。最新の確認内容は [検証記録](VALIDATION.md)を参照してください。
+
+[独立した金融モデルレビュー](docs/financial-model-review.md)では、別実装の 80 桁 Decimal 計算と資金収支の恒等式を用いて、キャッシュフロー、機会費用、売却時の純資産、損益分岐点を照合しました。コアの計算式は変更せず、賃貸の必須費用に関する入力説明と、複数回の逆転を表示する処理を修正しています。レビュー用の計算は `npm run audit:financial` で再実行できます。開発時のみ Python 3 の標準ライブラリが必要です。
+
+2026-11-18 の Agent 評価では、スキルを使うかどうかの判断 7 件、ワークフロー 8 種、敵対的な入力への対応 5 種を実行しました。実際の画像・PDF の読み取りと、取得日を記録した公開物件の処理を含みます。[評価記録](evals/results/2026-11-18/summary.json)には、初回の失敗と修正後の結果を残しています。7 件の利用判断は、ホストによる自動選択を新規セッションで 7 回測定したものではありません。
+
+実物件を用いた動作確認では、不明な値を保持した後、明示的な架空のテスト条件を補い、入力固定、基本分析、7 種の感度分析を実行しました。現在の販売状況や個人の融資条件を確認したものではありません。出典の抜粋、取得日、テスト条件は `evals/real-listing/` に保存しています。取得済みの記録を使ったワークフローは、ネットワーク接続なしで再実行できます。
 
 ```sh
 node evals/run-real-listing.mjs
 ```
 
-Optional live capture for host image/PDF testing uses `scripts/capture-listing.mjs URL OUTPUT_DIR NODE_MODULES BROWSER_PATH` with an existing Playwright installation and headless Chromium-compatible browser. This creates a screenshot and browser-print PDF; it does not produce or claim an original broker PDF. Keep full captures local; only the minimum source observations and evidence records are versioned. Keep temporary checkouts outside discovered skill directories, or rename their SKILL.md snapshots, so host discovery does not register duplicate skills.
+画像・PDF 入力の確認用に公開ページを取得する場合は、既存の Playwright 環境とヘッドレス Chromium 対応ブラウザーで、`scripts/capture-listing.mjs URL OUTPUT_DIR NODE_MODULES BROWSER_PATH` を利用できます。生成されるのはスクリーンショットと Web ページの印刷 PDF であり、仲介会社が作成した原本 PDF ではありません。ページ全体の取得物はローカルに保持し、Git には必要最小限の観察内容と検証記録を保存します。
 
-Evidence validation now blocks conflicting retained values even without conflict flags. Resolve them explicitly using `resolutions`, preserving both observations. Current-price freshness, fixed-term rentals, mandatory recurring fees and explicit no-script requests are covered in the skill workflow. Private repository synchronization is separate from public release; no public release has been performed.
-No public distribution license has been selected; public licensing is deferred.
+一時的なチェックアウトは、スキルの探索対象ディレクトリの外に置いてください。探索対象内に保存する場合は、複製した `SKILL.md` の名前を変更し、同じスキルが重複して登録されないようにします。
+
+出典に異なる値が残っている場合、競合フラグがなくても分析を停止します。両方の記録を保持し、採用する値と理由を `resolutions` に明記してください。掲載情報の更新日、定期借家、毎月の必須費用、スクリプト実行を禁止された場合の対応も、スキルの手順に含まれます。
+
+非公開 GitHub リポジトリへの同期と一般公開は別の作業です。一般公開リリースは行っておらず、公開配布用ライセンスも未選定です。
