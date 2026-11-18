@@ -3,6 +3,7 @@
 ## japan-resale-condo-planning-v2
 
 The agent does the research. A user need not know property tax, insurance, comparable rent or transaction charges before buying. Retrieve the target price/area/fees, search same-building and nearby rental offers, and use public cost guidance. Ask only for personal choices that materially change the decision and cannot be handled by scenarios; do not repeat a question answered “unknown”. Preserve supplied down payment, rate, term and intended holding period.
+For a supported public listing link, `bvr_analyze_url` performs this research and the completion/freeze/analysis sequence directly; use [URL workflow](url-workflow.md) instead of asking the user to prepare a case.
 
 Call `bvr_prepare` with the draft and researched `rentComparables`. It completes only missing fields, records evidence and ranges, and returns the completed `propertyCase` plus `scenarioDefinition`. Validate, freeze, analyze and run that definition. The core remains strict: incomplete/conflicting raw inputs do not freeze, while documented estimates and assumptions are usable inputs. Completion is not a reason to discard contradictory source facts. If research tools are unavailable, disclose that; use the broad planning fallback rather than claim market research occurred.
 

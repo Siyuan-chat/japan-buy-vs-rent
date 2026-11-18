@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {Client} from '@modelcontextprotocol/sdk/client/index.js';
+import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js';
+import {simulate,scenarios} from '../dist/core/engine.mjs';
+const root=resolve(process.argv[2]),url=process.argv[3],out=resolve(process.argv[4]);
+mkdirSync(out,{recursive:true});
+const entry=resolve(root,'dist/mcp/server.mjs');
+const client=new Client({name:'bvr-url-agent-acceptance',version:'1.0.0'});
+const transport=new StdioClientTransport({command:process.execPath,args:[entry],cwd:root,stderr:'pipe'});
+let stderr='';transport.stderr.on('data',d=>stderr+=d);
+const calls=[];
+async function call(name,args={}){const response=await client.callTool({name,arguments:args},undefined,{timeout:180000});calls.push({name,arguments:args,response});return response;}
+try {
+ await client.connect(transport);
+ const tools=(await client.listTools()).tools;
+ assert.equal(tools.length,7);assert.equal(tools.find(t=>t.name==='bvr_analyze_url').annotations.openWorldHint,true);
+ const resources=(await client.listResources()).resources;assert.equal(resources.length,15);
+ await client.readResource({uri:'bvr://reference/url-workflow'});
+ const version=(await call('bvr_version')).structuredContent;
+ const response=await call('bvr_analyze_url',{url,includeMonthlyTimeSeries:true});
+ assert.ok(!response.isError,JSON.stringify(response.structuredContent));
+ const value=response.structuredContent;
+ assert.equal(value.ok,true);assert.equal(value.preparation.validation.analysisReady,true);
+ assert.ok(value.result.timeSeries.length>0);
+ assert.equal(value.request,undefined);assert.equal(value.preparation.propertyCase,undefined);
+ assert.deepEqual(value.result,simulate(value.frozenCase,value.options));
+ assert.deepEqual(value.sensitivity,scenarios(value.frozenCase,value.preparation.scenarioDefinition.scenarios,value.options));
+ const again=(await call('bvr_analyze',{frozenCase:value.frozenCase,horizonMonths:value.options.horizon,checkpointMonths:value.options.checkpoints,includeMonthlyTimeSeries:true})).structuredContent;
+ assert.deepEqual(again,value.result);
+ const stressed=(await call('bvr_scenario',{frozenCase:value.frozenCase,definition:value.preparation.scenarioDefinition,horizonMonths:value.options.horizon,checkpointMonths:value.options.checkpoints})).structuredContent;
+ assert.deepEqual(stressed,value.sensitivity);
+ assert.equal((await call('bvr_analyze_url',{url:'https://example.com/property'})).isError,true);
+ assert.equal((await call('bvr_version')).structuredContent.pluginVersion,version.pluginVersion);
+ const compactResponse=await call('bvr_analyze_url',{url});assert.ok(!compactResponse.isError);const compact=compactResponse.structuredContent;assert.deepEqual(compact.result,{...simulate(compact.frozenCase,compact.options),timeSeries:[]});assert.equal(compact.research.comparables.length,3);assert.equal(stderr,'');
+ writeFileSync(resolve(out,'calls.json'),JSON.stringify(calls,null,2)+'\n');
+ writeFileSync(resolve(out,'research.json'),JSON.stringify(value.research,null,2)+'\n');
+ const receipt={status:'PASS',method:'Official MCP SDK stdio client invoked by Agent against installed plugin',pluginVersion:version.pluginVersion,engineVersion:version.engineVersion,entrySha256:createHash('sha256').update(readFileSync(entry)).digest('hex'),url,toolCount:tools.length,resourceCount:resources.length,onlyListingAndOutputFlagProvided:true,analysisReady:true,monthlyEngineEquality:true,localMcpReplayEquality:true,scenarioEquality:true,scenarioCount:value.sensitivity.scenarios.length,compactDefaultEquality:true,sourceFailureAndRecovery:true,research:value.research};
+ writeFileSync(resolve(out,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify({...receipt,research:undefined}));
+} finally {await client.close();}

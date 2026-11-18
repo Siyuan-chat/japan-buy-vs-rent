@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "name": "japan-buy-vs-rent",
+  "toolNames": [
+    "bvr_analyze_url",
+    "bvr_prepare",
+    "bvr_version",
+    "bvr_scenario",
+    "bvr_validate",
+    "bvr_analyze",
+    "bvr_freeze"
+  ],
+  "serverCapabilities": {
+    "resources": {},
+    "tools": {}
+  },
+  "noModelTurnStarted": true
+}

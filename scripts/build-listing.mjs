@@ -1,7 +1,7 @@
 import {build} from 'esbuild';
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
 import {resolve} from 'node:path';
-const result=await build({entryPoints:['src/node/listing-research.mjs'],outfile:'dist/web/listing-research.mjs',bundle:true,platform:'node',format:'esm',target:'node20',external:['canvas'],metafile:true,legalComments:'external',banner:{js:"import {createRequire as __createRequire} from 'node:module'; const require=__createRequire(import.meta.url);"}});
+const result=await build({entryPoints:{'listing-research':'src/node/listing-research.mjs','url-analysis':'src/node/url-analysis.mjs'},outdir:'dist/web',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',target:'node20',external:['canvas'],metafile:true,legalComments:'external',banner:{js:"import {createRequire as __createRequire} from 'node:module'; const require=__createRequire(import.meta.url);"}});
 const packages=new Set();
 for(const input of Object.keys(result.metafile.inputs)){const p=input.split('node_modules/').at(-1);if(p!==input)packages.add(p.startsWith('@')?p.split('/').slice(0,2).join('/'):p.split('/')[0]);}
 let notices='# Bundled listing reader dependencies\n\n';

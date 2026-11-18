@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-18",
+  "status": "PASS_OBSERVED",
+  "scope": "Installed MCP URL-only research/completion/depreciation analysis and Codex host registration",
+  "pluginVersion": "0.4.0-dev.1",
+  "engineVersion": "0.2.0",
+  "toolCount": 7,
+  "resourceCount": 15,
+  "tests": 61,
+  "extractedFacts": 10,
+  "liveRentalComparables": 3,
+  "scenarioCount": 15,
+  "financialCoreUnchanged": true,
+  "nativeCurrentChatToolInjectionObserved": false,
+  "archive": [
+    {
+      "path": "sdk-receipt.json",
+      "bytes": 620,
+      "sha256": "c963d2865245ae8d0c989d15ec6bcd9e01fbf0643f8c248ad28edd9a8b127413"
+    },
+    {
+      "path": "public-research.json",
+      "bytes": 5136,
+      "sha256": "7d2784cfb912f1e4bf0451842ab912945111a59f47d1a219c1d47acc6f33aa1a"
+    },
+    {
+      "path": "host-receipt.json",
+      "bytes": 311,
+      "sha256": "ab53cfd4fadb013c8fb21bcba80644a86f90206fc0de76e31ec48ff9fd4efc35"
+    }
+  ]
+}

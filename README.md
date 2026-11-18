@@ -8,7 +8,7 @@
 
 ## MCP プラグイン
 
-Agent から直接呼び出せる、ローカル実行の MCP プラグインを同梱しています。`bvr_version`、`bvr_prepare`、`bvr_validate`、`bvr_freeze`、`bvr_analyze`、`bvr_scenario` の 6 ツールと、スキーマ・計算定義を参照するリソースを提供します。CLI/Web と同じ金融エンジンを使い、外部 API キーは不要です。
+Agent から直接呼び出せる、ローカル実行の MCP プラグインを同梱しています。`bvr_version`、`bvr_analyze_url`、`bvr_prepare`、`bvr_validate`、`bvr_freeze`、`bvr_analyze`、`bvr_scenario` の 7 ツールと、スキーマ・計算定義を参照するリソースを提供します。対応物件は `bvr_analyze_url` にリンクだけを渡すと、物件読取・比較賃料調査・費用補完・建物減価分析まで実行します。CLI/Web と同じ金融エンジンを使い、外部 API キーは不要です。
 
 Codex にローカルインストールする場合：
 
@@ -78,7 +78,7 @@ npm run typecheck
 
 ## 検証状況
 
-現在は **0.3.0-dev.4** の開発版です。金融エンジンは 0.2.0、スキーマは 1 です。最新の確認内容は [検証記録](VALIDATION.md)を参照してください。
+現在は **0.4.0-dev.1** の開発版です。金融エンジンは 0.2.0、スキーマは 1 です。最新の確認内容は [検証記録](VALIDATION.md)を参照してください。
 
 [独立した金融モデルレビュー](docs/financial-model-review.md)では、別実装の 80 桁 Decimal 計算と資金収支の恒等式を用いて、キャッシュフロー、機会費用、売却時の純資産、損益分岐点を照合しました。コアの計算式は変更せず、賃貸の必須費用に関する入力説明と、複数回の逆転を表示する処理を修正しています。レビュー用の計算は `npm run audit:financial` で再実行できます。開発時のみ Python 3 の標準ライブラリが必要です。
 

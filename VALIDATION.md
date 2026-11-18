@@ -1,3 +1,9 @@
+# Installed MCP listing-URL workflow — 2026-11-18
+
+Plugin 0.4.0-dev.1 adds URL-only research and analysis with the Web implementation; skill routing now prefers this call. The installed plugin read the real target and three same-building rentals, completed and froze input, and returned 15 sensitivity scenarios. Full monthly output, compact default output and local MCP replay equaled the audited engine exactly. Codex registered all seven tools; SDK read all fifteen resources. Source-error recovery passed.
+
+Final candidate: 61 automated tests and strict typecheck passed. Financial engine 0.2.0/formulas unchanged. SDK execution and host registration are separate observations; current-chat native injection/model auto-selection were not observed. See [acceptance](docs/mcp-url-20261118.md) and [byte-preserved evidence](evals/results/2026-11-18-mcp-url/summary.json). Historical evidence below remains unchanged.
+
 # Final Japanese listing-URL workflow — 2026-11-18
 
 The web's primary entry is now a listing URL. The local backend retrieves the target unit, searches same-building/nearby rents, verifies detail pages, and runs the existing completion, depreciation and comparison engine. Supported target portals: SUUMO resale condominiums and Mitsubishi Estate Home Network. No price/area typing or JSON import is required; personal financing terms remain optional.

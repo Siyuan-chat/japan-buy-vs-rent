@@ -22,10 +22,10 @@ const value=r=>{assert.ok(!r.isError,JSON.stringify(r));assert.deepEqual(JSON.pa
 test('MCP handshake, tool discovery, annotations and schema/reference resources',async t=>{
   const c=await connected(t);
   assert.equal(c.getServerVersion().name,'japan-buy-vs-rent');
-  const list=await c.listTools();assert.deepEqual(list.tools.map(t=>t.name),['bvr_version','bvr_prepare','bvr_validate','bvr_freeze','bvr_analyze','bvr_scenario']);
-  for(const tool of list.tools){assert.equal(tool.annotations.readOnlyHint,true);assert.equal(tool.annotations.openWorldHint,false);assert.equal(tool.inputSchema.additionalProperties,false);}
+  const list=await c.listTools();assert.deepEqual(list.tools.map(t=>t.name),['bvr_version','bvr_analyze_url','bvr_prepare','bvr_validate','bvr_freeze','bvr_analyze','bvr_scenario']);
+  for(const tool of list.tools){assert.equal(tool.annotations.readOnlyHint,true);assert.equal(tool.annotations.openWorldHint,tool.name==='bvr_analyze_url');assert.equal(tool.annotations.idempotentHint,tool.name!=='bvr_analyze_url');assert.equal(tool.inputSchema.additionalProperties,false);}
   assert.equal(value(await call(c,'bvr_version')).engineVersion,'0.2.0');
-  const resources=await c.listResources();assert.equal(resources.resources.length,13);
+  const resources=await c.listResources();assert.equal(resources.resources.length,15);
   const schema=await c.readResource({uri:'bvr://schemas/property-case'});assert.deepEqual(JSON.parse(schema.contents[0].text),JSON.parse(readFileSync(join(root,'schemas/property-case.schema.json'),'utf8')));
   assert.ok((await c.readResource({uri:'bvr://reference/financial-model'})).contents[0].text.includes('Month 0'));
 });
@@ -40,6 +40,18 @@ test('MCP validate -> freeze -> analyze -> scenarios equals the existing engine 
   assert.deepEqual(value(await call(c,'bvr_scenario',{...args,preset:'core-sensitivity-v1'})),scenarios(frozen,undefined,{horizon:360,checkpoints:[60,120,240]}));
   const definition={scenarios:[{name:'flat-price',patches:[{path:'/assumptions/annualPropertyGrowthRate',value:0}]}]};
   assert.deepEqual(value(await call(c,'bvr_scenario',{...args,definition})),scenarios(frozen,definition.scenarios,{horizon:360,checkpoints:[60,120,240]}));
+});
+
+test('MCP URL tool has a minimal public contract and keeps expected source failures structured',async t=>{
+  const c=await connected(t);
+  assert.equal((await call(c,'bvr_analyze_url',{url:'https://example.com/unsupported'})).structuredContent.error.code,'UNSUPPORTED_LISTING');
+  assert.equal((await call(c,'bvr_analyze_url',{url:'http://127.0.0.1/private'})).structuredContent.error.code,'UNSUPPORTED_LISTING');
+  assert.equal((await call(c,'bvr_analyze_url',{url:'not-a-url'})).structuredContent.error.code,'INVALID_LISTING_URL');
+  for(const args of [{},{url:'https://example.com/',filePath:'private.json'},{url:'https://example.com/',financing:{annualInterestRate:'1.6'}},{url:'https://example.com/',holdingPeriodMonths:0}])assert.equal((await call(c,'bvr_analyze_url',args)).structuredContent.error.code,'INVALID_ARGUMENTS');
+  const schema=JSON.parse((await c.readResource({uri:'bvr://schemas/url-analysis-request'})).contents[0].text);
+  assert.deepEqual(schema.required,['url']);
+  assert.ok((await c.readResource({uri:'bvr://reference/url-workflow'})).contents[0].text.includes('Personal financial terms'));
+  assert.equal(value(await call(c,'bvr_version')).engineVersion,'0.2.0');
 });
 
 test('MCP prepare turns a minimal draft into an evidenced planning comparison and rejects malformed comparables',async t=>{

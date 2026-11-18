@@ -1,0 +1,140 @@
+{
+  "name": "スターコート豊洲",
+  "address": "東京都江東区豊洲4",
+  "layout": "2LDK",
+  "district": "東京都江東区",
+  "station": "豊洲",
+  "informationDate": "2026-11-18",
+  "nextUpdateDate": "2026-11-26",
+  "targetUrl": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/",
+  "accessedAt": "2026-11-18T07:49:51.623Z",
+  "searches": [
+    {
+      "keyword": "スターコート豊洲",
+      "kind": "同棟",
+      "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&fw2=%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%88%E8%B1%8A%E6%B4%B2",
+      "status": "searched",
+      "candidateCount": 3
+    }
+  ],
+  "comparables": [
+    {
+      "name": "スターコート豊洲",
+      "address": "東京都江東区豊洲4",
+      "layout": "3LDK",
+      "areaSqm": 71.21,
+      "monthlyRentYen": 280000,
+      "mandatoryMonthlyFeesYen": 4000,
+      "knownFeesMonthlyYen": 1000,
+      "unconfirmedFeeAllowanceMonthlyYen": 3000,
+      "leaseType": "定期借家",
+      "contract": "定期借家 3年",
+      "informationDate": "2026-11-17",
+      "nextUpdateDate": "2026-12-02",
+      "sourceUrl": "https://suumo.jp/chintai/bc_100529400289/",
+      "rentQuote": "28万円",
+      "managementQuote": "管理費・共益費 -",
+      "guaranteeQuote": "保証会社利用必 初回保証委託料:月額賃料等の40% 月額保証委託料:1,000円〔口座振替事務手数料250円(税込)含む〕"
+    },
+    {
+      "name": "スターコート豊洲",
+      "address": "東京都江東区豊洲4",
+      "layout": "3LDK",
+      "areaSqm": 75.93,
+      "monthlyRentYen": 280000,
+      "mandatoryMonthlyFeesYen": 18000,
+      "knownFeesMonthlyYen": 15000,
+      "unconfirmedFeeAllowanceMonthlyYen": 3000,
+      "leaseType": "定期借家",
+      "contract": "定期借家 2年",
+      "informationDate": "2026-11-17",
+      "nextUpdateDate": "2026-11-25",
+      "sourceUrl": "https://suumo.jp/chintai/bc_100534240535/",
+      "rentQuote": "28万円",
+      "managementQuote": "管理費・共益費 15000円",
+      "guaranteeQuote": "保証会社利用必 初回 賃料等総額の50%"
+    },
+    {
+      "name": "スターコート豊洲",
+      "address": "東京都江東区豊洲4",
+      "layout": "3LDK",
+      "areaSqm": 80.84,
+      "monthlyRentYen": 340000,
+      "mandatoryMonthlyFeesYen": 23000,
+      "knownFeesMonthlyYen": 20000,
+      "unconfirmedFeeAllowanceMonthlyYen": 3000,
+      "leaseType": "定期借家",
+      "contract": "定期借家 3年",
+      "informationDate": "2026-11-17",
+      "nextUpdateDate": "2026-12-02",
+      "sourceUrl": "https://suumo.jp/chintai/bc_100532476613/",
+      "rentQuote": "34万円",
+      "managementQuote": "管理費・共益費 20000円",
+      "guaranteeQuote": "保証会社利用必 初回保証委託料:月額総賃料の50%(月額保証料700円)"
+    }
+  ],
+  "excluded": [],
+  "warnings": [],
+  "extractedFacts": [
+    {
+      "field": "/property/purchasePriceYen",
+      "value": 94800000,
+      "normalizedExcerpt": "9480万円 [ □支払シミュレーション ]",
+      "sourceUrl": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/"
+    },
+    {
+      "field": "/property/exclusiveAreaSqm",
+      "value": 65.77,
+      "normalizedExcerpt": "65.77m2(19.89坪)(壁芯)",
+      "sourceUrl": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/"
+    },
+    {
+      "field": "/property/builtYear",
+      "value": 2007,
+      "normalizedExcerpt": "2007年2月",
+      "sourceUrl": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/"
+    },
+    {
+      "field": "/property/structure",
+      "value": "SRC18階建",
+      "normalizedExcerpt": "SRC18階建",
+      "sourceUrl": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/"
+    },
+    {
+      "field": "/property/address",
+      "value": "東京都江東区豊洲4",
+      "normalizedExcerpt": "東京都江東区豊洲4",
+      "sourceUrl": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/"
+    },
+    {
+      "field": "/property/stationName",
+      "value": "豊洲",
+      "normalizedExcerpt": "東京メトロ有楽町線「豊洲」歩4分 [ 乗り換え案内 ]",
+      "sourceUrl": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/"
+    },
+    {
+      "field": "/property/walkMinutes",
+      "value": 4,
+      "normalizedExcerpt": "東京メトロ有楽町線「豊洲」歩4分 [ 乗り換え案内 ]",
+      "sourceUrl": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/"
+    },
+    {
+      "field": "/ownershipCosts/managementFeeMonthlyYen",
+      "value": 12032,
+      "normalizedExcerpt": "1万2032円/月(委託(通勤))",
+      "sourceUrl": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/"
+    },
+    {
+      "field": "/ownershipCosts/repairReserveMonthlyYen",
+      "value": 12630,
+      "normalizedExcerpt": "1万2630円/月",
+      "sourceUrl": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/"
+    },
+    {
+      "field": "/ownershipCosts/otherMonthlyYen",
+      "value": 1100,
+      "normalizedExcerpt": "使用料1100円/月",
+      "sourceUrl": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/"
+    }
+  ]
+}

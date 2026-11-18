@@ -1,7 +1,7 @@
 import { build } from 'esbuild';
 import { readFileSync,writeFileSync,readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-const bundle=await build({entryPoints:['src/mcp/server.mjs'],outfile:'dist/mcp/server.mjs',bundle:true,platform:'node',format:'esm',target:'node20',legalComments:'external',metafile:true,banner:{js:"import { createRequire as __bvrCreateRequire } from 'node:module'; const require = __bvrCreateRequire(import.meta.url);"}});
+const bundle=await build({entryPoints:['src/mcp/server.mjs'],outfile:'dist/mcp/server.mjs',bundle:true,platform:'node',format:'esm',target:'node20',external:['canvas'],legalComments:'external',metafile:true,banner:{js:"import { createRequire as __bvrCreateRequire } from 'node:module'; const require = __bvrCreateRequire(import.meta.url);"}});
 const packages=new Set();
 for(const path of Object.keys(bundle.metafile.inputs)) {
   const p=path.split('node_modules/').at(-1);

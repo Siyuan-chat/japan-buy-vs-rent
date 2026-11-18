@@ -1,4 +1,4 @@
-import {researchListing} from '../../dist/web/listing-research.mjs';
+import {researchListing} from './listing-research.mjs';
 import {comparePlanning} from './web-comparison.mjs';
 import {validate} from '../../dist/core/engine.mjs';
 const allowed=new Set(['/financing/downPaymentYen','/financing/annualInterestRate','/financing/termMonths','/decision/holdingPeriodMonths','/assumptions/initialLiquidAssetsYen','/assumptions/annualInvestmentReturnRate','/assumptions/annualPropertyGrowthRate']);

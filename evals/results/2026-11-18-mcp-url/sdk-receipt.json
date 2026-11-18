@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "method": "Official MCP SDK stdio client invoked by Agent against installed plugin",
+  "pluginVersion": "0.4.0-dev.1",
+  "engineVersion": "0.2.0",
+  "entrySha256": "7e31bd10fcf4c9ca4ba2cb9d8d42b0209ba57ccbaaab2921d9a0393b22007a24",
+  "url": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/",
+  "toolCount": 7,
+  "resourceCount": 15,
+  "onlyListingAndOutputFlagProvided": true,
+  "analysisReady": true,
+  "monthlyEngineEquality": true,
+  "localMcpReplayEquality": true,
+  "scenarioEquality": true,
+  "scenarioCount": 15,
+  "compactDefaultEquality": true,
+  "sourceFailureAndRecovery": true
+}

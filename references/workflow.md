@@ -1,5 +1,7 @@
 # Workflow and CLI
 
+Supported listing URL → `bvr_analyze_url` → source/estimate review → explanation. This tool performs public target/rental research and the full workflow below. Price, area and case JSON are not user prerequisites. See [URL workflow](url-workflow.md). Files and unsupported original pages read by the host use the draft/CLI path below.
+
 Draft → public research → documented completion/scenarios → validated analysis-ready → frozen → simulation → scenarios → explanation.
 Incomplete drafts are valid containers but cannot be frozen. Validation returns `schemaValid`, `analysisReady`, `missingCriticalFields`, `researchableMissingFields`, `conflictingFields`, and `warnings`.
 Minimize personal-input questions. Research public fields and use `bvr_prepare`/CLI `prepare` for missing cost budgets and future scenarios. Preserve user terms; unknown personal assets permit a hypothetical-capital comparison but not affordability approval. Source conflicts still require resolution. Read [completion policy](completion-policy.md).

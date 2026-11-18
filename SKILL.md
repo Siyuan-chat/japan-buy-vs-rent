@@ -2,7 +2,7 @@
 name: japan-buy-vs-rent
 description: Analyze buy-versus-rent decisions for owner-occupied residential homes in Japan from listing URLs, screenshots, photos, PDFs, or text. Use for Japanese home purchase versus renting, mortgage cash flow, modeled net worth, sale, break-even, and sensitivity. Do not route standalone REIT, rental investment, tax filing, or market commentary here.
 metadata:
-  version: "0.3.0-dev.4"
+  version: "0.4.0-dev.1"
   runtime: "Node.js >=20"
 ---
 
@@ -16,19 +16,21 @@ Do not judge house-price trends. Default to constant land plus building deprecia
 This repository root is the skill. Keep one authoritative copy.
 Run `node scripts/bvr.mjs` from this directory; release runtime needs no npm install.
 Development uses TypeScript and compiles the same core consumed by the CLI.
-Use host tools to inspect source files and URLs; the engine does not crawl.
+Use `bvr_analyze_url` for supported public listing URLs. Use host tools for supplied files or unsupported original sources; the pure financial core does not crawl.
 Read [workflow](references/workflow.md) for state transitions and exit codes.
 
 ## MCP tools
 
-When this MCP plugin is connected, research the listing and rent comparables, then call `bvr_prepare` to complete missing fields using [completion policy](references/completion-policy.md). Use its returned `propertyCase` for `bvr_validate`, `bvr_freeze`, `bvr_analyze`, and its `scenarioDefinition` for `bvr_scenario`. They share the same schemas and deterministic core. See [MCP setup and arguments](docs/mcp.md).
+For a supported listing link, call `bvr_analyze_url` first with the URL and any already-confirmed optional personal terms. It reads the target, researches comparable rents, completes costs, freezes, calculates depreciation and runs sensitivity in one call. Do not ask for price, area, JSON, tax or rent first. Read [URL workflow](references/url-workflow.md) for arguments, provenance and source errors.
+For supplied images/PDFs/text or unsupported originals read by the host, research unresolved public fields and call `bvr_prepare` using [completion policy](references/completion-policy.md), then validate/freeze/analyze/scenario. Both paths share the same financial core. See [MCP setup](docs/mcp.md).
 Read `bvr://schemas/property-case` and `bvr://reference/evidence-policy` when needed. Pass JSON objects, not local file paths. `bvr_freeze` returns `frozenCase`; retain and pass it unchanged to analysis/scenario calls. An incomplete validation result is not permission to freeze. Tool failures use `isError` and a structured error code. Analysis defaults to summary/checkpoints; request `includeMonthlyTimeSeries: true` for all monthly rows.
-The fixed evidence workflow and numerical authority below apply equally to MCP and CLI. The host agent still reads URLs/images/PDFs; the plugin does not fetch or upload source materials. Honor explicit prohibitions on scripts/tools. When MCP is unavailable, use the CLI commands below.
+The fixed evidence workflow and numerical authority apply to both paths. Only `bvr_analyze_url` fetches public listing/rental pages; the six local tools never fetch them. No tool uploads personal terms or source files. Honor explicit prohibitions on network/scripts/tools. When MCP is unavailable, inspect the original source with host tools and use the CLI below.
 
 ## Fixed workflow
 
 1. Determine whether the user wants a complete buy-versus-rent comparison or a narrower calculation.
 2. Inspect supplied materials first. Do not search for a similarly named listing and replace the user's property.
+   For a supported link, use the URL workflow above and continue directly to explanation after reviewing the returned evidence/assumptions and sensitivity; its preparation, freeze and calculation steps are already executed. Keep frozenCase for further calculations.
 3. Extract facts into a draft using [PropertyCase](references/property-case.md) and the schema. Preserve unknown values as null.
 4. Record sources and evidence using [evidence policy](references/evidence-policy.md).
 5. Run `node scripts/bvr.mjs validate case.json`.
