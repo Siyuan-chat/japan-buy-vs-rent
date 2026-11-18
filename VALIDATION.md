@@ -1,4 +1,14 @@
-# Final financial-review candidate — 2026-11-18
+# Final Japanese-UI candidate — 2026-11-18
+
+The web UI is now Japanese. This stage changes display strings, Japanese font selection and the localized month-unit comparison used to preserve integer input steps. Financial source, bundled core, Node adapter, schemas, field identifiers, sample values, numeric conversions and JSON format are unchanged.
+
+- A before/after comparison of 50 valid form input cases produced identical parsed inputs/options. Existing web-form tests passed.
+- Actual headless browser: Japanese labels/errors, required fields, both sample buttons, zero inputs, integer month steps, financing/period/cost error recovery, stale-result clearing, recalculation, reset and refresh passed.
+- Buy/rent/tie and no-crossing branches passed. The real month-79 recovery scenario still reports two transitions.
+- Physical JSON download succeeded and matched the entire preview. Desktop and 390-pixel mobile screenshots were visually checked, with no page errors or page overflow. The mobile checkpoint table displays all four columns.
+- See [Japanese usage and checks](docs/web-tool.md), [browser receipt](evals/results/2026-11-18-ja-ui/browser-receipt.json) and the accompanying screenshots. Final commit CI is verified after synchronization.
+
+## Prior financial-review acceptance (formulas unchanged)
 
 Skill/package 0.1.2-dev, financial engine 0.1.0/schema 1. [Independent financial review](docs/financial-model-review.md) and [fixed records](evals/results/2026-11-18-financial/summary.json).
 

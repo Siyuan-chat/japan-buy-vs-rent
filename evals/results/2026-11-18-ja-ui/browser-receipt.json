@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "language": "ja",
+  "checks": [
+    "Japanese initial page and required-field message",
+    "Sample, integer month controls, explicit zero, preview and real JSON file download",
+    "Edit clears stale result and recalculation changes result",
+    "Japanese financing, horizon, fractional-month and cost errors recover",
+    "Clear, both sample buttons and page refresh",
+    "Real start-ahead/recovery scenario shows month 79 and two transitions in Japanese",
+    "Japanese buy/rent/tie and no-sustained-crossing result branches"
+  ],
+  "input": {
+    "purchasePriceYen": 10000,
+    "downPaymentYen": 0,
+    "initialLiquidAssetsYen": 20000,
+    "purchaseCostsYen": 0,
+    "rentalInitialCostsYen": 1000,
+    "annualMortgageRate": 12,
+    "mortgageTermMonths": 60,
+    "comparableRentMonthlyYen": 50,
+    "managementFeeMonthlyYen": 20,
+    "repairReserveMonthlyYen": 0,
+    "annualPropertyTaxYen": 0,
+    "annualInsuranceYen": 0,
+    "maintenanceMonthlyYen": 0,
+    "saleCostRate": 0,
+    "saleFixedCostsYen": 0,
+    "annualHousePriceGrowth": 0,
+    "annualAlternativeReturn": 0,
+    "annualRentGrowth": 0,
+    "annualOwnershipCostGrowth": 0,
+    "holdingPeriodMonths": 120,
+    "simulationHorizonMonths": 120
+  },
+  "rentLabel": "毎月の賃貸総額（必須費用を含む） 円 / 月",
+  "crossing": "開始時点では、購入時の純資産が賃貸時と同額以上です。 賃貸が上回る状態から購入が初めて同額以上になる時点：6.58 年（79 か月）。 期間中の優劣は 2 回切り替わっています。最初の逆転後も優位が続くとは限りません。",
+  "sustained": "6.58 年（79 か月） からシミュレーション終了まで、購入時の純資産は賃貸時と同額以上を維持します。終了後については推定しません。",
+  "breakEven": {
+    "alreadyAheadAtMonthZero": true,
+    "firstCrossingMonth": 79,
+    "sustainedCrossingMonth": 79,
+    "transitions": 2
+  },
+  "mobileWidths": {
+    "document": 390,
+    "viewport": 390
+  },
+  "pageErrors": [],
+  "download": {
+    "filename": "buy-vs-rent-comparison.json",
+    "jsonMatchesPreview": true
+  },
+  "method": "Real headless browser form fills, submit, preview, physical JSON download and desktop/mobile screenshots; no mocked engine or injected result."
+}

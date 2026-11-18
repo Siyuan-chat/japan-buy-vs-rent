@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>住居选择 · 买房还是租房</title><link rel="stylesheet" href="/web/style.css"></head>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>住まいの選択 · 購入と賃貸を比較</title><link rel="stylesheet" href="/web/style.css"></head>
 <body>
-<header><a class="brand" href="/">住居选择<span>BUY / RENT</span></a><span class="local">本地计算 · 日本自住住宅</span></header>
+<header><a class="brand" href="/">住まいの選択<span>BUY / RENT</span></a><span class="local">ローカル計算 · 日本の自己居住用住宅</span></header>
 <main>
-<section class="intro"><p class="eyebrow">把假设放在桌面上</p><h1>买下来，还是继续租？</h1><p>比较同等初始资产下的住房支出与长期净资产。<br>选择你的持有期，看清现金流差额如何改变结果。</p></section>
+<section class="intro"><p class="eyebrow">前提を確かめて、住まいを選ぶ</p><h1>買う、それとも借りる？</h1><p>同じ初期資産から、住居費と長期の純資産を比較します。<br>保有期間を選び、毎月の収支の差が結果にどう影響するかを確認しましょう。</p></section>
 <div class="workspace">
-<section class="panel inputs"><div class="section-head"><h2>你的条件</h2><button type="button" id="example" class="secondary">载入合成示例</button></div><p id="case-kind" class="subtle">请输入自己的条件；未知项请先查明，已确认无支出的项填写 0。</p>
-<form id="calculator" novalidate><div id="fields"></div><div class="actions"><button type="submit" class="primary">比较买房与租房 <span>→</span></button><button id="clear" type="button" class="secondary">清空</button></div><p id="form-status" role="status" aria-live="polite"></p></form></section>
-<section class="output" aria-label="计算结果">
-<div id="empty" class="panel empty"><div class="empty-icon">↗</div><h2>让数字回答</h2><p>填入条件后，在这里查看持有期净资产、<br>月支出和两条路径的交叉时点。</p><button id="example-empty" class="secondary" type="button">先体验一个合成案例</button></div>
+<section class="panel inputs"><div class="section-head"><h2>比較条件</h2><button type="button" id="example" class="secondary">架空のサンプルを入力</button></div><p id="case-kind" class="subtle">ご自身の条件を入力してください。不明な項目は確認し、費用がかからないと確認できた項目には 0 を入力してください。</p>
+<form id="calculator" novalidate><div id="fields"></div><div class="actions"><button type="submit" class="primary">購入と賃貸を比較 <span>→</span></button><button id="clear" type="button" class="secondary">クリア</button></div><p id="form-status" role="status" aria-live="polite"></p></form></section>
+<section class="output" aria-label="計算結果">
+<div id="empty" class="panel empty"><div class="empty-icon">↗</div><h2>数字で確かめる</h2><p>条件を入力すると、保有期間末の純資産、<br>毎月の支出、購入と賃貸の優劣が逆転する時点を確認できます。</p><button id="example-empty" class="secondary" type="button">架空のサンプルで試す</button></div>
 <div id="results" hidden>
-<div class="panel verdict"><p class="eyebrow" id="result-period"></p><h2 id="leader"></h2><p id="difference"></p><p id="result-kind" class="subtle"></p><div class="metric-grid"><div><span>买房净资产</span><strong id="buy-worth"></strong></div><div><span>租房净资产</span><strong id="rent-worth"></strong></div></div></div>
-<div class="panel chart-panel"><div class="section-head"><h2>净资产随时间</h2><div class="legend"><span class="buy-dot">买房</span><span class="rent-dot">租房</span></div></div><p class="subtle">买房路径在每个月末假设出售，扣除卖出费用及剩余贷款。</p><svg id="chart" viewBox="0 0 680 300" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">买房与租房净资产曲线</title><desc id="chart-desc"></desc></svg><p id="break-even"></p><p id="sustained" class="subtle"></p></div>
-<div class="panel"><h2>支出与资产拆解</h2><div class="details-grid" id="details"></div></div>
-<div class="panel"><h2>检查点对比</h2><div class="table-wrap"><table><thead><tr><th>时间</th><th>买房净资产</th><th>租房净资产</th><th>买 − 租</th></tr></thead><tbody id="checkpoints"></tbody></table></div></div>
-<div class="panel export"><div><h2>保留这次比较</h2><p class="subtle">保存输入假设和完整月序列，便于复核。</p></div><div><button id="preview-json" type="button" class="secondary">查看 JSON</button> <button id="download" type="button" class="secondary">下载 JSON</button></div><div id="json-panel" hidden><label for="json-output">比较记录（可全选复制）</label><textarea id="json-output" readonly rows="12"></textarea><p class="subtle">若内置浏览器未下载文件，可在此复制记录，或在系统浏览器打开本地页面下载。</p></div></div>
+<div class="panel verdict"><p class="eyebrow" id="result-period"></p><h2 id="leader"></h2><p id="difference"></p><p id="result-kind" class="subtle"></p><div class="metric-grid"><div><span>購入時の純資産</span><strong id="buy-worth"></strong></div><div><span>賃貸時の純資産</span><strong id="rent-worth"></strong></div></div></div>
+<div class="panel chart-panel"><div class="section-head"><h2>純資産の推移</h2><div class="legend"><span class="buy-dot">購入</span><span class="rent-dot">賃貸</span></div></div><p class="subtle">購入の場合は、各月末に売却したと仮定し、売却費用とローン残高を差し引きます。</p><svg id="chart" viewBox="0 0 680 300" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">購入と賃貸の純資産推移</title><desc id="chart-desc"></desc></svg><p id="break-even"></p><p id="sustained" class="subtle"></p></div>
+<div class="panel"><h2>支出と資産の内訳</h2><div class="details-grid" id="details"></div></div>
+<div class="panel"><h2>時点別の純資産比較</h2><div class="table-wrap"><table><thead><tr><th>時点</th><th>購入</th><th>賃貸</th><th>差額</th></tr></thead><tbody id="checkpoints"></tbody></table></div></div>
+<div class="panel export"><div><h2>比較結果を保存</h2><p class="subtle">入力条件と全月の計算結果を保存し、後から確認できます。</p></div><div><button id="preview-json" type="button" class="secondary">JSON を表示</button> <button id="download" type="button" class="secondary">JSON を保存</button></div><div id="json-panel" hidden><label for="json-output">比較記録（全選択してコピーできます）</label><textarea id="json-output" readonly rows="12"></textarea><p class="subtle">アプリ内ブラウザーで保存できない場合は、この記録をコピーするか、システムのブラウザーでローカルページを開いて保存してください。</p></div></div>
 </div>
-<details class="panel assumptions" open><summary>这次比较怎样计算</summary><p>双方从相同可投资资产开始。每月用较高住房支出作为共同预算，支出较低的一方将差额投入投资账户；投资先获得当月收益，再加入月末投入。</p><p>每月租房总支出应包含必缴的管理费、保证费和服务费。一次性且不可退还的费用填入租房初始成本；可退押金不能当作不可退费用。当前未单独模拟周期性续约费或定期借家到期后的搬迁费，需要在比较前明确这些额外成本如何处理。</p><p>采用固定利率、等额本息模型。税费与保险按月摊销。未包含税收优惠、资本利得税、投资税或浮动利率调整，也未检查收入能否承担共同预算。</p><p>房价变化与投资收益是你选择的情景假设。净资产较高的一方表示该模型下领先；仍需结合流动性、居住需求与房屋状况判断。</p></details>
+<details class="panel assumptions" open><summary>計算方法と前提</summary><p>購入・賃貸の双方が同じ投資可能資産から始めます。毎月の住居費が高い方の金額を共通予算とし、支出が少ない方は差額を投資します。投資口座に当月の収益を反映した後、月末に差額を入金します。</p><p>毎月の賃貸総額には、必須の管理費・保証料・サービス料を含めてください。一度だけ支払う返還されない費用は賃貸の初期費用に入力し、返還される敷金とは分けて扱います。定期的な更新料や定期借家の契約終了後の引越し費用は個別に計算していないため、比較前に扱いを決めてください。</p><p>固定金利・元利均等返済を想定し、税金と保険料は月割りで計上します。税制優遇、譲渡所得税、投資への課税、変動金利の見直しは含めず、共通予算を収入で賄えるかの審査も行いません。</p><p>価格変動率と投資収益率は、選択したシナリオの前提です。純資産の比較に加え、資金の流動性、住み方や物件の状態も踏まえて判断してください。</p></details>
 </section>
 </div>
-<footer>所有金额为日元，计算保留小数，展示四舍五入。输入只在当前页面使用，刷新后清空。</footer>
+<footer>金額はすべて日本円です。計算では小数を保持し、表示時に四捨五入します。入力内容はこのページ内で使用し、再読み込みすると消去されます。</footer>
 </main><script type="module" src="/web/app.js"></script>
 </body></html>
