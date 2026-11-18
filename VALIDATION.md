@@ -2,6 +2,8 @@
 
 Plugin/skill/package 0.3.0-dev.4; financial engine 0.2.0/schema 1. `bvr_prepare` completes missing resale-condominium costs and comparison assumptions with recorded methods/ranges. New optional depreciation fields keep land constant and write down only the current building allocation over its remaining life. No market-price forecast is used by the planning workflow.
 
+User acceptance: **PASS_USER_ACCEPTED, 2026-11-18 JST**. After reviewing the actual listing's monthly spending, ten-year net assets, depreciation/completion assumptions and conditional rent recommendation, the user explicitly stated: “好，这个结果就算通过测试了”. This accepts the real-listing workflow at verified code `8f9f508`; it is recorded separately from automated `PASS_OBSERVED` evidence. See the [acceptance record](docs/mcp-completion-20261118.md).
+
 - 50 tests and strict typecheck passed; minimal inputs, evidence/conflicts, known capital insufficiency, immutable supplied values, non-depreciating land floor, amortization and sale-equity identities are covered.
 - Independent 80-digit Decimal oracle: 52 cases, 400,192 comparisons; maximum absolute error below 0.000452 JPY. Four new cases cover building-only, land-only, one-month and normal remaining-life depreciation. Prior frozen evidence is retained.
 - Installed 0.3.0-dev.4 MCP: six tools and thirteen resources, official SDK handshake/read/call, core equality and isolated bundle checks passed. Codex app-server detected the six tools without starting a chat/model turn.
