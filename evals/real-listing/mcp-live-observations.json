@@ -1,0 +1,86 @@
+{
+  "retrievedAt": "2026-11-18",
+  "propertyName": "スターコート豊洲",
+  "sources": [
+    {
+      "id": "sale-suumo",
+      "kind": "url",
+      "locator": "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/",
+      "accessedAt": "2026-11-18"
+    },
+    {
+      "id": "sale-broker",
+      "kind": "url",
+      "locator": "https://www.mec-h.com/mansion/detail/D73X00346",
+      "accessedAt": "2026-11-18"
+    }
+  ],
+  "saleInformationDate": "2026-11-18",
+  "saleNextUpdateDate": "2026-11-26",
+  "brokerInformationDate": "2026-11-09",
+  "brokerNextUpdateDate": "2026-11-19",
+  "facts": [
+    {
+      "field": "/property/purchasePriceYen",
+      "value": 94800000,
+      "sourceId": "sale-suumo",
+      "quote": "9480万円"
+    },
+    {
+      "field": "/property/exclusiveAreaSqm",
+      "value": 65.77,
+      "sourceId": "sale-suumo",
+      "quote": "65.77m2（19.89坪）（壁芯）"
+    },
+    {
+      "field": "/property/stationName",
+      "value": "豊洲",
+      "sourceId": "sale-suumo",
+      "quote": "東京メトロ有楽町線「豊洲」歩4分"
+    },
+    {
+      "field": "/property/walkMinutes",
+      "value": 4,
+      "sourceId": "sale-suumo",
+      "quote": "東京メトロ有楽町線「豊洲」歩4分"
+    },
+    {
+      "field": "/property/builtYear",
+      "value": 2007,
+      "sourceId": "sale-suumo",
+      "quote": "2007年2月"
+    },
+    {
+      "field": "/property/structure",
+      "value": "SRC18階建",
+      "sourceId": "sale-suumo",
+      "quote": "SRC18階建"
+    },
+    {
+      "field": "/ownershipCosts/managementFeeMonthlyYen",
+      "value": 12032,
+      "sourceId": "sale-suumo",
+      "quote": "1万2032円／月（委託(通勤)）"
+    },
+    {
+      "field": "/ownershipCosts/repairReserveMonthlyYen",
+      "value": 12630,
+      "sourceId": "sale-suumo",
+      "quote": "1万2630円／月"
+    },
+    {
+      "field": "/ownershipCosts/otherMonthlyYen",
+      "value": 1100,
+      "sourceId": "sale-broker",
+      "quote": "専用庭使用料：（1,100円／月）"
+    }
+  ],
+  "rentResearch": {
+    "exactMatchUrl": "https://www.homes.co.jp/chintai/room/b8ede5b6b9c9e600c301fd0fb6f07679e0b45e52/",
+    "status": "ENDED_LISTING",
+    "exactStatusQuote": "現在、この物件情報は掲載終了しています",
+    "notAdoptedValues": "Recommended listings on the ended page show 280000 JPY, but those are not an active offer for this exact 65.77sqm 2LDK. Rent remains null.",
+    "otherCandidateUrl": "https://suumo.jp/chintai/bc_100529400289/",
+    "otherCandidateIssue": "71.21sqm 3LDK, fixed 3-year lease, advertised management fee '-'; not silently used for a 10-year comparable."
+  }
+}

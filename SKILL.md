@@ -61,6 +61,7 @@ No assumed Japanese tax benefit, purchase-fee schedule, investment return, or fu
 If a URL cannot be reliably read, say so and request a screenshot, PDF, or copied listing text. Do not infer values from its slug or a search snippet.
 Check the listing's own information/update date independently of the retrieval date. Readable pages can be stale; disclose this and do not claim availability or a current offered price. A building library is a discovery aid, not authority to replace the exact unit.
 For comparable rent, include mandatory monthly management, guarantee and service fees, and record area, layout, date, and lease type. A fixed-term lease is not evidence that the same rent/tenancy remains available over a longer holding period. Use another comparable or an explicitly selected proxy assumption.
+An ended listing's recommended units are separate offers: do not transfer their rent to the target unit. Public tax rates and brokerage ceilings do not establish this unit's actual annual tax or total transaction costs; see research policy before populating them.
 
 ## Security
 

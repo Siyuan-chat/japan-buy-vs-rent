@@ -1,0 +1,44 @@
+{
+  "status": "AWAITING_INPUT",
+  "actualMcpCalls": true,
+  "client": "official SDK calling installed stdio plugin",
+  "version": {
+    "pluginVersion": "0.2.0-dev.1",
+    "engineVersion": "0.1.0",
+    "schemaVersion": "1",
+    "transport": "stdio"
+  },
+  "validation": {
+    "ok": true,
+    "schemaValid": true,
+    "analysisReady": false,
+    "missingCriticalFields": [
+      "/ownershipCosts/annualPropertyTaxYen",
+      "/ownershipCosts/annualInsuranceYen",
+      "/rent/comparableRentMonthlyYen",
+      "/rent/initialCostsYen",
+      "/rent/annualGrowthRate",
+      "/transaction/purchaseCostsYen",
+      "/transaction/saleCostRate",
+      "/transaction/saleFixedCostsYen",
+      "/assumptions/annualPropertyGrowthRate",
+      "/assumptions/annualInvestmentReturnRate",
+      "/assumptions/annualOwnershipCostGrowthRate",
+      "/assumptions/initialLiquidAssetsYen"
+    ],
+    "researchableMissingFields": [
+      "/ownershipCosts/annualPropertyTaxYen",
+      "/ownershipCosts/annualInsuranceYen",
+      "/rent/comparableRentMonthlyYen"
+    ],
+    "missingEvidenceFields": [],
+    "conflictingFields": [],
+    "errors": [],
+    "warnings": [
+      "Fixed-rate model; tax credits, capital-gains and investment taxes excluded.",
+      "Shared budget assumes income covers the larger monthly housing outflow."
+    ]
+  },
+  "freezeBlocked": true,
+  "financialResultProduced": false
+}

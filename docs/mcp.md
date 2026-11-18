@@ -108,8 +108,11 @@ npm ci
 npm test
 npm run typecheck
 node evals/mcp-smoke.mjs /absolute/path/to/installed/plugin
+node evals/mcp-real-case.mjs /absolute/path/to/case.json /absolute/path/to/installed/plugin artifacts/mcp-real-case
 ```
 
 MCP SDK クライアントで初期化、ツール検出、リソース読み取り、実行とエラー回復を確認し、結果を既存エンジンと照合します。依存ファイルを含まない別ディレクトリでも起動する検証があります。`evals/mcp-codex-host.mjs` は Codex CLI の app-server で実際のツール一覧を確認する開発用プローブで、チャットやモデルのターンを開始しません。
+
+実物件の入力を用いる `mcp-real-case.mjs` は、インストール済みの stdio サーバーを公式 SDK から呼び出します。不足があれば `AWAITING_INPUT` と固定拒否を記録し、値を補完しません。入力が揃った場合だけ比較・感度分析へ進みます。入力と呼び出し履歴には個人の資金情報が含まれるため、出力はローカルの `artifacts/` に保存してください。この経路の成功は、現在のチャットにネイティブツールが注入された証明とは区別します。
 
 包装と接続形式は [OpenAI のプラグイン仕様](https://developers.openai.com/plugins/build/plugins)と [stdio の設定](https://developers.openai.com/plugins/deploy/desktop-only)、通信は [公式 MCP TypeScript SDK](https://ts.sdk.modelcontextprotocol.io/server)に従います（2026-11-18 確認）。
