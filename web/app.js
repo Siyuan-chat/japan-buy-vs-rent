@@ -10,9 +10,10 @@ for(const [i,[title,items]]of groups.entries()){
   const cell=document.createElement('div');cell.className='field';const lab=document.createElement('label');lab.htmlFor=key;lab.textContent=label+(required?' *':'')+' ';const units=document.createElement('span');units.textContent=unit;lab.append(units);
   const input=document.createElement('input');input.id=key;input.name=key;input.type='number';input.step=key==='builtYear'?'1':'any';input.inputMode='decimal';input.placeholder=required?'必須':'空欄で補完';input.required=!!required;input.setAttribute('aria-describedby',key+'-error');
   const error=document.createElement('p');error.id=key+'-error';error.className='field-error';cell.append(lab,input,error);grid.append(cell);
- }set.append(grid);$('fields').append(set);
+ }set.append(grid);$(i===1?'fields':'manual-fields').append(set);
 }
 function clearErrors(){for(const [key]of fields){$(key).removeAttribute('aria-invalid');$(key+'-error').textContent='';}$('form-status').className='';$('form-status').textContent='';}
+function syncUrlMode(){for(const input of $('manual-fields').querySelectorAll('input'))input.disabled=!!$('listing-url').value.trim();}
 function invalidate(){revision++;pending?.abort();pending=null;$('compare').disabled=false;exported=null;$('results').hidden=true;$('empty').hidden=false;$('json-panel').hidden=true;$('json-output').value='';}
 function report(issue){
  const item=fields.find(x=>x[0]===issue.field||x[3]===issue.field),key=item?.[0],label=item?.[1]??'入力値';
@@ -25,22 +26,25 @@ function serverIssue(error){
  if(d?.conflictingFields?.length)return{field:d.conflictingFields[0],message:'資料の数値が競合しています。採用する値を明示してください。'};
  return{field,message:field?(labels[field]??'入力値')+'を確認してください。負の費用、範囲外の値、端数月は使えません。':error.message};
 }
-$('calculator').addEventListener('input',()=>{invalidate();clearErrors();if(origin==='synthetic')origin='synthetic-edited';$('form-status').textContent='条件が変わりました。再度比較してください。';});
+$('calculator').addEventListener('input',()=>{syncUrlMode();invalidate();clearErrors();if(origin==='synthetic')origin='synthetic-edited';$('form-status').textContent='条件が変わりました。再度比較してください。';});
 $('calculator').addEventListener('submit',async event=>{
  event.preventDefault();clearErrors();invalidate();let parsed;
- try{parsed=parseForm(Object.fromEntries(new FormData(event.currentTarget)),base,rentComparables);}catch{report({message:'読み込んだ JSON の構造を確認してください。'});return;}
+ const url=$('listing-url').value.trim(),values=Object.fromEntries(new FormData(event.currentTarget));
+ if(!url&&!$('manual-tools').open&&!origin.startsWith('synthetic')&&origin!=='imported'){report({message:'物件URLを入力してください。'});$('listing-url').focus();return;}
+ const personalKeys=['downPaymentYen','annualMortgageRate','mortgageTermYears','holdingPeriodYears','initialLiquidAssetsYen','annualAlternativeReturn'];
+ try{parsed=url?parseForm(Object.fromEntries(personalKeys.map(k=>[k,values[k]])),undefined,[],false):parseForm(values,base,rentComparables);}catch{report({message:'読み込んだ JSON の構造を確認してください。'});return;}
  if(!parsed.ok){report(parsed.error);return;}
- const current=revision;pending=new AbortController();$('compare').disabled=true;$('form-status').textContent='不足条件の補完と比較を実行しています…';
+ const current=revision;pending=new AbortController();$('compare').disabled=true;$('form-status').textContent=url?'物件ページを読み取り、同棟・近隣の賃貸募集を確認しています…':'不足条件の補完と比較を実行しています…';
  try{
-  const response=await fetch('/api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(parsed.request),signal:pending.signal});
+  const response=await fetch(url?'/api/analyze-url':'/api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(url?{url,overrides:parsed.request.propertyCase}:parsed.request),signal:pending.signal});
   const data=await response.json();if(current!==revision)return;
   if(!response.ok||!data.ok){report(serverIssue(data.error));return;}
-  exported={...data,inputKind:origin,request:parsed.request};render(data);$('form-status').className='success';$('form-status').textContent='自動補完・減価計算・感度分析が完了しました。';
+  exported={...data,inputKind:url?'listing-url':origin,request:data.request??parsed.request};render(data);$('form-status').className='success';$('form-status').textContent='自動補完・減価計算・感度分析が完了しました。';
  }catch(error){if(current!==revision||error.name==='AbortError')return;report({message:'ローカルサーバーに接続できません。起動状態を確認して再実行してください。'});}
  finally{if(current===revision){pending=null;$('compare').disabled=false;}}
 });
-function reset(){invalidate();clearErrors();$('calculator').reset();document.querySelector('details.group').open=false;base={property:{},sources:[],evidence:[]};rentComparables=[];origin='manual';$('case-file').value='';$('case-kind').textContent='必須は購入価格と面積だけ。空欄は自動補完、明示した 0 はそのまま使います。';$('import-status').textContent='調査済みの物件・賃貸比較事例を再利用できます。URL だけからの取得は行いません。';}
-function loadExample(){reset();origin='synthetic';for(const [key,value]of Object.entries(syntheticExample))$(key).value=String(value);$('case-kind').textContent='架空のサンプル · 実物件や市場の標準値ではありません。';$('calculator').requestSubmit();}
+function reset(){invalidate();clearErrors();$('calculator').reset();document.querySelector('details.group').open=false;base={property:{},sources:[],evidence:[]};rentComparables=[];origin='manual';$('case-file').value='';$('listing-url').value='';syncUrlMode();$('manual-tools').open=false;$('case-kind').textContent='物件URLを貼り付けて比較してください。分かる個人条件だけ追加できます。';$('import-status').textContent='保存済みの物件・比較JSONを再利用できます。';}
+function loadExample(){reset();$('manual-tools').open=true;origin='synthetic';for(const [key,value]of Object.entries(syntheticExample))$(key).value=String(value);$('case-kind').textContent='架空のサンプル · 実物件や市場の標準値ではありません。';$('calculator').requestSubmit();}
 $('example').onclick=loadExample;$('example-empty').onclick=loadExample;$('clear').onclick=()=>{reset();$('purchasePriceYen').focus();};
 $('case-file').addEventListener('change',async event=>{
  const file=event.target.files[0];if(!file)return;invalidate();clearErrors();const current=revision;
@@ -48,7 +52,7 @@ $('case-file').addEventListener('change',async event=>{
   if(file.size>1048576)throw new Error('読み込むファイルは 1 MB 以下にしてください。');
   const data=JSON.parse(await file.text());if(current!==revision)return;const imported=readImport(data),check=parseForm({},imported.propertyCase,imported.rentComparables);
   if(!check.ok)throw new Error('JSON に購入価格と専有面積を含めてください。');
-  base=imported.propertyCase;rentComparables=imported.rentComparables;origin='imported';$('calculator').reset();
+  base=imported.propertyCase;rentComparables=imported.rentComparables;origin='imported';$('calculator').reset();$('listing-url').value='';syncUrlMode();$('manual-tools').open=true;
   for(const [key,,,path,scale]of fields){const value=valueAt(base,path);if(value!=null)$(key).value=String(value/scale);}
   $('case-kind').textContent='読み込み資料を使用 · 空欄は元資料を優先し、不明分を補完します。変更値は元の値と区別して記録します。';
   $('import-status').textContent=file.name+' を読み込みました。賃貸比較事例 '+rentComparables.length+' 件。内容を確認して比較してください。';
@@ -78,20 +82,33 @@ const methods={
  otherMonthlyYen:'不明な維持費を月3,000円、幅0–10,000円で予算化します。'
 };
 function appendRow(target,values){const row=document.createElement('tr');for(const value of values){const td=document.createElement('td');td.textContent=value;row.append(td);}$(target).append(row);}
+function sourceLink(url,label){const a=document.createElement('a');a.href=url;a.textContent=label;a.target='_blank';a.rel='noreferrer';return a;}
+function renderResearch(research){
+ $('research-panel').hidden=!research;if(!research)return;
+ $('research-target').replaceChildren(sourceLink(research.targetUrl,research.name+' · '+research.address));
+ const accessed=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',dateStyle:'medium',timeStyle:'short'}).format(new Date(research.accessedAt));
+ $('research-dates').textContent='取得：'+accessed+'（日本時間） · 掲載情報日：'+(research.informationDate??'未記載')+' · 次回更新：'+(research.nextUpdateDate??'未記載');
+ const extra={'/property/structure':'構造','/property/address':'所在地','/property/stationName':'最寄り駅','/property/walkMinutes':'駅から徒歩'};
+ $('research-facts').replaceChildren();for(const f of research.extractedFacts){let value=typeof f.value==='number'?formatted(f.field,f.value):f.value;if(f.field==='/property/exclusiveAreaSqm')value=f.value+' ㎡';if(f.field==='/property/builtYear')value=f.value+' 年';if(f.field==='/property/walkMinutes')value=f.value+' 分';appendRow('research-facts',[labels[f.field]??extra[f.field]??'掲載情報',value]);}
+ $('research-rents').replaceChildren();for(const c of research.comparables){const tr=document.createElement('tr'),name=document.createElement('td');name.append(sourceLink(c.sourceUrl,c.name));tr.append(name);for(const text of [yen(c.monthlyRentYen),yen(c.mandatoryMonthlyFeesYen)+(c.unconfirmedFeeAllowanceMonthlyYen?'（うち未確認費用の予算 '+yen(c.unconfirmedFeeAllowanceMonthlyYen)+'）':''),c.areaSqm+' ㎡ / '+c.layout,c.contract+' / '+(c.informationDate??'日付未記載')]){const td=document.createElement('td');td.textContent=text;tr.append(td);}$('research-rents').append(tr);}
+ $('research-searches').textContent=research.searches.map(x=>x.kind+'「'+x.keyword+'」：'+(x.status==='failed'?'取得失敗':x.candidateCount+'件の候補')).join(' / ')+'。採用 '+research.comparables.length+'件、除外 '+research.excluded.length+'件。募集条件は掲載時点の情報で、現在の空室を保証しません。';
+ $('research-warnings').hidden=!research.warnings.length;$('research-warnings').textContent=research.warnings.join(' ');
+}
 function render(data){
- const result=data.result,r=result.decision,p=data.preparation,c=p.propertyCase;
+ const result=data.result,r=result.decision,p=data.preparation,c=p.propertyCase,comps=data.request?.rentComparables??rentComparables;
+ renderResearch(data.research);
  $('empty').hidden=true;$('results').hidden=false;
  $('result-period').textContent='保有期間 '+duration(r.month)+' · 建物減価を使った比較';
  $('leader').textContent={buy:'この条件では購入が有利',rent:'この条件では賃貸が有利',tie:'この条件では購入と賃貸は同程度'}[result.leader];
  $('difference').textContent='購入 − 賃貸：'+yen(r.buyMinusRentYen);
- $('result-kind').textContent=origin.startsWith('synthetic')?'架空のサンプル結果 · 実物件の分析ではありません':'入力・読み込み資料と、表示した予算・仮定に基づく比較です。';
+ $('result-kind').textContent=data.research?'公開ページの読取値・賃貸比較事例と、明示した仮定に基づく分析です。':origin.startsWith('synthetic')?'架空のサンプル結果 · 実物件の分析ではありません':'入力・読み込み資料と、表示した予算・仮定に基づく比較です。';
  $('buy-worth').textContent=yen(r.buyNetWorthYen);$('rent-worth').textContent=yen(r.rentNetWorthYen);
  $('capital-note').textContent=(p.hypotheticalAssets?'初期資金は比較用の仮定（本人の貯蓄ではありません）：':'双方の共通初期資金：')+yen(c.assumptions.initialLiquidAssetsYen)+'。残金と毎月の支出差額を年'+c.assumptions.annualInvestmentReturnRate*100+'%で運用する条件です。';
  const first=result.timeSeries[1],items=[['住宅ローンの毎月返済額',result.mortgage.scheduledMonthlyPaymentYen],['1か月目の購入総支出',first.buyHousingOutflowYen],['1か月目の賃貸総額',first.rentHousingOutflowYen],['購入の初期資金（頭金＋諸費用）',c.financing.downPaymentYen+c.transaction.purchaseCostsYen],['賃貸の初期費用（返還なし）',c.rent.initialCostsYen],['保有期間末の物件計算値',r.propertyValueYen],['保有期間末のローン残高',r.mortgageBalanceYen],['保有期間末の売却手取り',r.saleProceedsYen]];
  $('details').replaceChildren();for(const [label,value]of items){const div=document.createElement('div');div.className='detail';const span=document.createElement('span');span.textContent=label;const strong=document.createElement('strong');strong.textContent=yen(value);div.append(span,strong);$('details').append(div);}
  $('valuation-details').textContent='現在価格の土地 '+formatted('/Rate',c.assumptions.depreciationLandShareRate)+' は固定し、建物部分を残り '+duration(c.assumptions.depreciationRemainingMonths)+' で直線的に減価します。将来の成約価格ではありません。';
  const rentFilled=p.filled.find(x=>x.field==='/rent/comparableRentMonthlyYen');
- $('research-note').textContent=!rentComparables.some(x=>x.active)&&rentFilled?'賃貸比較事例がないため、賃料は利回りから置いた幅の広い予算です。市場賃料の調査値ではありません。':rentComparables.some(x=>x.leaseTermMonths&&x.leaseTermMonths<r.month)?'比較事例は面積・間取り等が異なります。定期借家の終了後は同程度の住み替えを仮定し、更新・引越し費用を概算しています。':'賃貸総額は入力・資料を使用します。必須費用と更新等の扱いを確認してください。';
+ $('research-note').textContent=!comps.some(x=>x.active)&&rentFilled?'賃貸比較事例がないため、賃料は利回りから置いた幅の広い予算です。市場賃料の調査値ではありません。':comps.some(x=>x.leaseTermMonths&&x.leaseTermMonths<r.month)?'比較事例は面積・間取り等が異なります。定期借家の終了後は同程度の住み替えを仮定し、更新・引越し費用を概算しています。':'賃貸総額は入力・資料を使用します。必須費用と更新等の扱いを確認してください。';
  $('completion-summary').textContent=p.filled.length+' 項目を自動補完しました。推定・予算と資料の実額を区別します。';
  $('completion-rows').replaceChildren();$('basis').replaceChildren();
  for(const x of p.filled){appendRow('completion-rows',[labels[x.field]??x.field.split('/').at(-1),formatted(x.field,x.value),x.range.low===x.range.high?'基準条件':formatted(x.field,x.range.low)+'–'+formatted(x.field,x.range.high)]);const item=document.createElement('p');item.className='subtle';item.textContent=(labels[x.field]??'比較条件')+'：'+(methods[x.field.split('/').at(-1)]??'根拠と仮定を含めた予算です。');$('basis').append(item);}

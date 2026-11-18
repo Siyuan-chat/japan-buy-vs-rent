@@ -20,4 +20,9 @@ test('local web comparison endpoint runs real shared engine and validates origin
  assert.equal((await fetch(url+'/api/compare')).status,405);
  const page=await fetch(url);assert.equal(page.status,200);assert.ok(page.headers.get('content-security-policy').includes("connect-src 'self'"));assert.ok((await page.text()).includes('lang="ja"'));
  assert.equal((await post(request)).status,200);
+ const fromUrl=(body,headers={})=>fetch(url+'/api/analyze-url',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)});
+ assert.equal((await fromUrl({url:'http://127.0.0.1/private'})).status,422);
+ assert.equal((await fromUrl({url:'https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/',overrides:{property:{purchasePriceYen:1}}})).status,400);
+ assert.equal((await fromUrl({url:'https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/',overrides:{financing:{termMonths:'35'}}})).status,400);
+ assert.equal((await fromUrl({url:'https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/'},{Origin:'https://unrelated.example'})).status,403);
 });

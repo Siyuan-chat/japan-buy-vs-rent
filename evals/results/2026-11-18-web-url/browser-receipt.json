@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-18",
+  "status": "PASS",
+  "language": "ja",
+  "mode": "Live source URLs through real browser and local HTTP; no intercepted/cached listing responses",
+  "checks": [
+    "Only pasted URL: live target facts, verified comparable rents and complete analysis with no price/area/JSON input",
+    "Auto-researched frozen input: every monthly row equals installed MCP",
+    "Known terms preserved, 15 sensitivity cases, Japanese desktop/mobile and physical JSON download",
+    "Unsupported URLs show a clear error and do not display stale or substituted results",
+    "Second live portal reads the same target and independently searches comparable rents"
+  ],
+  "priceAndAreaTyped": false,
+  "jsonImported": false,
+  "liveComparables": 3,
+  "autoExtractedFields": 10,
+  "installedMcpParity": true,
+  "scenarioCount": 15,
+  "mobile": {
+    "document": 390,
+    "viewport": 390
+  },
+  "pageErrors": [],
+  "sourceUrls": [
+    "https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/",
+    "https://www.mec-h.com/mansion/detail/D73X00346"
+  ],
+  "personalInputsAndResults": "LOCAL_ONLY"
+}

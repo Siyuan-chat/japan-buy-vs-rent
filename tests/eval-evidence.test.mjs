@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-for(const name of ['2026-11-18','2026-11-18-financial','2026-11-18-mcp','2026-11-18-completion','2026-11-18-web-planning']) {
+for(const name of ['2026-11-18','2026-11-18-financial','2026-11-18-mcp','2026-11-18-completion','2026-11-18-web-planning','2026-11-18-web-url']) {
 const folder=new URL('../evals/results/'+name+'/',import.meta.url);
 test('published '+name+' manifest resolves to complete byte-preserved evidence',()=>{
   const manifest=JSON.parse(readFileSync(new URL('summary.json',folder),'utf8'));

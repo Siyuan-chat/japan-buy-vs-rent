@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {comparePlanning} from '../src/node/web-comparison.mjs';
+import {analyzeListing} from '../src/node/url-analysis.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"};
@@ -12,11 +13,11 @@ const server=createServer(async(req,res)=>{
   const port=server.address().port,host=req.headers.host;
   if(!['127.0.0.1:'+port,'localhost:'+port].includes(host)){json(res,403,{ok:false,error:{message:'ローカルページからアクセスしてください。'}});return;}
   let path;try{path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);}catch{res.writeHead(400);res.end();return;}
-  if(path==='/api/compare'){
+  if(path==='/api/compare'||path==='/api/analyze-url'){
     if(req.method!=='POST'){json(res,405,{ok:false,error:{message:'比較ボタンから実行してください。'}});return;}
     if(req.headers.origin&&req.headers.origin!=='http://'+host){json(res,403,{ok:false,error:{message:'同じローカルページから実行してください。'}});return;}
     if(!req.headers['content-type']?.startsWith('application/json')){json(res,415,{ok:false,error:{message:'JSON 形式で送信してください。'}});return;}
-    try{json(res,200,comparePlanning(await readJson(req)));}catch(error){const status=error.status??([2,3,4,5,6].includes(error.code)?400:500);if(status===500)console.error(error);json(res,status,{ok:false,error:{code:error.code??status,message:status===413?'読み込むファイルは 1 MB 以下にしてください。':status===500?'計算に失敗しました。ローカルサーバーを確認してください。':'入力条件を確認してください。',detail:error.detail}});}return;
+    try{const input=await readJson(req);json(res,200,path==='/api/analyze-url'?await analyzeListing(input):comparePlanning(input));}catch(error){const status=error.status??([2,3,4,5,6].includes(error.code)?400:500);if(status===500)console.error(error);json(res,status,{ok:false,error:{code:error.code??status,message:status===413?'読み込むファイルは 1 MB 以下にしてください。':status===500?'計算に失敗しました。ローカルサーバーを確認してください。':status===422||error.status===400?error.message:'入力条件を確認してください。',detail:error.detail}});}return;
   }
   if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end();return;}
   if(path==='/')path='/web/index.html';

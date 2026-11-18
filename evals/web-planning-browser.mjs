@@ -24,7 +24,7 @@ try{
  const exported=async()=>{await page.locator('#preview-json').click();return JSON.parse(await page.locator('#json-output').inputValue());};
  assert.equal(await page.locator('html').getAttribute('lang'),'ja');
  assert.equal(await page.locator('#annualHousePriceGrowth').count(),0);
- await page.locator('#compare').click();assert.ok((await page.locator('#form-status').innerText()).includes('購入価格'));
+ await page.locator('#manual-tools > summary').click();await page.locator('#compare').click();assert.ok((await page.locator('#form-status').innerText()).includes('購入価格'));
  await page.locator('#purchasePriceYen').fill('9480');await page.locator('#exclusiveAreaSqm').fill('65.77');await submit();
  const minimal=await exported();assert.deepEqual(minimal.result,comparePlanning(minimal.request).result);
  assert.equal(minimal.preparation.hypotheticalAssets,true);assert.ok((await page.locator('#research-note').innerText()).includes('市場賃料の調査値ではありません'));

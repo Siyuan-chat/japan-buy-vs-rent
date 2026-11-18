@@ -1,4 +1,13 @@
-# Final Japanese web planning candidate — 2026-11-18
+# Final Japanese listing-URL workflow — 2026-11-18
+
+The web's primary entry is now a listing URL. The local backend retrieves the target unit, searches same-building/nearby rents, verifies detail pages, and runs the existing completion, depreciation and comparison engine. Supported target portals: SUUMO resale condominiums and Mitsubishi Estate Home Network. No price/area typing or JSON import is required; personal financing terms remain optional.
+
+- 59 automated tests and strict typecheck passed. Source parser tests cover Japanese monetary units, unrelated recommendations, ended/stale/mismatched rentals, partial unknown fees, failed searches and private redirect rejection. Bundled HTML parsing runs without node_modules.
+- Real Edge/live network: both target portals succeeded, ten listing facts and three same-building rental comparables were automatically acquired. No cached listing responses, result injection or network mocks were used for this acceptance.
+- Every monthly result for the automatically researched frozen input equaled the installed MCP exactly; fifteen sensitivity cases, personal-term preservation, real download, unsupported-URL recovery, Japanese desktop/mobile layout and existing manual/JSON paths passed.
+- Public-only [research, receipts and screenshots](evals/results/2026-11-18-web-url/summary.json), [usage and scope](docs/web-tool.md). Personal conditions and outputs remain local. The financial core, existing MCP and the prior user's acceptance record remain unchanged.
+
+## Prior Japanese web planning acceptance — 2026-11-18
 
 The Japanese web UI now uses the same completion, evidence validation, freezing, depreciation valuation and sensitivity flow as MCP/CLI through a localhost-only comparison endpoint. Price and floor area are the only required fields; known personal terms remain optional overrides. Agent case/comparable JSON and saved web exports can be imported. Market-price growth is not requested.
 

@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-18",
+  "status": "PASS_OBSERVED",
+  "scope": "Live listing URL -> target extraction -> rental comparable research -> completion/depreciation analysis",
+  "engineVersion": "0.2.0",
+  "financialFormulasAndMcpUnchanged": true,
+  "tests": 59,
+  "priceAndAreaTyped": false,
+  "jsonImported": false,
+  "actualCase": {
+    "liveComparables": 3,
+    "extractedFacts": 10,
+    "allMonthlyRowsEqualInstalledMcp": true,
+    "scenarioCount": 15,
+    "personalInputsAndResults": "LOCAL_ONLY"
+  },
+  "archive": [
+    {
+      "path": "browser-receipt.json",
+      "bytes": 1096,
+      "sha256": "2830552bca3585116b1d956fdd7e12cffea25f1b3defe8013ac2bed4ff8f6489"
+    },
+    {
+      "path": "public-research.json",
+      "bytes": 5136,
+      "sha256": "039aebbc50a6408ec83db9abc695beda7609e5a3f07da1430379b5a48f9ac7bb"
+    },
+    {
+      "path": "url-desktop.png",
+      "bytes": 628859,
+      "sha256": "04de1b3f7e18551aca695d0be27ab1be4c86003441033e0526c7846d6fd14929"
+    },
+    {
+      "path": "url-mobile.png",
+      "bytes": 554172,
+      "sha256": "c58b5fb69852146b2436d1a24aaca858b621b53e46e7f8e4123448f044b053f4"
+    }
+  ]
+}

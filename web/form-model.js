@@ -6,13 +6,13 @@ export const groups=[
   ['builtYear','築年（分かる場合）','年','/property/builtYear',1],
  ]],
  ['分かる条件だけ入力',[
+  ['initialLiquidAssetsYen','使える資金（不明なら空欄）','万円','/assumptions/initialLiquidAssetsYen',10000],
   ['downPaymentYen','頭金','万円','/financing/downPaymentYen',10000],
   ['annualMortgageRate','ローン金利（年率）','%','/financing/annualInterestRate',0.01],
   ['mortgageTermYears','返済期間','年','/financing/termMonths',12],
   ['holdingPeriodYears','予定保有期間','年','/decision/holdingPeriodMonths',12],
  ]],
  ['費用・比較条件の調整（任意）',[
-  ['initialLiquidAssetsYen','使える資金（不明なら空欄）','万円','/assumptions/initialLiquidAssetsYen',10000],
   ['comparableRentMonthlyYen','賃貸総額（必須費用込み）','円 / 月','/rent/comparableRentMonthlyYen',1],
   ['managementFeeMonthlyYen','管理費','円 / 月','/ownershipCosts/managementFeeMonthlyYen',1],
   ['repairReserveMonthlyYen','修繕積立金','円 / 月','/ownershipCosts/repairReserveMonthlyYen',1],
@@ -40,11 +40,11 @@ function override(c,path,value){
  const alternatives=c.evidence.filter(e=>e.field===path&&e.value!=null);
  if(new Set(alternatives.map(e=>e.value)).size>1){for(const e of alternatives)e.conflict=false;c.resolutions??=[];c.resolutions=c.resolutions.filter(x=>x.field!==path);c.resolutions.push({field:path,value,reason:'画面で明示変更した値を採用。元の出典値は履歴として保持。'});}
 }
-export function parseForm(values,base={property:{},sources:[],evidence:[]},rentComparables=[]){
+export function parseForm(values,base={property:{},sources:[],evidence:[]},rentComparables=[],requireProperty=true){
  const c=structuredClone(base);c.sources??=[];c.evidence??=[];
  for(const [key,label,,path,scale,required]of fields){
   const raw=values[key];
-  if(raw==null||String(raw).trim()===''){if(required&&valueAt(c,path)==null)return{ok:false,error:{field:key,message:label+'を入力してください。'}};continue;}
+  if(raw==null||String(raw).trim()===''){if(required&&requireProperty&&valueAt(c,path)==null)return{ok:false,error:{field:key,message:label+'を入力してください。'}};continue;}
   const number=Number(raw);if(!Number.isFinite(number))return{ok:false,error:{field:key,message:label+'を数値で入力してください。'}};
   const value=number*scale;
   if((key==='purchasePriceYen'||key==='exclusiveAreaSqm')&&value<=0)return{ok:false,error:{field:key,message:label+'は 0 より大きい値にしてください。'}};

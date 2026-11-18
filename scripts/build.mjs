@@ -6,4 +6,6 @@ writeFileSync(new URL('../dist/core/engine.mjs',import.meta.url),readFileSync(ne
 writeFileSync(new URL('../dist/core/completion.mjs',import.meta.url),readFileSync(new URL('../src/node/completion.mjs',import.meta.url),'utf8'));
 const mcp=spawnSync(process.execPath,['scripts/build-mcp.mjs'],{stdio:'inherit'});
 if(mcp.status!==0)process.exit(mcp.status??1);
+const listing=spawnSync(process.execPath,['scripts/build-listing.mjs'],{stdio:'inherit'});
+if(listing.status!==0)process.exit(listing.status??1);
 console.log(JSON.stringify({ok:true, output:'dist/core', strictTypecheck:true}));

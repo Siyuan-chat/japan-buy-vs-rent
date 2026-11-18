@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import{mkdirSync,readFileSync,writeFileSync}from'node:fs';
+import{resolve,dirname}from'node:path';
+import{fileURLToPath}from'node:url';
+import{createRequire}from'node:module';
+import{spawn}from'node:child_process';
+import{comparePlanning}from'../src/node/web-comparison.mjs';
+import{Client}from'@modelcontextprotocol/sdk/client/index.js';
+import{StdioClientTransport}from'@modelcontextprotocol/sdk/client/stdio.js';
+const[moduleDir,browserPath,installedRoot]=process.argv.slice(2);
+if(!moduleDir||!browserPath)throw new Error('Usage: web-url-browser NODE_MODULES BROWSER_PATH [INSTALLED_PLUGIN_ROOT]');
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),out=resolve(root,'artifacts/web-url-20261118');mkdirSync(out,{recursive:true});
+const{chromium}=createRequire(resolve(moduleDir,'_entry.cjs'))('playwright');
+const server=spawn(process.execPath,[resolve(root,'scripts/serve-web.mjs')],{cwd:root,env:{...process.env,BVR_PORT:'0'},stdio:['ignore','pipe','pipe'],windowsHide:true});
+let browser;
+try{
+ const url=await new Promise((ok,fail)=>{let text='';const timer=setTimeout(()=>fail(new Error('Server readiness deadline')),15000);server.once('error',fail);server.stdout.on('data',chunk=>{text+=chunk;const match=text.match(/http:\/\/127\.0\.0\.1:\d+/);if(match){clearTimeout(timer);ok(match[0]);}});});
+ browser=await chromium.launch({headless:true,executablePath:browserPath});
+ const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true}),errors=[],requests=[],checks=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('request',r=>{if(r.url().endsWith('/api/analyze-url'))requests.push(JSON.parse(r.postData()));});
+ await page.goto(url,{waitUntil:'networkidle'});
+ assert.equal(await page.locator('html').getAttribute('lang'),'ja');assert.equal(await page.locator('#manual-tools').getAttribute('open'),null);
+ await page.locator('#compare').click();assert.ok((await page.locator('#form-status').innerText()).includes('物件URL'));
+ const submit=async()=>{await page.locator('#compare').click();await page.locator('#results').waitFor({state:'visible',timeout:100000});};
+ const exported=async()=>{await page.locator('#preview-json').click();return JSON.parse(await page.locator('#json-output').inputValue());};
+ const listing='https://suumo.jp/ms/chuko/tokyo/sc_koto/nc_21503913/';
+ await page.locator('#listing-url').fill(listing);await submit();
+ const automatic=await exported();
+ assert.equal(requests[0].url,listing);assert.deepEqual(requests[0].overrides.property,{});assert.equal(requests[0].overrides.financing,undefined);
+ assert.equal(automatic.preparation.propertyCase.property.purchasePriceYen,94800000);assert.equal(automatic.preparation.propertyCase.property.exclusiveAreaSqm,65.77);
+ assert.equal(await page.locator('#purchasePriceYen').inputValue(),'');assert.equal(await page.locator('#exclusiveAreaSqm').inputValue(),'');
+ assert.ok(automatic.research.comparables.length>=1);assert.ok(automatic.research.comparables.every(x=>x.name==='スターコート豊洲'));assert.ok((await page.locator('#research-target').innerText()).includes('スターコート豊洲'));
+ assert.ok((await page.locator('#research-rents').innerText()).includes('定期借家'));
+ assert.deepEqual(automatic.result,comparePlanning(automatic.request).result);
+ checks.push('Only pasted URL: live target facts, verified comparable rents and complete analysis with no price/area/JSON input');
+ await page.locator('#json-panel').evaluate(e=>e.hidden=true);await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:resolve(out,'public-url-desktop.png'),fullPage:true});await page.setViewportSize({width:390,height:844});await page.screenshot({path:resolve(out,'public-url-mobile.png'),fullPage:true});await page.setViewportSize({width:1440,height:1000});
+ await page.locator('#downPaymentYen').fill('1000');assert.equal(await page.locator('#results').isVisible(),false);
+ await page.locator('#annualMortgageRate').fill('1.6');await page.locator('#mortgageTermYears').fill('35');await page.locator('#holdingPeriodYears').fill('10');await submit();
+ const actual=await exported();assert.equal(actual.preparation.propertyCase.financing.downPaymentYen,10000000);assert.equal(actual.preparation.propertyCase.financing.annualInterestRate,.016);
+ assert.equal(actual.preparation.propertyCase.ownershipCosts.otherMonthlyYen,1100);
+ assert.equal(actual.sensitivity.scenarios.length,15);
+ assert.deepEqual(actual.result,comparePlanning(actual.request).result);
+ if(installedRoot){
+  const c=new Client({name:'bvr-url-acceptance',version:'1.0.0'}),t=new StdioClientTransport({command:process.execPath,args:[resolve(installedRoot,'dist/mcp/server.mjs')]});
+  try{await c.connect(t);const r=await c.callTool({name:'bvr_analyze',arguments:{frozenCase:actual.frozenCase,horizonMonths:actual.options.horizon,checkpointMonths:actual.options.checkpoints,includeMonthlyTimeSeries:true}});assert.ok(!r.isError);assert.deepEqual(r.structuredContent,actual.result);}finally{await c.close();}
+  checks.push('Auto-researched frozen input: every monthly row equals installed MCP');
+ }
+ await page.locator('#json-panel').evaluate(e=>e.hidden=true);await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:resolve(out,'url-desktop.png'),fullPage:true});
+ await page.setViewportSize({width:390,height:844});const widths=await page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:innerWidth}));assert.ok(widths.document<=widths.viewport);await page.screenshot({path:resolve(out,'url-mobile.png'),fullPage:true});
+ const downloading=page.waitForEvent('download');await page.locator('#download').click();const dl=await downloading;await dl.saveAs(resolve(out,'url-download.json'));assert.deepEqual(JSON.parse(readFileSync(resolve(out,'url-download.json'),'utf8')),await exported());
+ checks.push('Known terms preserved, 15 sensitivity cases, Japanese desktop/mobile and physical JSON download');
+ await page.locator('#listing-url').fill('https://example.com/not-a-listing');await page.locator('#compare').click();await page.waitForFunction(()=>document.getElementById('form-status').textContent.includes('対応しています'));
+ assert.equal(await page.locator('#results').isVisible(),false);
+ checks.push('Unsupported URLs show a clear error and do not display stale or substituted results');
+ await page.locator('#listing-url').fill('https://www.mec-h.com/mansion/detail/D73X00346');await submit();
+ const broker=await exported();assert.equal(broker.preparation.propertyCase.property.purchasePriceYen,94800000);assert.equal(broker.preparation.propertyCase.property.exclusiveAreaSqm,65.77);assert.ok(broker.research.comparables.length>=1);
+ checks.push('Second live portal reads the same target and independently searches comparable rents');
+ assert.deepEqual(errors,[]);
+ const receipt={date:'2026-11-18',status:'PASS',language:'ja',mode:'Live source URLs through real browser and local HTTP; no intercepted/cached listing responses',checks,priceAndAreaTyped:false,jsonImported:false,liveComparables:actual.research.comparables.length,autoExtractedFields:actual.research.extractedFacts.length,installedMcpParity:!!installedRoot,scenarioCount:actual.sensitivity.scenarios.length,mobile:widths,pageErrors:errors,sourceUrls:[listing,'https://www.mec-h.com/mansion/detail/D73X00346'],personalInputsAndResults:'LOCAL_ONLY'};
+ writeFileSync(resolve(out,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');writeFileSync(resolve(out,'actual-result.json'),JSON.stringify(actual,null,2)+'\n');console.log(JSON.stringify(receipt));
+}finally{await browser?.close();server.kill();}
