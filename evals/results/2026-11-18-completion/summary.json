@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-18",
+  "status": "PASS_OBSERVED",
+  "pluginVersion": "0.3.0-dev.4",
+  "engineVersion": "0.2.0",
+  "schemaVersion": "1",
+  "valuationModel": "constant land plus straight-line current-building depreciation",
+  "cashFlowFormulasUnchanged": true,
+  "tests": 50,
+  "financialReference": {
+    "cases": 52,
+    "comparisons": 400192,
+    "maxAbsoluteErrorYen": 0.000451011
+  },
+  "realCase": {
+    "status": "ANALYZED",
+    "filledFieldCount": 14,
+    "scenarioCount": 15,
+    "affordabilityAssessed": false,
+    "hypotheticalAssets": true,
+    "personalInputsAndFinancialOutputs": "LOCAL_ONLY"
+  },
+  "archive": [
+    {
+      "path": "installed.json",
+      "bytes": 435,
+      "sha256": "b4037f401e6aac86d2ad1f9afc41e9c20c89d957dbc7db35940ccb40e1905d37"
+    },
+    {
+      "path": "host.json",
+      "bytes": 288,
+      "sha256": "3216cce2007ab8aafe3fa2d9e4e1c844f37deac71585cbb3930dcecec6a2b92f"
+    },
+    {
+      "path": "financial-review.json",
+      "bytes": 10465,
+      "sha256": "a9a709cb4468878eab62ca335ea61fe0d03511cee33f3d890b8f578f0d48291a"
+    }
+  ]
+}

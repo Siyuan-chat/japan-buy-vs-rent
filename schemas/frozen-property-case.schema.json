@@ -7,7 +7,7 @@
       "type": "string"
     },
     "engineVersion": {
-      "const": "0.1.0",
+      "const": "0.2.0",
       "type": "string"
     },
     "inputHash": {
@@ -246,6 +246,16 @@
               ],
               "minimum": 0,
               "maximum": 1000000000000000
+            },
+            "depreciationLandShareRate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "depreciationRemainingMonths": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1200
             }
           },
           "required": [

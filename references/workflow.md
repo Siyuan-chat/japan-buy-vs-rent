@@ -1,10 +1,10 @@
 # Workflow and CLI
 
-Draft → validated draft → research/user resolution → analysis-ready → frozen → simulation → scenarios → explanation.
+Draft → public research → documented completion/scenarios → validated analysis-ready → frozen → simulation → scenarios → explanation.
 Incomplete drafts are valid containers but cannot be frozen. Validation returns `schemaValid`, `analysisReady`, `missingCriticalFields`, `researchableMissingFields`, `conflictingFields`, and `warnings`.
-Public research happens before final personal-input questions; retain the user's source priority.
+Minimize personal-input questions. Research public fields and use `bvr_prepare`/CLI `prepare` for missing cost budgets and future scenarios. Preserve user terms; unknown personal assets permit a hypothetical-capital comparison but not affordability approval. Source conflicts still require resolution. Read [completion policy](completion-policy.md).
 
-Commands: `validate`, `freeze`, `analyze`, `scenario`, `version`.
+Commands: `prepare`, `validate`, `freeze`, `analyze`, `scenario`, `version`. `prepare` returns `{propertyCase, scenarioDefinition, ...}`; save those nested objects for subsequent commands, not the whole wrapper.
 All stdout is one JSON value. Diagnostics go to stderr. Exit codes: 0 success, 2 schema invalid, 3 incomplete case, 4 invalid freeze/integrity, 5 simulation failure, 6 invalid scenario.
 Output files are created exclusively: choose a fresh filename rather than overwriting evidence.
 Run every command from the repository root or invoke its absolute script path.

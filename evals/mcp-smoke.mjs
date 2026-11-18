@@ -13,7 +13,7 @@ let stderr='';transport.stderr.on('data',d=>stderr+=d);const calls=[];
 async function call(name,args={}) {const r=await c.callTool({name,arguments:args});calls.push({name,isError:r.isError??false,structuredContent:r.structuredContent});return r;}
 try {
   await c.connect(transport);
-  const toolNames=(await c.listTools()).tools.map(t=>t.name);assert.equal(toolNames.length,5);
+  const toolNames=(await c.listTools()).tools.map(t=>t.name);assert.equal(toolNames.length,6);
   const version=(await call('bvr_version')).structuredContent;
   const source=JSON.parse(readFileSync(new URL('../fixtures/legacy-colab.json',import.meta.url),'utf8'));
   assert.equal((await call('bvr_validate',{propertyCase:source})).structuredContent.analysisReady,true);

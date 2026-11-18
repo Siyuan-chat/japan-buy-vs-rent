@@ -17,6 +17,10 @@ export interface ResolvedEngineInput {
     initialLiquidAssetsYen: number;
     rentalInitialCostsYen: number;
     annualHousePriceGrowth: number;
+    propertyDepreciation?: {
+        landShareRate: number;
+        remainingMonths: number;
+    };
     annualAlternativeReturn: number;
     annualRentGrowth: number;
     annualOwnershipCostGrowth: number;

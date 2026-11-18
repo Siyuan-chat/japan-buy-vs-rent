@@ -59,6 +59,11 @@ def reference(i, horizon):
             owner_sum += recurring
             rent_sum += rflow
         value, loan = price * h ** m, remaining(m)
+        if 'propertyDepreciation' in i:
+            rule = i['propertyDepreciation']
+            building = price * (ONE - rule['landShareRate'])
+            accumulated = min(building, building * D(m) / rule['remainingMonths'])
+            value = price - accumulated
         selling = cost(i['sellingCostRule'], value)
         net_sale = value - selling - loan
         buy = q ** m * (b0 + discounted_b)

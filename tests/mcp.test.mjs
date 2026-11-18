@@ -22,10 +22,10 @@ const value=r=>{assert.ok(!r.isError,JSON.stringify(r));assert.deepEqual(JSON.pa
 test('MCP handshake, tool discovery, annotations and schema/reference resources',async t=>{
   const c=await connected(t);
   assert.equal(c.getServerVersion().name,'japan-buy-vs-rent');
-  const list=await c.listTools();assert.deepEqual(list.tools.map(t=>t.name),['bvr_version','bvr_validate','bvr_freeze','bvr_analyze','bvr_scenario']);
+  const list=await c.listTools();assert.deepEqual(list.tools.map(t=>t.name),['bvr_version','bvr_prepare','bvr_validate','bvr_freeze','bvr_analyze','bvr_scenario']);
   for(const tool of list.tools){assert.equal(tool.annotations.readOnlyHint,true);assert.equal(tool.annotations.openWorldHint,false);assert.equal(tool.inputSchema.additionalProperties,false);}
-  assert.equal(value(await call(c,'bvr_version')).engineVersion,'0.1.0');
-  const resources=await c.listResources();assert.equal(resources.resources.length,10);
+  assert.equal(value(await call(c,'bvr_version')).engineVersion,'0.2.0');
+  const resources=await c.listResources();assert.equal(resources.resources.length,13);
   const schema=await c.readResource({uri:'bvr://schemas/property-case'});assert.deepEqual(JSON.parse(schema.contents[0].text),JSON.parse(readFileSync(join(root,'schemas/property-case.schema.json'),'utf8')));
   assert.ok((await c.readResource({uri:'bvr://reference/financial-model'})).contents[0].text.includes('Month 0'));
 });
@@ -40,6 +40,18 @@ test('MCP validate -> freeze -> analyze -> scenarios equals the existing engine 
   assert.deepEqual(value(await call(c,'bvr_scenario',{...args,preset:'core-sensitivity-v1'})),scenarios(frozen,undefined,{horizon:360,checkpoints:[60,120,240]}));
   const definition={scenarios:[{name:'flat-price',patches:[{path:'/assumptions/annualPropertyGrowthRate',value:0}]}]};
   assert.deepEqual(value(await call(c,'bvr_scenario',{...args,definition})),scenarios(frozen,definition.scenarios,{horizon:360,checkpoints:[60,120,240]}));
+});
+
+test('MCP prepare turns a minimal draft into an evidenced planning comparison and rejects malformed comparables',async t=>{
+  const c=await connected(t),source={id:'test-price',kind:'text',locator:'Synthetic protocol test',accessedAt:'2026-11-18'};
+  const draft={property:{purchasePriceYen:50000000,exclusiveAreaSqm:70},sources:[source],evidence:[{field:'/property/purchasePriceYen',value:50000000,category:'FACT',sourceId:source.id,note:'Synthetic price'}]};
+  const p=value(await call(c,'bvr_prepare',{propertyCase:draft}));
+  assert.equal(p.validation.analysisReady,true);assert.equal(p.hypotheticalAssets,true);
+  const f=value(await call(c,'bvr_freeze',{propertyCase:p.propertyCase})).frozenCase;
+  assert.ok(value(await call(c,'bvr_analyze',{frozenCase:f})).decision);
+  assert.ok(value(await call(c,'bvr_scenario',{frozenCase:f,definition:p.scenarioDefinition})).scenarios.length>0);
+  assert.equal((await call(c,'bvr_prepare',{propertyCase:draft,rentComparables:[{monthlyRentYen:'300000'}]})).structuredContent.error.code,'INVALID_ARGUMENTS');
+  assert.equal((await c.readResource({uri:'bvr://reference/completion-policy'})).contents[0].text,readFileSync(join(root,'references/completion-policy.md'),'utf8'));
 });
 test('MCP keeps incomplete/conflicting drafts unfrozen and reports structured errors without closing',async t=>{
   const c=await connected(t);

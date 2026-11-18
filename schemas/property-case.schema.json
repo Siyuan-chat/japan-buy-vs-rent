@@ -224,6 +224,22 @@
           ],
           "minimum": 0,
           "maximum": 1000000000000000
+        },
+        "depreciationLandShareRate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "depreciationRemainingMonths": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1200
         }
       }
     },

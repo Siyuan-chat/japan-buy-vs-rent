@@ -1,0 +1,116 @@
+{
+  "id": "japan-resale-condo-planning-v2",
+  "reviewedAt": "2026-11-18",
+  "scope": "Resale owner-occupied condominium in Japan; budgeting assumptions, not a tax assessment, quote, market forecast or loan approval.",
+  "sources": [
+    {
+      "id": "planning-purchase",
+      "kind": "url",
+      "locator": "https://smtrc.jp/useful/buy/stage1.html",
+      "accessedAt": "2026-11-18"
+    },
+    {
+      "id": "planning-tax",
+      "kind": "url",
+      "locator": "https://www.tax.metro.tokyo.lg.jp/kazei/real_estate/kotei_tosi",
+      "accessedAt": "2026-11-18"
+    },
+    {
+      "id": "planning-rent-costs",
+      "kind": "url",
+      "locator": "https://www.ur-net.go.jp/chintai/sp/college/202508/000731.html",
+      "accessedAt": "2026-11-18"
+    },
+    {
+      "id": "planning-insurance",
+      "kind": "url",
+      "locator": "https://suumo.jp/article/oyakudachi/oyaku/ms_shinchiku/ms_knowhow/mansion_insurance/",
+      "accessedAt": "2026-11-18"
+    },
+    {
+      "id": "planning-brokerage",
+      "kind": "url",
+      "locator": "https://www.mlit.go.jp/totikensangyo/const/1_6_bf_000013.html",
+      "accessedAt": "2026-11-18"
+    },
+    {
+      "id": "planning-policy",
+      "kind": "text",
+      "locator": "references/completion-policy.md#japan-resale-condo-planning-v2",
+      "accessedAt": "2026-11-18"
+    },
+    {
+      "id": "planning-depreciation",
+      "kind": "url",
+      "locator": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2024/pdf/023.pdf",
+      "accessedAt": "2026-11-18"
+    }
+  ],
+  "purchaseCostRate": {
+    "base": 0.075,
+    "low": 0.06,
+    "high": 0.09
+  },
+  "annualTaxPerSqm": {
+    "base": 2500,
+    "low": 1500,
+    "high": 4500
+  },
+  "annualInsuranceYen": {
+    "base": 30000,
+    "low": 15000,
+    "high": 50000
+  },
+  "managementMonthlyPerSqm": {
+    "base": 200,
+    "low": 150,
+    "high": 300
+  },
+  "reserveMonthlyPerSqm": {
+    "base": 200,
+    "low": 150,
+    "high": 400
+  },
+  "otherMonthlyYen": {
+    "base": 3000,
+    "low": 0,
+    "high": 10000
+  },
+  "fallbackGrossRentYield": {
+    "base": 0.035,
+    "low": 0.025,
+    "high": 0.045
+  },
+  "unknownRentalFeesMonthlyYen": 3000,
+  "rentalInitialRentMonths": {
+    "base": 2.6,
+    "low": 1.1,
+    "high": 4.1
+  },
+  "rentalInitialFixedYen": 32000,
+  "rentalRecurringAllowanceMonthlyYen": 1000,
+  "saleCostRate": {
+    "base": 0.033,
+    "low": 0.022,
+    "high": 0.044
+  },
+  "saleFixedCostsYen": {
+    "base": 166000,
+    "low": 66000,
+    "high": 366000
+  },
+  "assumedDownPaymentRate": 0.1,
+  "assumedAnnualLoanRate": 0.02,
+  "assumedLoanMonths": 420,
+  "assumedHoldingMonths": 120,
+  "assumedInvestmentReturn": 0.02,
+  "assumedRentGrowth": 0.01,
+  "assumedOwnershipCostGrowth": 0.02,
+  "valuationYear": 2026,
+  "depreciationLandShareRate": {
+    "base": 0.6,
+    "low": 0.4,
+    "high": 0.8
+  },
+  "reinforcedConcreteLifeYears": 47
+}

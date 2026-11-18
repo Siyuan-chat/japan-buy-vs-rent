@@ -20,7 +20,7 @@ test('confirmed resolution retains both observations and permits analysis',()=>{
   c.resolutions=[{field,value:19200,reason:'Fictional evaluator confirms new observation is current; old assumption retained.'}];
   assert.equal(validate(c).analysisReady,true);
   assert.equal(c.evidence.filter(e=>e.field===field).length,2);
-  assert.equal(simulate(freeze(c)).engineVersion,'0.1.0');
+  assert.equal(simulate(freeze(c)).engineVersion,'0.2.0');
 });
 test('resolution cannot select an unevidenced value or bypass an unresolved flag',()=>{
   const c=contradicted();c.ownershipCosts.managementFeeMonthlyYen=17000;

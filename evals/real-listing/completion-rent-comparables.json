@@ -1,0 +1,16 @@
+[
+  {
+    "monthlyRentYen": 280000,
+    "mandatoryMonthlyFeesYen": null,
+    "areaSqm": 71.21,
+    "active": true,
+    "layout": "3LDK",
+    "leaseTermMonths": 36,
+    "source": {
+      "id": "rent-suumo-71sqm",
+      "kind": "url",
+      "locator": "https://suumo.jp/chintai/bc_100529400289/",
+      "accessedAt": "2026-11-18"
+    }
+  }
+]

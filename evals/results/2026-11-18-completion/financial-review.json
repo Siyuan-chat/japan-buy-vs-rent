@@ -1,0 +1,322 @@
+{
+  "status": "PASS",
+  "oracle": "Python Decimal 80 digits, closed-form debt and discounted cash flows",
+  "toleranceYen": "0.01",
+  "cases": [
+    {
+      "name": "depreciation-current-rc",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.000003900764333843727150238399841128318642665526308606284365860557457126"
+    },
+    {
+      "name": "depreciation-land-only",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.000003904764333843727150238399841128318642665526308606284365860557457126"
+    },
+    {
+      "name": "depreciation-building-only",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.000003900764333843727150238399841128318642665526308606284365860557457126"
+    },
+    {
+      "name": "depreciation-one-month",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.000003900764333843727150238399841128318642665526308606284365860557457126"
+    },
+    {
+      "name": "cash-rent-savings",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000253926779937230448945219411049974861663194677378028878568543998423"
+    },
+    {
+      "name": "cash-opportunity-cost",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000417383673032617992194817374268446879339765098857470928992193936094"
+    },
+    {
+      "name": "zero-mortgage-rate",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.000003893590578306396593316217561951021937970113513751231693165583318070"
+    },
+    {
+      "name": "tiny-mortgage-rate",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.000003893590578306396593316217561951021937970113513751231693165583318070"
+    },
+    {
+      "name": "payoff-contribution-reversal",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00001058444492564230659383780440187594744789811854160585792098814124710"
+    },
+    {
+      "name": "negative-return",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000253926779937230448945219411049974861663194677378028878568543998423"
+    },
+    {
+      "name": "negative-equity",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.000004427688127000226011303603414946237212572419275172997140831025945919"
+    },
+    {
+      "name": "already-ahead",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000251617632429972424049053558301108236412674126608693923290562122043"
+    },
+    {
+      "name": "sale-cost-100-percent",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.000003900764333843727150238399841128318642665526308606284365860557457126"
+    },
+    {
+      "name": "zero-rent",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000849566538160913880601623621961816996226965305126078732406935014006"
+    },
+    {
+      "name": "one-month-loan",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00001058048599470917143307598719028252822235015250684503416085504020350"
+    },
+    {
+      "name": "maximum-loan-term",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.000003893590578306396593316217561951021937970113513751231693165583318070"
+    },
+    {
+      "name": "seeded-0",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0004510107693747793345198461695167323916322485939100725605514644378038"
+    },
+    {
+      "name": "seeded-1",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000441783358401915164642491277418236090635102275476157320696718255427"
+    },
+    {
+      "name": "seeded-2",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000655090008882272777229175455612661367152127786389551213680720006841"
+    },
+    {
+      "name": "seeded-3",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000907855635630619031651757418533264891924422787312264230527055679949"
+    },
+    {
+      "name": "seeded-4",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.000004394332895835839883084502802552220792458739836497472072707375046277"
+    },
+    {
+      "name": "seeded-5",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000268694015492149398507065654062896838908086726413626356930224799216"
+    },
+    {
+      "name": "seeded-6",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000565365375322609067201908427611145765535428155180563638103756189034"
+    },
+    {
+      "name": "seeded-7",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000378286000827172719597936989403732586389095929276182324996815279511"
+    },
+    {
+      "name": "seeded-8",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0002018330121467772597686622034677473549831217325196482845944408305215"
+    },
+    {
+      "name": "seeded-9",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000814472370059594451961736528435765473450158478361247081317518675777"
+    },
+    {
+      "name": "seeded-10",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.000118101669962877544533782747925762931450251715621635196714642678694"
+    },
+    {
+      "name": "seeded-11",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000240756240488669140481116377891076085320885869934115693257084479533"
+    },
+    {
+      "name": "seeded-12",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000271754772732327979633997751607399177857529081114450980519723962100"
+    },
+    {
+      "name": "seeded-13",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000130095581946388812524097500771364570361995243477679963944201906274"
+    },
+    {
+      "name": "seeded-14",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000274150899049707151887454164223134493898266351972416951946216135109"
+    },
+    {
+      "name": "seeded-15",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000132464221182438655252330070543153710882020470300440820760626973158"
+    },
+    {
+      "name": "seeded-16",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00002689199984223040241298712037019394852650277113362429134617699297597"
+    },
+    {
+      "name": "seeded-17",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00003866483408120403550748275315371447017950155058346719701630084662040"
+    },
+    {
+      "name": "seeded-18",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000832480304072349201631403765114784400624078162975013459522983506538"
+    },
+    {
+      "name": "seeded-19",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000658717967826084390717388047514740615814716523919468541599886024842"
+    },
+    {
+      "name": "seeded-20",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000220807409084979041050032972050326840306396770588276630480852706807"
+    },
+    {
+      "name": "seeded-21",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000982337402175990493508188567792573464371574761629058506689758430684"
+    },
+    {
+      "name": "seeded-22",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00001287756140788319249063996216473297127119734259568128200658519846770"
+    },
+    {
+      "name": "seeded-23",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00002974429776373535188043797631356747109987656253275442097667142861641"
+    },
+    {
+      "name": "seeded-24",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "7.26637467812864250892617370603092518694009969241437754986732041821E-7"
+    },
+    {
+      "name": "seeded-25",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000528863919647977976811027312963207020408675220075167697813134169184"
+    },
+    {
+      "name": "seeded-26",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00002620679277389142277100046932302761548255657526462321662277445037813"
+    },
+    {
+      "name": "seeded-27",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000169320147175095462950021758709877150781262665823737661073713152724"
+    },
+    {
+      "name": "seeded-28",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00001732204384808361660552666864711749744650290893896121864560582516308"
+    },
+    {
+      "name": "seeded-29",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.000002198622882178373317793254107959296856391266051372623376684569037855"
+    },
+    {
+      "name": "seeded-30",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000712978369419267356416108843415411370254121283334479338661732749361"
+    },
+    {
+      "name": "seeded-31",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00001407022293324206889605209437829032649837486627994794177585155518650"
+    },
+    {
+      "name": "seeded-32",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000732621425561346029261341315767707101722715180130353839857013769715"
+    },
+    {
+      "name": "seeded-33",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.00000111431676173199501611569002940459257097475211329818283497376549574"
+    },
+    {
+      "name": "seeded-34",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000264872707319780783269689191589144925696623561368232269014330182686"
+    },
+    {
+      "name": "seeded-35",
+      "months": 481,
+      "comparisons": 7696,
+      "maxAbsoluteErrorYen": "0.0000527961541090852323961373754507423798207766413499586686420385941814"
+    }
+  ],
+  "comparisons": 400192,
+  "maxAbsoluteErrorYen": "0.0004510107693747793345198461695167323916322485939100725605514644378038",
+  "failures": []
+}

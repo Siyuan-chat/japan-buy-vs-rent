@@ -40,7 +40,8 @@ export function buildMonthlySimulationPath(input, horizon) {
         const contributions = calculateDifferentialContributions(buyOut, rent);
         buyPortfolio = advancePortfolio(buyPortfolio, inf - 1, contributions.buyerContributionYen).closingBalanceYen;
         rentPortfolio = advancePortfolio(rentPortfolio, inf - 1, contributions.renterContributionYen).closingBalanceYen;
-        price *= pf;
+        const depreciation = input.propertyDepreciation;
+        price = depreciation ? input.purchasePriceYen * (depreciation.landShareRate + (1 - depreciation.landShareRate) * Math.max(0, 1 - m / depreciation.remainingMonths)) : price * pf;
         cumulativeBuy += buyOut;
         cumulativeRent += rent;
         cumulativePrincipal += principal;

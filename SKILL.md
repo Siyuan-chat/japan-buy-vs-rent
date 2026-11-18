@@ -2,13 +2,14 @@
 name: japan-buy-vs-rent
 description: Analyze buy-versus-rent decisions for owner-occupied residential homes in Japan from listing URLs, screenshots, photos, PDFs, or text. Use for Japanese home purchase versus renting, mortgage cash flow, modeled net worth, sale, break-even, and sensitivity. Do not route standalone REIT, rental investment, tax filing, or market commentary here.
 metadata:
-  version: "0.2.0-dev.1"
+  version: "0.3.0-dev.4"
   runtime: "Node.js >=20"
 ---
 
 # Japan Buy vs Rent
 
-Agent reads reality. Engine calculates consequences.
+Agent researches and estimates reality. Engine calculates consequences. Minimize user input: the buyer should not have to supply property tax, market rent, or a complete parameter sheet.
+Do not judge house-price trends. Default to constant land plus building depreciation from the current purchase allocation, using remaining building life. Estimate and disclose missing land allocation/life with ranges; do not ask the user to forecast prices. Read completion policy for the method.
 
 ## Runtime and scope
 
@@ -20,7 +21,7 @@ Read [workflow](references/workflow.md) for state transitions and exit codes.
 
 ## MCP tools
 
-When this MCP plugin is connected, use `bvr_validate`, `bvr_freeze`, `bvr_analyze`, and `bvr_scenario` instead of the shell commands below. They share the same schemas and deterministic core. See [MCP setup and arguments](docs/mcp.md).
+When this MCP plugin is connected, research the listing and rent comparables, then call `bvr_prepare` to complete missing fields using [completion policy](references/completion-policy.md). Use its returned `propertyCase` for `bvr_validate`, `bvr_freeze`, `bvr_analyze`, and its `scenarioDefinition` for `bvr_scenario`. They share the same schemas and deterministic core. See [MCP setup and arguments](docs/mcp.md).
 Read `bvr://schemas/property-case` and `bvr://reference/evidence-policy` when needed. Pass JSON objects, not local file paths. `bvr_freeze` returns `frozenCase`; retain and pass it unchanged to analysis/scenario calls. An incomplete validation result is not permission to freeze. Tool failures use `isError` and a structured error code. Analysis defaults to summary/checkpoints; request `includeMonthlyTimeSeries: true` for all monthly rows.
 The fixed evidence workflow and numerical authority below apply equally to MCP and CLI. The host agent still reads URLs/images/PDFs; the plugin does not fetch or upload source materials. Honor explicit prohibitions on scripts/tools. When MCP is unavailable, use the CLI commands below.
 
@@ -32,7 +33,7 @@ The fixed evidence workflow and numerical authority below apply equally to MCP a
 4. Record sources and evidence using [evidence policy](references/evidence-policy.md).
 5. Run `node scripts/bvr.mjs validate case.json`.
 6. Research only unresolved public fields using [research policy](references/research-policy.md). Browse current authoritative sources for changing mortgage or tax information; never treat a public rate as the user's approved rate.
-7. Validate again, then ask a concise batch of unresolved personal decision inputs. Do not ask the user for data already in supplied sources.
+7. Complete missing costs with sourced estimates and future choices with disclosed scenarios using `bvr_prepare`, or `node scripts/bvr.mjs prepare case.json --comparables rent-comparables.json --out preparation.json`. Read completion policy. Do not ask for a tax bill or market rent the agent can research. Keep user-confirmed terms; if personal choices are unknown, proceed with planning scenarios rather than repeat a questionnaire.
 8. Resolve evidence conflicts explicitly and validate again.
 9. Freeze using `node scripts/bvr.mjs freeze case.json --out case.frozen.json`.
 10. Analyze using `node scripts/bvr.mjs analyze case.frozen.json --horizon 360 --checkpoints 60,120,240 --out result.json`. Select the actual requested horizon; do not blindly use 360.
@@ -56,11 +57,11 @@ Priority: explicit user confirmation, supplied original material, same-property 
 Keep conflicting evidence. Do not average conflicting values or silently choose one. Set unresolved values to null and request confirmation.
 Validation detects differing evidence values even if `conflict` flags are absent. After explicit resolution, keep the alternatives, clear their flags, and add a `resolutions` record with the selected value and reason; see the example in property-case.md.
 Estimates require a named method and visible provenance; otherwise leave null.
-Personal down payment, approved interest rate, holding period, investment return, and future property-price scenario require user selection.
-No assumed Japanese tax benefit, purchase-fee schedule, investment return, or future appreciation is supplied automatically.
+User-supplied personal terms override planning defaults. Missing financing and future returns may use explicitly labeled scenarios; never claim an assumed loan is approved or a future return is a prediction. Unknown savings use hypothetical equal starting capital and required-funds reporting, not an affordability judgment. Ask only a concise, decision-changing personal question if scenarios cannot answer it; “unknown” is not a reason to stop a planning comparison.
+Use the versioned completion profile for documented cost budgets and ranges. No tax benefit is assumed. Never present budget allowances as actual unit taxes or agreed fees.
 If a URL cannot be reliably read, say so and request a screenshot, PDF, or copied listing text. Do not infer values from its slug or a search snippet.
 Check the listing's own information/update date independently of the retrieval date. Readable pages can be stale; disclose this and do not claim availability or a current offered price. A building library is a discovery aid, not authority to replace the exact unit.
-For comparable rent, include mandatory monthly management, guarantee and service fees, and record area, layout, date, and lease type. A fixed-term lease is not evidence that the same rent/tenancy remains available over a longer holding period. Use another comparable or an explicitly selected proxy assumption.
+For comparable rent, include mandatory monthly management, guarantee and service fees, and record area, layout, date, and lease type. Similar units and fixed-term offers can inform an estimated current market rent with size adjustment and wider ranges. For a longer horizon, disclose replacement-tenancy and relocation/renewal cost assumptions; do not require user permission merely to use a labeled planning proxy.
 An ended listing's recommended units are separate offers: do not transfer their rent to the target unit. Public tax rates and brokerage ceilings do not establish this unit's actual annual tax or total transaction costs; see research policy before populating them.
 
 ## Security
@@ -84,5 +85,5 @@ Report in the user's language with these six elements:
 
 A `buy` leader means higher modeled net worth, not automatically a recommendation.
 If asked for advice, separate the financial result from liquidity, flexibility, property condition, and personal judgment.
-Do not describe scenario appreciation as a prediction. State “under annual price change X”.
+Explain the land/building allocation, remaining depreciation period and their uncertainty. Do not turn the computed depreciated value into a predicted transaction price.
 Do not claim agent behavioral evals passed merely because code tests or static skill validation passed.

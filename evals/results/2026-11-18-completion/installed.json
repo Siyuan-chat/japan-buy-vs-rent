@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "version": {
+    "pluginVersion": "0.3.0-dev.4",
+    "engineVersion": "0.2.0",
+    "schemaVersion": "1",
+    "transport": "stdio"
+  },
+  "entrySha256": "10eee78ca15fcf4e3916f906c78cd5a5f0019c1694cf30fe7a02f8300da5bbbd",
+  "toolNames": [
+    "bvr_version",
+    "bvr_prepare",
+    "bvr_validate",
+    "bvr_freeze",
+    "bvr_analyze",
+    "bvr_scenario"
+  ],
+  "resourceReadable": true,
+  "engineEquality": true
+}

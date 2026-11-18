@@ -39,7 +39,9 @@ export function buildMonthlySimulationPath(input: ResolvedEngineInput, horizon: 
     const contributions = calculateDifferentialContributions(buyOut, rent);
     buyPortfolio = advancePortfolio(buyPortfolio, inf - 1, contributions.buyerContributionYen).closingBalanceYen;
     rentPortfolio = advancePortfolio(rentPortfolio, inf - 1, contributions.renterContributionYen).closingBalanceYen;
-    price *= pf; cumulativeBuy += buyOut; cumulativeRent += rent; cumulativePrincipal += principal;
+    const depreciation = input.propertyDepreciation;
+    price = depreciation ? input.purchasePriceYen * (depreciation.landShareRate + (1 - depreciation.landShareRate) * Math.max(0, 1 - m / depreciation.remainingMonths)) : price * pf;
+    cumulativeBuy += buyOut; cumulativeRent += rent; cumulativePrincipal += principal;
     row(m, {buyHousingOutflowYen: buyOut, rentHousingOutflowYen: rent, mortgagePaymentYen: paid, interestYen: interest, principalYen: principal, sharedHousingBudgetYen: budget});
     rent *= rf; costs *= of;
   }

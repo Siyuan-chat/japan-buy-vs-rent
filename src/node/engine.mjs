@@ -2,7 +2,7 @@ import { runSimulation, calculateMortgagePayment } from '../core/index.js';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = '1';
 const schema = JSON.parse(readFileSync(new URL('../../schemas/property-case.schema.json', import.meta.url), 'utf8'));
 export const canonical = x => Array.isArray(x) ? '[' + x.map(canonical).join(',') + ']' : x !== null && typeof x === 'object' ? '{' + Object.keys(x).sort().map(k => JSON.stringify(k) + ':' + canonical(x[k])).join(',') + '}' : JSON.stringify(x);
@@ -41,10 +41,12 @@ export const fields = [
   '/rent/comparableRentMonthlyYen', '/rent/initialCostsYen', '/rent/annualGrowthRate', '/transaction/purchaseCostsYen', '/transaction/saleCostRate', '/transaction/saleFixedCostsYen',
   '/assumptions/annualPropertyGrowthRate', '/assumptions/annualInvestmentReturnRate', '/assumptions/annualOwnershipCostGrowthRate', '/assumptions/initialLiquidAssetsYen', '/decision/holdingPeriodMonths'
 ];
+export const depreciationFields=['/assumptions/depreciationLandShareRate','/assumptions/depreciationRemainingMonths'];
 export function validate(c) {
   const errors = schemaErrors(c);
   if (c === null || typeof c !== 'object' || Array.isArray(c)) return {ok:false,schemaValid:false,analysisReady:false,missingCriticalFields:fields,researchableMissingFields:[],missingEvidenceFields:[],conflictingFields:[],errors,warnings:[]};
-  const missing = fields.filter(p => get(c, p) == null);
+  const activeFields=[...fields,...(depreciationFields.some(p=>get(c,p)!=null)?depreciationFields:[])];
+  const missing = activeFields.filter(p => get(c, p) == null);
   const conflict = (Array.isArray(c.evidence) ? c.evidence : []).filter(e => e && e.conflict).map(e => e.field);
   const warnings = ['Fixed-rate model; tax credits, capital-gains and investment taxes excluded.', 'Shared budget assumes income covers the larger monthly housing outflow.'];
   const provenance = [];
@@ -58,13 +60,14 @@ export function validate(c) {
     const resolutions = c.resolutions ?? [];
     if (new Set(resolutions.map(r => r.field)).size !== resolutions.length) errors.push('/resolutions: duplicate field');
     for (const r of resolutions) {
-      if (!fields.includes(r.field) || r.value !== get(c, r.field) || !r.reason.trim() || !(c.evidence ?? []).some(e => e.field === r.field && e.value === r.value)) errors.push(r.field + ': invalid conflict resolution');
+      if (!activeFields.includes(r.field) || r.value !== get(c, r.field) || !r.reason.trim() || !(c.evidence ?? []).some(e => e.field === r.field && e.value === r.value)) errors.push(r.field + ': invalid conflict resolution');
     }
-    for (const p of fields) {
+    for (const p of activeFields) {
       const values = new Set((c.evidence ?? []).filter(e => e.field === p && e.value != null).map(e => e.value));
       if (values.size > 1 && !resolutions.some(r => r.field === p && r.value === get(c, p))) conflict.push(p);
     }
-    for (const p of fields.filter(p => !missing.includes(p))) if (!(c.evidence ?? []).some(e => e.field === p && !e.conflict && e.value === get(c, p))) provenance.push(p);
+    for (const p of activeFields.filter(p => !missing.includes(p))) if (!(c.evidence ?? []).some(e => e.field === p && !e.conflict && e.value === get(c, p))) provenance.push(p);
+    if(depreciationFields.some(p=>get(c,p)!=null)&&c.assumptions?.annualPropertyGrowthRate!==0)errors.push('/assumptions/annualPropertyGrowthRate: depreciation mode requires zero market growth');
     if (c.financing?.downPaymentYen > c.property?.purchasePriceYen) errors.push('/financing/downPaymentYen: exceeds purchase price');
     const assets = c.assumptions?.initialLiquidAssetsYen;
     if (assets != null && (assets < c.financing?.downPaymentYen + c.transaction?.purchaseCostsYen || assets < c.rent?.initialCostsYen)) errors.push('/assumptions/initialLiquidAssetsYen: insufficient upfront assets');
@@ -89,6 +92,7 @@ export function resolveEngineInput(f) {
     initialLiquidAssetsYen: c.assumptions.initialLiquidAssetsYen,
     rentalInitialCostsYen: c.rent.initialCostsYen,
     annualHousePriceGrowth: c.assumptions.annualPropertyGrowthRate,
+    ...(c.assumptions.depreciationLandShareRate==null?{}:{propertyDepreciation:{landShareRate:c.assumptions.depreciationLandShareRate,remainingMonths:c.assumptions.depreciationRemainingMonths}}),
     annualAlternativeReturn: c.assumptions.annualInvestmentReturnRate,
     annualRentGrowth: c.rent.annualGrowthRate,
     annualOwnershipCostGrowth: c.assumptions.annualOwnershipCostGrowthRate,
@@ -114,8 +118,12 @@ export function simulate(f, options = {}) {
 export function scenarios(f, definition, options = {}) {
   verify(f);
   const base = simulate(f, options);
+  const depreciation=f.case.assumptions.depreciationLandShareRate!=null;
   const defs = definition ?? [
-    ['price-down', '/assumptions/annualPropertyGrowthRate', -0.02], ['price-up', '/assumptions/annualPropertyGrowthRate', 0.02],
+    ...(depreciation?[
+      ['land-share-low','/assumptions/depreciationLandShareRate',Math.max(0,f.case.assumptions.depreciationLandShareRate-0.2)-f.case.assumptions.depreciationLandShareRate],
+      ['land-share-high','/assumptions/depreciationLandShareRate',Math.min(1,f.case.assumptions.depreciationLandShareRate+0.2)-f.case.assumptions.depreciationLandShareRate]
+    ]:[['price-down', '/assumptions/annualPropertyGrowthRate', -0.02], ['price-up', '/assumptions/annualPropertyGrowthRate', 0.02]]),
     ['return-down', '/assumptions/annualInvestmentReturnRate', -0.02], ['return-up', '/assumptions/annualInvestmentReturnRate', 0.02],
     ['interest-up', '/financing/annualInterestRate', 0.01], ['rent-down', '/rent/comparableRentMonthlyYen', -0.1], ['rent-up', '/rent/comparableRentMonthlyYen', 0.1]
   ].map(([name, path, delta]) => ({name, patches: [{path, value: path.startsWith('/rent/') ? get(f.case, path) * (1 + delta) : get(f.case, path) + delta}]}));
@@ -124,7 +132,7 @@ export function scenarios(f, definition, options = {}) {
     if (typeof d.name !== 'string' || !d.name || !Array.isArray(d.patches) || !d.patches.length) throw Object.assign(new Error('Invalid scenario definition'), {code: 6});
     const c = structuredClone(f.case);
     for (const p of d.patches) {
-      if (!fields.includes(p.path) || !Number.isFinite(p.value)) throw Object.assign(new Error('Invalid scenario patch'), {code: 6});
+      if (![...fields,...depreciationFields].includes(p.path) || !Number.isFinite(p.value)) throw Object.assign(new Error('Invalid scenario patch'), {code: 6});
       set(c, p.path, p.value);
       c.evidence = c.evidence.filter(e => e.field !== p.path);
       c.evidence.push({field: p.path, value: p.value, category: 'ASSUMPTION', note: 'Scenario ' + d.name + '; derived patch from base ' + f.inputHash});

@@ -21,6 +21,17 @@ export function validateEngineInput(value) {
             invalid(k, 'Expected an annual decimal rate greater than -1 and at most 1');
     }
     const rate = input.annualMortgageRate;
+    if (input.propertyDepreciation !== undefined) {
+        const d = input.propertyDepreciation;
+        if (!d || typeof d !== 'object' || Array.isArray(d))
+            invalid('propertyDepreciation', 'Expected land share and remaining building months');
+        if (typeof d.landShareRate !== 'number' || !Number.isFinite(d.landShareRate) || d.landShareRate < 0 || d.landShareRate > 1)
+            invalid('propertyDepreciation.landShareRate', 'Land share must be between zero and one');
+        if (typeof d.remainingMonths !== 'number' || !Number.isInteger(d.remainingMonths) || d.remainingMonths < 1 || d.remainingMonths > 1200)
+            invalid('propertyDepreciation.remainingMonths', 'Expected remaining months between 1 and 1200');
+        if (input.annualHousePriceGrowth !== 0)
+            invalid('annualHousePriceGrowth', 'Depreciation mode does not combine with a market-price growth rate');
+    }
     if (typeof rate !== 'number' || !Number.isFinite(rate) || rate < 0 || rate > 1)
         invalid('annualMortgageRate', 'Expected a mortgage decimal rate between 0 and 1');
     for (const k of ['mortgageTermMonths', 'holdingPeriodMonths']) {

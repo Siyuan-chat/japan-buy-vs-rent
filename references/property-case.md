@@ -12,12 +12,13 @@ Sections:
 - `rent`: comparableRentMonthlyYen, initialCostsYen, annualGrowthRate.
 - `transaction`: purchaseCostsYen, saleCostRate, saleFixedCostsYen.
 - `assumptions`: annualPropertyGrowthRate, annualInvestmentReturnRate, annualOwnershipCostGrowthRate, initialLiquidAssetsYen.
+- Building-depreciation mode adds `assumptions.depreciationLandShareRate` (0–1) and `depreciationRemainingMonths` (integer 1–1200), both required with evidence when either is present. Set annualPropertyGrowthRate to 0 to disable market-price changes. Land is held constant; only the current building allocation depreciates. Completion uses this mode by default.
 - `decision`: holdingPeriodMonths.
 - `sources`: id, kind, locator, accessedAt.
 - `evidence`: field (JSON pointer), value, category, sourceId when sourced, note, optional method, conflict (boolean).
 - `resolutions` (optional): field, value, reason. Required when retained evidence has differing values for a computational field, even when every conflict flag is false. A resolution must match the case value and a retained evidence value; unresolved flags still block freezing.
 
-All computational fields require evidence records. FACT and ESTIMATE require an existing source; ESTIMATE also requires method. USER INPUT and ASSUMPTION require a note identifying the user's choice (or an explicitly labeled fictional evaluation profile). Values must match the field. Disagreements require explicit conflict resolution; retained contrary evidence must have `conflict: false` after resolution.
+All computational fields require evidence records. FACT and ESTIMATE require an existing source; ESTIMATE also requires method. USER INPUT and ASSUMPTION require a note identifying the user's choice or an explicitly labeled system planning scenario. Values must match the field. Disagreements require explicit conflict resolution; retained contrary evidence must have `conflict: false` after resolution.
 
 Allowed source kinds are exactly `url`, `pdf`, `image`, `text`, `user`; use `text` for pasted listing text. Do not invent `user_text` or `web`. Retrieval date belongs in `accessedAt`; the listing's own update date and any stale-data issue belong in evidence notes. Use image/PDF page or region locators for values read visually, without silently sourcing them from a later web search.
 

@@ -10,6 +10,10 @@ const folder=resolve(root,'artifacts/financial-audit-20261118');mkdirSync(folder
 const out=mkdtempSync(resolve(folder,'run-'));
 const base={purchasePriceYen:64000000,downPaymentYen:12000000,annualMortgageRate:.015,mortgageTermMonths:420,initialLiquidAssetsYen:30000000,rentalInitialCostsYen:600000,annualHousePriceGrowth:0,annualAlternativeReturn:.03,annualRentGrowth:.01,annualOwnershipCostGrowth:.01,comparableRentMonthlyYen:220000,managementFeeMonthlyYen:15000,repairReserveMonthlyYen:13000,maintenanceMonthlyYen:1000,propertyTaxMonthlyYen:12000,insuranceMonthlyYen:1000,holdingPeriodMonths:120,purchaseCostRule:{mode:'fixed_amount',amountYen:3000000},sellingCostRule:{mode:'combined',rate:.033,amountYen:100000}};
 const specs=[
+  ['depreciation-current-rc',{propertyDepreciation:{landShareRate:.6,remainingMonths:336}}],
+  ['depreciation-land-only',{propertyDepreciation:{landShareRate:1,remainingMonths:120}}],
+  ['depreciation-building-only',{propertyDepreciation:{landShareRate:0,remainingMonths:60}}],
+  ['depreciation-one-month',{propertyDepreciation:{landShareRate:.4,remainingMonths:1}}],
   ['cash-rent-savings',{downPaymentYen:64000000,initialLiquidAssetsYen:100000000,annualAlternativeReturn:0}],
   ['cash-opportunity-cost',{downPaymentYen:64000000,initialLiquidAssetsYen:100000000,annualAlternativeReturn:.10}],
   ['zero-mortgage-rate',{annualMortgageRate:0}],

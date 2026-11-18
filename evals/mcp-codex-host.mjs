@@ -16,7 +16,7 @@ try {
   proc.stdin.write(JSON.stringify({method:'initialized',params:{}})+'\n');
   const response=await request('mcpServerStatus/list',{limit:10,serverName:'japan-buy-vs-rent',detail:'toolsAndAuthOnly'});
   const server=response.data.find(x=>x.name==='japan-buy-vs-rent');assert.ok(server);
-  const toolNames=Object.keys(server.tools??{});assert.equal(toolNames.length,5);assert.ok(server.serverCapabilities.tools);
+  const toolNames=Object.keys(server.tools??{});assert.equal(toolNames.length,6);assert.ok(server.serverCapabilities.tools);
   const receipt={status:'PASS',name:server.name,toolNames,serverCapabilities:server.serverCapabilities,noModelTurnStarted:true};
   writeFileSync(out+'/receipt.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
 } finally {for(const p of pending.values())clearTimeout(p.timer);lines.close();proc.stdin.end();proc.kill();}

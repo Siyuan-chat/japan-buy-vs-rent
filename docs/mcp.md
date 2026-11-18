@@ -1,6 +1,6 @@
 # Japan Buy vs Rent MCP
 
-日本の自己居住用住宅の購入・賃貸比較を Agent から呼び出す、ローカル stdio MCP プラグインです。金融エンジン 0.1.0 とスキーマ 1 は既存の CLI/Web と共通です。
+日本の自己居住用住宅の購入・賃貸比較を Agent から呼び出す、ローカル stdio MCP プラグインです。金融エンジン 0.2.0 とスキーマ 1 は既存の CLI/Web と共通です。
 
 ## Codex へのインストール
 
@@ -103,16 +103,25 @@ includeMonthlyTimeSeries: false
 
 ## 開発と確認
 
+物件価値は土地を固定し建物を残存期間で償却する方法を既定とします。価格動向の予測は行いません。既存の 0.1.0 固定ケースは元のドラフトを再検証・再固定してください。
+
+不足情報の補完には `bvr_prepare` を使います。`propertyCase` と、Agent が検索した `rentComparables`（[形式](../schemas/rent-comparables.schema.json)）を渡すと、補完後の `propertyCase`、補完一覧 `filled`、不確実性の注意点、必要な初期資金、`scenarioDefinition` が返ります。税額や保険料をユーザーに聞きそろえる必要はありません。[補完方針](../references/completion-policy.md)に従い、調査値・予算・将来シナリオを区別します。
+
+その `propertyCase` を検証・固定し、分析後は返された `scenarioDefinition` で感度分析してください。流動資金不明時の資産額は比較用の仮定で、返済能力の審査結果ではありません。既知の不足資金や出典の矛盾は補完で消しません。返された `skippedScenarios` は資金不足のため実行できない条件として説明してください。
+
+CLI でも `node scripts/bvr.mjs prepare case.json --comparables comparables.json --out preparation.json` が使えます。次の固定処理にはラッパー全体ではなく `preparation.json` の `propertyCase`、感度分析には `scenarioDefinition` を渡します。
+
 ```sh
 npm ci
 npm test
 npm run typecheck
 node evals/mcp-smoke.mjs /absolute/path/to/installed/plugin
 node evals/mcp-real-case.mjs /absolute/path/to/case.json /absolute/path/to/installed/plugin artifacts/mcp-real-case
+node evals/mcp-real-case.mjs /absolute/path/to/case.json /absolute/path/to/installed/plugin artifacts/mcp-completed /absolute/path/to/comparables.json
 ```
 
 MCP SDK クライアントで初期化、ツール検出、リソース読み取り、実行とエラー回復を確認し、結果を既存エンジンと照合します。依存ファイルを含まない別ディレクトリでも起動する検証があります。`evals/mcp-codex-host.mjs` は Codex CLI の app-server で実際のツール一覧を確認する開発用プローブで、チャットやモデルのターンを開始しません。
 
-実物件の入力を用いる `mcp-real-case.mjs` は、インストール済みの stdio サーバーを公式 SDK から呼び出します。不足があれば `AWAITING_INPUT` と固定拒否を記録し、値を補完しません。入力が揃った場合だけ比較・感度分析へ進みます。入力と呼び出し履歴には個人の資金情報が含まれるため、出力はローカルの `artifacts/` に保存してください。この経路の成功は、現在のチャットにネイティブツールが注入された証明とは区別します。
+実物件の入力を用いる `mcp-real-case.mjs` は、インストール済みの stdio サーバーを公式 SDK から呼び出します。比較物件ファイルを第4引数に渡すと `bvr_prepare` を実行してから比較・感度分析へ進みます。`[]` のファイルなら比較物件なしの広い計画仮定を使います。第4引数を省略した場合は従来どおり、生入力の不足時に `AWAITING_INPUT` と固定拒否を確認します。入力と呼び出し履歴には個人の資金情報が含まれるため、出力はローカルの `artifacts/` に保存してください。この経路の成功は、現在のチャットにネイティブツールが注入された証明とは区別します。
 
 包装と接続形式は [OpenAI のプラグイン仕様](https://developers.openai.com/plugins/build/plugins)と [stdio の設定](https://developers.openai.com/plugins/deploy/desktop-only)、通信は [公式 MCP TypeScript SDK](https://ts.sdk.modelcontextprotocol.io/server)に従います（2026-11-18 確認）。

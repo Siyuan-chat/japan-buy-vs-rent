@@ -1,4 +1,14 @@
-# Final MCP-plugin candidate — 2026-11-18
+# Final minimal-input/depreciation candidate — 2026-11-18
+
+Plugin/skill/package 0.3.0-dev.4; financial engine 0.2.0/schema 1. `bvr_prepare` completes missing resale-condominium costs and comparison assumptions with recorded methods/ranges. New optional depreciation fields keep land constant and write down only the current building allocation over its remaining life. No market-price forecast is used by the planning workflow.
+
+- 50 tests and strict typecheck passed; minimal inputs, evidence/conflicts, known capital insufficiency, immutable supplied values, non-depreciating land floor, amortization and sale-equity identities are covered.
+- Independent 80-digit Decimal oracle: 52 cases, 400,192 comparisons; maximum absolute error below 0.000452 JPY. Four new cases cover building-only, land-only, one-month and normal remaining-life depreciation. Prior frozen evidence is retained.
+- Installed 0.3.0-dev.4 MCP: six tools and thirteen resources, official SDK handshake/read/call, core equality and isolated bundle checks passed. Codex app-server detected the six tools without starting a chat/model turn.
+- Actual listing: fourteen missing fields completed; validate/freeze/analyze and fifteen sensitivity scenarios ran. User-supplied financing/occupancy values were retained. Personal cash unknown uses hypothetical common capital and does not establish affordability. Private inputs/results remain local.
+- Full details: [completion acceptance](docs/mcp-completion-20261118.md), [public receipts](evals/results/2026-11-18-completion/summary.json). Web display/flows were not changed; legacy growth-mode numeric regressions remain within 0.01 JPY. Old engine-0.1.0 freezes require revalidation/refreezing, not in-place hash/version edits.
+
+## Prior MCP-plugin acceptance — 2026-11-18
 
 Plugin/skill/package 0.2.0-dev.1, financial engine 0.1.0/schema 1. New stdio adapter calls the existing engine; core formulas and input schemas are unchanged.
 
