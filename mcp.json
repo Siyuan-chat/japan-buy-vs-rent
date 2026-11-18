@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "japan-buy-vs-rent": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/dist/mcp/server.mjs"],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

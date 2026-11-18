@@ -1,4 +1,17 @@
-# Final Japanese-UI candidate — 2026-11-18
+# Final MCP-plugin candidate — 2026-11-18
+
+Plugin/skill/package 0.2.0-dev.1, financial engine 0.1.0/schema 1. New stdio adapter calls the existing engine; core formulas and input schemas are unchanged.
+
+- Official MCP SDK client integration: initialize, discover all 5 tools/10 resources, read schema/reference, validate → freeze → analyze → scenarios, custom patches, incomplete/conflicting drafts, tampered snapshots, invalid arguments, unknown tools/resources and error recovery passed.
+- Full monthly analysis and all scenario outputs were deeply equal to the existing engine. Compact output only omits monthly rows.
+- A bundle copied into a fresh directory with spaces, without node_modules or dist/core, completed freeze/analyze. SDK and license notices are bundled.
+- The native Codex plugin installer accepted and enabled the generated minimal local package. The actual Codex app-server reported the 5 tools and MCP capabilities. No model turn or new chat was started for inventory verification.
+- SDK smoke calls against the actual installed cache completed the workflow, incomplete/tamper checks and schema reading; installed bundle SHA matched the final source bundle. One earlier same-version cache refresh was rejected by Windows; a new immutable dev.1 cache version installed successfully, preserving the earlier cache.
+- Local full suite: 41 tests passed; the added MCP evidence-manifest check passed separately. The final suite contains 42 tests. Strict typecheck passed; tracked-file export/CI checks are verified during synchronization. These adapter/host checks supplement rather than replace the financial audit below.
+
+Setup, payload contract and host scope: [MCP guide](docs/mcp.md). Fixed receipts: [MCP acceptance](evals/results/2026-11-18-mcp/summary.json). Case files, credentials and node_modules are excluded from the minimal plugin package. The extracted ZIP also completed real MCP calls. The repository marketplace was explicitly registered and its plugin appeared as an available entry; the minimal local plugin is the single installed/enabled instance.
+
+## Prior Japanese-UI acceptance (unchanged)
 
 The web UI is now Japanese. This stage changes display strings, Japanese font selection and the localized month-unit comparison used to preserve integer input steps. Financial source, bundled core, Node adapter, schemas, field identifiers, sample values, numeric conversions and JSON format are unchanged.
 

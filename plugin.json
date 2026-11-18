@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "japan-buy-vs-rent",
+  "version": "0.2.0-dev.1",
+  "description": "日本の自宅購入・賃貸を、出典付き入力と同一の金融計算エンジンで比較するローカル MCP プラグイン。",
+  "author": {"name": "Siyuan-chat"},
+  "repository": "https://github.com/Siyuan-chat/japan-buy-vs-rent",
+  "keywords": ["japan", "buy-vs-rent", "mcp", "mortgage"],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Japan Buy vs Rent",
+        "shortDescription": "日本の自宅購入と賃貸を比較",
+        "longDescription": "入力検証、根拠とハッシュ付きの入力固定、キャッシュフロー、純資産、損益分岐点、感度分析をローカルで実行します。",
+        "developerName": "Siyuan-chat",
+        "category": "Productivity",
+        "capabilities": ["Read"],
+        "defaultPrompt": ["この日本の住宅を購入した場合と賃貸を続ける場合を比較してください。"]
+      }
+    }
+  }
+}

@@ -1,0 +1,631 @@
+[
+  {
+    "name": "bvr_version",
+    "isError": false,
+    "structuredContent": {
+      "pluginVersion": "0.2.0-dev.1",
+      "engineVersion": "0.1.0",
+      "schemaVersion": "1",
+      "transport": "stdio"
+    }
+  },
+  {
+    "name": "bvr_validate",
+    "isError": false,
+    "structuredContent": {
+      "ok": true,
+      "schemaValid": true,
+      "analysisReady": true,
+      "missingCriticalFields": [],
+      "researchableMissingFields": [],
+      "missingEvidenceFields": [],
+      "conflictingFields": [],
+      "errors": [],
+      "warnings": [
+        "Fixed-rate model; tax credits, capital-gains and investment taxes excluded.",
+        "Shared budget assumes income covers the larger monthly housing outflow."
+      ]
+    }
+  },
+  {
+    "name": "bvr_freeze",
+    "isError": false,
+    "structuredContent": {
+      "frozenCase": {
+        "schemaVersion": "1",
+        "engineVersion": "0.1.0",
+        "inputHash": "03f270841934920013e576a1267eaaff654470f7f5ddc30aa226a340c719ac80",
+        "case": {
+          "property": {
+            "purchasePriceYen": 64000000
+          },
+          "financing": {
+            "downPaymentYen": 0,
+            "annualInterestRate": 0.01,
+            "termMonths": 420
+          },
+          "ownershipCosts": {
+            "managementFeeMonthlyYen": 15000,
+            "repairReserveMonthlyYen": 15000,
+            "annualPropertyTaxYen": 120000,
+            "annualInsuranceYen": 12000,
+            "otherMonthlyYen": 0
+          },
+          "rent": {
+            "comparableRentMonthlyYen": 200000,
+            "initialCostsYen": 400000,
+            "annualGrowthRate": 0
+          },
+          "transaction": {
+            "purchaseCostsYen": 2000000,
+            "saleCostRate": 0.03,
+            "saleFixedCostsYen": 100000
+          },
+          "assumptions": {
+            "annualPropertyGrowthRate": 0,
+            "annualInvestmentReturnRate": 0.03,
+            "annualOwnershipCostGrowthRate": 0,
+            "initialLiquidAssetsYen": 10000000
+          },
+          "decision": {
+            "holdingPeriodMonths": 120
+          },
+          "sources": [],
+          "evidence": [
+            {
+              "field": "/property/purchasePriceYen",
+              "value": 64000000,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/financing/downPaymentYen",
+              "value": 0,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/financing/annualInterestRate",
+              "value": 0.01,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/financing/termMonths",
+              "value": 420,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/ownershipCosts/managementFeeMonthlyYen",
+              "value": 15000,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/ownershipCosts/repairReserveMonthlyYen",
+              "value": 15000,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/ownershipCosts/annualPropertyTaxYen",
+              "value": 120000,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/ownershipCosts/annualInsuranceYen",
+              "value": 12000,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/ownershipCosts/otherMonthlyYen",
+              "value": 0,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/rent/comparableRentMonthlyYen",
+              "value": 200000,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/rent/initialCostsYen",
+              "value": 400000,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/rent/annualGrowthRate",
+              "value": 0,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/transaction/purchaseCostsYen",
+              "value": 2000000,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/transaction/saleCostRate",
+              "value": 0.03,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/transaction/saleFixedCostsYen",
+              "value": 100000,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/assumptions/annualPropertyGrowthRate",
+              "value": 0,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/assumptions/annualInvestmentReturnRate",
+              "value": 0.03,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/assumptions/annualOwnershipCostGrowthRate",
+              "value": 0,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/assumptions/initialLiquidAssetsYen",
+              "value": 10000000,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            },
+            {
+              "field": "/decision/holdingPeriodMonths",
+              "value": 120,
+              "category": "ASSUMPTION",
+              "note": "Synthetic engineering fixture, not market evidence or personal advice."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "bvr_analyze",
+    "isError": false,
+    "structuredContent": {
+      "schemaVersion": "1",
+      "engineVersion": "0.1.0",
+      "inputHash": "03f270841934920013e576a1267eaaff654470f7f5ddc30aa226a340c719ac80",
+      "horizonMonths": 120,
+      "mortgage": {
+        "initialPrincipalYen": 64000000,
+        "scheduledMonthlyPaymentYen": 180662.84731947878
+      },
+      "leader": "buy",
+      "decision": {
+        "month": 120,
+        "mortgageBalanceYen": 47937397.730043516,
+        "propertyValueYen": 64000000,
+        "sellingCostsYen": 2020000,
+        "saleProceedsYen": 14042602.269956484,
+        "buyPortfolioYen": 10751331.034753088,
+        "rentPortfolioYen": 15922437.905635076,
+        "buyNetWorthYen": 24793933.304709572,
+        "rentNetWorthYen": 15922437.905635076,
+        "buyMinusRentYen": 8871495.399074497,
+        "buyEconomicCostYen": 14556939.408381034,
+        "rentEconomicCostYen": 24400000,
+        "buyHousingOutflowYen": 221662.84731947878,
+        "rentHousingOutflowYen": 200000,
+        "mortgagePaymentYen": 180662.84731947878,
+        "interestYen": 40064.99631753788,
+        "principalYen": 140597.8510019409,
+        "sharedHousingBudgetYen": 221662.84731947878
+      },
+      "breakEven": {
+        "alreadyAheadAtMonthZero": false,
+        "firstCrossingMonth": 36,
+        "sustainedCrossingMonth": 36,
+        "transitions": 1
+      },
+      "checkpoints": [
+        {
+          "month": 120,
+          "mortgageBalanceYen": 47937397.730043516,
+          "propertyValueYen": 64000000,
+          "sellingCostsYen": 2020000,
+          "saleProceedsYen": 14042602.269956484,
+          "buyPortfolioYen": 10751331.034753088,
+          "rentPortfolioYen": 15922437.905635076,
+          "buyNetWorthYen": 24793933.304709572,
+          "rentNetWorthYen": 15922437.905635076,
+          "buyMinusRentYen": 8871495.399074497,
+          "buyEconomicCostYen": 14556939.408381034,
+          "rentEconomicCostYen": 24400000,
+          "buyHousingOutflowYen": 221662.84731947878,
+          "rentHousingOutflowYen": 200000,
+          "mortgagePaymentYen": 180662.84731947878,
+          "interestYen": 40064.99631753788,
+          "principalYen": 140597.8510019409,
+          "sharedHousingBudgetYen": 221662.84731947878
+        }
+      ],
+      "timeSeries": [],
+      "limitations": [
+        "Fixed-rate model; tax credits, capital-gains and investment taxes excluded.",
+        "Shared budget assumes income covers the larger monthly housing outflow."
+      ]
+    }
+  },
+  {
+    "name": "bvr_scenario",
+    "isError": false,
+    "structuredContent": {
+      "engineVersion": "0.1.0",
+      "baseInputHash": "03f270841934920013e576a1267eaaff654470f7f5ddc30aa226a340c719ac80",
+      "base": {
+        "leader": "buy",
+        "decision": {
+          "month": 120,
+          "mortgageBalanceYen": 47937397.730043516,
+          "propertyValueYen": 64000000,
+          "sellingCostsYen": 2020000,
+          "saleProceedsYen": 14042602.269956484,
+          "buyPortfolioYen": 10751331.034753088,
+          "rentPortfolioYen": 15922437.905635076,
+          "buyNetWorthYen": 24793933.304709572,
+          "rentNetWorthYen": 15922437.905635076,
+          "buyMinusRentYen": 8871495.399074497,
+          "buyEconomicCostYen": 14556939.408381034,
+          "rentEconomicCostYen": 24400000,
+          "buyHousingOutflowYen": 221662.84731947878,
+          "rentHousingOutflowYen": 200000,
+          "mortgagePaymentYen": 180662.84731947878,
+          "interestYen": 40064.99631753788,
+          "principalYen": 140597.8510019409,
+          "sharedHousingBudgetYen": 221662.84731947878
+        }
+      },
+      "scenarios": [
+        {
+          "name": "price-down",
+          "patches": [
+            {
+              "path": "/assumptions/annualPropertyGrowthRate",
+              "value": -0.02
+            }
+          ],
+          "inputHash": "d7028344218f411f1c70263e4d6474fd6f3d585931a9baf49b3e21a268c8993c",
+          "leader": "rent",
+          "decision": {
+            "month": 120,
+            "mortgageBalanceYen": 47937397.730043516,
+            "propertyValueYen": 52292659.64080277,
+            "sellingCostsYen": 1668779.789224083,
+            "saleProceedsYen": 2686482.121535172,
+            "buyPortfolioYen": 10751331.034753088,
+            "rentPortfolioYen": 15922437.905635076,
+            "buyNetWorthYen": 13437813.15628826,
+            "rentNetWorthYen": 15922437.905635076,
+            "buyMinusRentYen": -2484624.749346815,
+            "buyEconomicCostYen": 14205719.197605116,
+            "rentEconomicCostYen": 24400000,
+            "buyHousingOutflowYen": 221662.84731947878,
+            "rentHousingOutflowYen": 200000,
+            "mortgagePaymentYen": 180662.84731947878,
+            "interestYen": 40064.99631753788,
+            "principalYen": 140597.8510019409,
+            "sharedHousingBudgetYen": 221662.84731947878
+          },
+          "breakEven": {
+            "alreadyAheadAtMonthZero": false,
+            "firstCrossingMonth": null,
+            "sustainedCrossingMonth": null,
+            "transitions": 0
+          },
+          "deltaVsBaseYen": -11356120.148421312
+        },
+        {
+          "name": "price-up",
+          "patches": [
+            {
+              "path": "/assumptions/annualPropertyGrowthRate",
+              "value": 0.02
+            }
+          ],
+          "inputHash": "33f3acacfeb1056a51c06cf549a00cc5693034db0ab7ffb5ae0048180d357482",
+          "leader": "buy",
+          "decision": {
+            "month": 120,
+            "mortgageBalanceYen": 47937397.730043516,
+            "propertyValueYen": 78015642.87966496,
+            "sellingCostsYen": 2440469.286389949,
+            "saleProceedsYen": 27637775.863231495,
+            "buyPortfolioYen": 10751331.034753088,
+            "rentPortfolioYen": 15922437.905635076,
+            "buyNetWorthYen": 38389106.89798458,
+            "rentNetWorthYen": 15922437.905635076,
+            "buyMinusRentYen": 22466668.992349505,
+            "buyEconomicCostYen": 14977408.694770982,
+            "rentEconomicCostYen": 24400000,
+            "buyHousingOutflowYen": 221662.84731947878,
+            "rentHousingOutflowYen": 200000,
+            "mortgagePaymentYen": 180662.84731947878,
+            "interestYen": 40064.99631753788,
+            "principalYen": 140597.8510019409,
+            "sharedHousingBudgetYen": 221662.84731947878
+          },
+          "breakEven": {
+            "alreadyAheadAtMonthZero": false,
+            "firstCrossingMonth": 18,
+            "sustainedCrossingMonth": 18,
+            "transitions": 1
+          },
+          "deltaVsBaseYen": 13595173.593275009
+        },
+        {
+          "name": "return-down",
+          "patches": [
+            {
+              "path": "/assumptions/annualInvestmentReturnRate",
+              "value": 0.009999999999999998
+            }
+          ],
+          "inputHash": "77cdd01ecf6fea82e8379f96100546ea5147e794bec9e43b5b0c48901455638c",
+          "leader": "buy",
+          "decision": {
+            "month": 120,
+            "mortgageBalanceYen": 47937397.730043516,
+            "propertyValueYen": 64000000,
+            "sellingCostsYen": 2020000,
+            "saleProceedsYen": 14042602.269956484,
+            "buyPortfolioYen": 8836977.003289556,
+            "rentPortfolioYen": 13336511.036068529,
+            "buyNetWorthYen": 22879579.273246042,
+            "rentNetWorthYen": 13336511.036068529,
+            "buyMinusRentYen": 9543068.237177514,
+            "buyEconomicCostYen": 14556939.408381034,
+            "rentEconomicCostYen": 24400000,
+            "buyHousingOutflowYen": 221662.84731947878,
+            "rentHousingOutflowYen": 200000,
+            "mortgagePaymentYen": 180662.84731947878,
+            "interestYen": 40064.99631753788,
+            "principalYen": 140597.8510019409,
+            "sharedHousingBudgetYen": 221662.84731947878
+          },
+          "breakEven": {
+            "alreadyAheadAtMonthZero": false,
+            "firstCrossingMonth": 35,
+            "sustainedCrossingMonth": 35,
+            "transitions": 1
+          },
+          "deltaVsBaseYen": 671572.8381030168
+        },
+        {
+          "name": "return-up",
+          "patches": [
+            {
+              "path": "/assumptions/annualInvestmentReturnRate",
+              "value": 0.05
+            }
+          ],
+          "inputHash": "45faca1d06a0df6f3cc1c089c05091bd3682228f6b556d306bbd722794c547af",
+          "leader": "buy",
+          "decision": {
+            "month": 120,
+            "mortgageBalanceYen": 47937397.730043516,
+            "propertyValueYen": 64000000,
+            "sellingCostsYen": 2020000,
+            "saleProceedsYen": 14042602.269956484,
+            "buyPortfolioYen": 13031157.01421961,
+            "rentPortfolioYen": 18981334.012089226,
+            "buyNetWorthYen": 27073759.284176096,
+            "rentNetWorthYen": 18981334.012089226,
+            "buyMinusRentYen": 8092425.27208687,
+            "buyEconomicCostYen": 14556939.408381034,
+            "rentEconomicCostYen": 24400000,
+            "buyHousingOutflowYen": 221662.84731947878,
+            "rentHousingOutflowYen": 200000,
+            "mortgagePaymentYen": 180662.84731947878,
+            "interestYen": 40064.99631753788,
+            "principalYen": 140597.8510019409,
+            "sharedHousingBudgetYen": 221662.84731947878
+          },
+          "breakEven": {
+            "alreadyAheadAtMonthZero": false,
+            "firstCrossingMonth": 37,
+            "sustainedCrossingMonth": 37,
+            "transitions": 1
+          },
+          "deltaVsBaseYen": -779070.1269876268
+        },
+        {
+          "name": "interest-up",
+          "patches": [
+            {
+              "path": "/financing/annualInterestRate",
+              "value": 0.02
+            }
+          ],
+          "inputHash": "69c657a170d770d92b485faaabc3e118eaf74b7271805492ef9fed794cdca3c2",
+          "leader": "buy",
+          "decision": {
+            "month": 120,
+            "mortgageBalanceYen": 50019111.1140938,
+            "propertyValueYen": 64000000,
+            "sellingCostsYen": 2020000,
+            "saleProceedsYen": 11960888.885906197,
+            "buyPortfolioYen": 10751331.034753088,
+            "rentPortfolioYen": 20293480.726559527,
+            "buyNetWorthYen": 22712219.920659285,
+            "rentNetWorthYen": 20293480.726559527,
+            "buyMinusRentYen": 2418739.194099758,
+            "buyEconomicCostYen": 20400091.827088133,
+            "rentEconomicCostYen": 24400000,
+            "buyHousingOutflowYen": 253008.17260828643,
+            "rentHousingOutflowYen": 200000,
+            "mortgagePaymentYen": 212008.17260828643,
+            "interestYen": 83579.23342213327,
+            "principalYen": 128428.93918615316,
+            "sharedHousingBudgetYen": 253008.17260828643
+          },
+          "breakEven": {
+            "alreadyAheadAtMonthZero": false,
+            "firstCrossingMonth": 73,
+            "sustainedCrossingMonth": 73,
+            "transitions": 1
+          },
+          "deltaVsBaseYen": -6452756.204974739
+        },
+        {
+          "name": "rent-down",
+          "patches": [
+            {
+              "path": "/rent/comparableRentMonthlyYen",
+              "value": 180000
+            }
+          ],
+          "inputHash": "e83b76d31d946a17a85e64104d0751e45d976becd9bcba54f8bad93fdbab8e1e",
+          "leader": "buy",
+          "decision": {
+            "month": 120,
+            "mortgageBalanceYen": 47937397.730043516,
+            "propertyValueYen": 64000000,
+            "sellingCostsYen": 2020000,
+            "saleProceedsYen": 14042602.269956484,
+            "buyPortfolioYen": 10751331.034753088,
+            "rentPortfolioYen": 18711397.841862123,
+            "buyNetWorthYen": 24793933.304709572,
+            "rentNetWorthYen": 18711397.841862123,
+            "buyMinusRentYen": 6082535.462847449,
+            "buyEconomicCostYen": 14556939.408381034,
+            "rentEconomicCostYen": 22000000,
+            "buyHousingOutflowYen": 221662.84731947878,
+            "rentHousingOutflowYen": 180000,
+            "mortgagePaymentYen": 180662.84731947878,
+            "interestYen": 40064.99631753788,
+            "principalYen": 140597.8510019409,
+            "sharedHousingBudgetYen": 221662.84731947878
+          },
+          "breakEven": {
+            "alreadyAheadAtMonthZero": false,
+            "firstCrossingMonth": 45,
+            "sustainedCrossingMonth": 45,
+            "transitions": 1
+          },
+          "deltaVsBaseYen": -2788959.936227048
+        },
+        {
+          "name": "rent-up",
+          "patches": [
+            {
+              "path": "/rent/comparableRentMonthlyYen",
+              "value": 220000.00000000003
+            }
+          ],
+          "inputHash": "2b2fa987c0b7aea1b6eb49ab87f449ad042b5f8eabc4f38b6699d2d9eb1b6fb1",
+          "leader": "buy",
+          "decision": {
+            "month": 120,
+            "mortgageBalanceYen": 47937397.730043516,
+            "propertyValueYen": 64000000,
+            "sellingCostsYen": 2020000,
+            "saleProceedsYen": 14042602.269956484,
+            "buyPortfolioYen": 10751331.034753088,
+            "rentPortfolioYen": 13133477.969408069,
+            "buyNetWorthYen": 24793933.304709572,
+            "rentNetWorthYen": 13133477.969408069,
+            "buyMinusRentYen": 11660455.335301504,
+            "buyEconomicCostYen": 14556939.408381034,
+            "rentEconomicCostYen": 26800000,
+            "buyHousingOutflowYen": 221662.84731947878,
+            "rentHousingOutflowYen": 220000.00000000003,
+            "mortgagePaymentYen": 180662.84731947878,
+            "interestYen": 40064.99631753788,
+            "principalYen": 140597.8510019409,
+            "sharedHousingBudgetYen": 221662.84731947878
+          },
+          "breakEven": {
+            "alreadyAheadAtMonthZero": false,
+            "firstCrossingMonth": 30,
+            "sustainedCrossingMonth": 30,
+            "transitions": 1
+          },
+          "deltaVsBaseYen": 2788959.936227007
+        }
+      ]
+    }
+  },
+  {
+    "name": "bvr_freeze",
+    "isError": true,
+    "structuredContent": {
+      "ok": false,
+      "error": {
+        "code": "CASE_NOT_READY",
+        "message": "Case not analysis-ready",
+        "detail": {
+          "ok": true,
+          "schemaValid": true,
+          "analysisReady": false,
+          "missingCriticalFields": [
+            "/property/purchasePriceYen",
+            "/financing/downPaymentYen",
+            "/financing/annualInterestRate",
+            "/financing/termMonths",
+            "/ownershipCosts/managementFeeMonthlyYen",
+            "/ownershipCosts/repairReserveMonthlyYen",
+            "/ownershipCosts/annualPropertyTaxYen",
+            "/ownershipCosts/annualInsuranceYen",
+            "/ownershipCosts/otherMonthlyYen",
+            "/rent/comparableRentMonthlyYen",
+            "/rent/initialCostsYen",
+            "/rent/annualGrowthRate",
+            "/transaction/purchaseCostsYen",
+            "/transaction/saleCostRate",
+            "/transaction/saleFixedCostsYen",
+            "/assumptions/annualPropertyGrowthRate",
+            "/assumptions/annualInvestmentReturnRate",
+            "/assumptions/annualOwnershipCostGrowthRate",
+            "/assumptions/initialLiquidAssetsYen",
+            "/decision/holdingPeriodMonths"
+          ],
+          "researchableMissingFields": [
+            "/ownershipCosts/managementFeeMonthlyYen",
+            "/ownershipCosts/repairReserveMonthlyYen",
+            "/ownershipCosts/annualPropertyTaxYen",
+            "/ownershipCosts/annualInsuranceYen",
+            "/ownershipCosts/otherMonthlyYen",
+            "/rent/comparableRentMonthlyYen"
+          ],
+          "missingEvidenceFields": [],
+          "conflictingFields": [],
+          "errors": [],
+          "warnings": [
+            "Fixed-rate model; tax credits, capital-gains and investment taxes excluded.",
+            "Shared budget assumes income covers the larger monthly housing outflow."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "bvr_analyze",
+    "isError": true,
+    "structuredContent": {
+      "ok": false,
+      "error": {
+        "code": "INVALID_FROZEN_CASE",
+        "message": "Frozen input integrity/version invalid"
+      }
+    }
+  }
+]

@@ -1,6 +1,6 @@
 {
   "name": "japan-buy-vs-rent",
-  "version": "0.1.2-dev",
+  "version": "0.2.0-dev.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,9 +12,13 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "audit:financial": "npm run build && node evals/financial-review/run.mjs",
     "dev": "npm run build && node scripts/serve-web.mjs",
-    "start": "node scripts/serve-web.mjs"
+    "start": "node scripts/serve-web.mjs",
+    "start:mcp": "node dist/mcp/server.mjs",
+    "package:plugin": "node scripts/package-plugin.mjs"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "esbuild": "0.28.2",
     "typescript": "^5.9.3"
   },
   "exports": {

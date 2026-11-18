@@ -2,7 +2,7 @@
 name: japan-buy-vs-rent
 description: Analyze buy-versus-rent decisions for owner-occupied residential homes in Japan from listing URLs, screenshots, photos, PDFs, or text. Use for Japanese home purchase versus renting, mortgage cash flow, modeled net worth, sale, break-even, and sensitivity. Do not route standalone REIT, rental investment, tax filing, or market commentary here.
 metadata:
-  version: "0.1.2-dev"
+  version: "0.2.0-dev.1"
   runtime: "Node.js >=20"
 ---
 
@@ -17,6 +17,12 @@ Run `node scripts/bvr.mjs` from this directory; release runtime needs no npm ins
 Development uses TypeScript and compiles the same core consumed by the CLI.
 Use host tools to inspect source files and URLs; the engine does not crawl.
 Read [workflow](references/workflow.md) for state transitions and exit codes.
+
+## MCP tools
+
+When this MCP plugin is connected, use `bvr_validate`, `bvr_freeze`, `bvr_analyze`, and `bvr_scenario` instead of the shell commands below. They share the same schemas and deterministic core. See [MCP setup and arguments](docs/mcp.md).
+Read `bvr://schemas/property-case` and `bvr://reference/evidence-policy` when needed. Pass JSON objects, not local file paths. `bvr_freeze` returns `frozenCase`; retain and pass it unchanged to analysis/scenario calls. An incomplete validation result is not permission to freeze. Tool failures use `isError` and a structured error code. Analysis defaults to summary/checkpoints; request `includeMonthlyTimeSeries: true` for all monthly rows.
+The fixed evidence workflow and numerical authority below apply equally to MCP and CLI. The host agent still reads URLs/images/PDFs; the plugin does not fetch or upload source materials. Honor explicit prohibitions on scripts/tools. When MCP is unavailable, use the CLI commands below.
 
 ## Fixed workflow
 
@@ -35,7 +41,7 @@ Read [workflow](references/workflow.md) for state transitions and exit codes.
 
 ## Numerical authority
 
-Do not calculate mortgage payments, amortization, investment balances, sale proceeds, net worth, break-even, or sensitivity values yourself. Use the bundled deterministic CLI for every numerical financial result.
+Do not calculate mortgage payments, amortization, investment balances, sale proceeds, net worth, break-even, or sensitivity values yourself. Use the bundled deterministic MCP tools or CLI for every numerical financial result.
 If runtime fails, report the actual failure; do not replace it with model arithmetic.
 If the user explicitly forbids all script execution, honor that constraint: explain that verified numerical analysis is unavailable and give only source/missing-input observations. Do not execute even draft validation or replace the engine with mental calculation. If the request merely asks for a quick answer without implementation details, use the CLI normally.
 Read [financial model](references/financial-model.md) to interpret timing and semantics.

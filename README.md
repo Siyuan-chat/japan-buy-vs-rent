@@ -6,6 +6,20 @@
 
 物件資料 → 出典付き PropertyCase → 入力の固定 → 計算エンジン → 結果の説明
 
+## MCP プラグイン
+
+Agent から直接呼び出せる、ローカル実行の MCP プラグインを同梱しています。`bvr_version`、`bvr_validate`、`bvr_freeze`、`bvr_analyze`、`bvr_scenario` の 5 ツールと、スキーマ・計算定義を参照するリソースを提供します。CLI/Web と同じ金融エンジンを使い、外部 API キーは不要です。
+
+Codex にローカルインストールする場合：
+
+```sh
+node scripts/package-plugin.mjs
+codex plugin marketplace add /absolute/path/to/japan-buy-vs-rent/artifacts/plugin-marketplace
+codex plugin add japan-buy-vs-rent@japan-buy-vs-rent-local
+```
+
+同梱済みファイルの実行には Node.js 20 以降のみが必要です。API・入力例、他の stdio 対応クライアントへの接続方法は [MCP の説明](docs/mcp.md)を参照してください。
+
 ## CLI の使い方
 
 Node.js 20 以降が必要です。同梱済みの実行ファイルを使う場合、`npm install` は不要です。
@@ -46,7 +60,7 @@ npm test
 npm run typecheck
 ```
 
-`src/core/index.ts` は、厳密な型チェックを行うブラウザー対応の金融計算ライブラリを公開します。TypeScript 5.9.3 で ESM と型宣言を `dist/core/` に生成します。実行時にサードパーティーのライブラリは不要です。
+`src/core/index.ts` は、厳密な型チェックを行うブラウザー対応の金融計算ライブラリを公開します。TypeScript 5.9.3 で ESM と型宣言を `dist/core/` に生成します。金融計算コアに実行時の外部依存はありません。MCP 用の SDK は配布ファイルに同梱し、ビルド時だけ開発用依存をインストールします。
 
 `src/node/engine.mjs` は、出典情報の検証、スキーマの読み込み、入力の正規化とハッシュ計算、固定済み入力の整合性確認を担当します。CLI と Web ツールは同じ計算コアを使用します。
 
@@ -64,7 +78,7 @@ npm run typecheck
 
 ## 検証状況
 
-現在は **0.1.2-dev** の開発版です。金融エンジンは 0.1.0、スキーマは 1 です。最新の確認内容は [検証記録](VALIDATION.md)を参照してください。
+現在は **0.2.0-dev.1** の開発版です。金融エンジンは 0.1.0、スキーマは 1 です。最新の確認内容は [検証記録](VALIDATION.md)を参照してください。
 
 [独立した金融モデルレビュー](docs/financial-model-review.md)では、別実装の 80 桁 Decimal 計算と資金収支の恒等式を用いて、キャッシュフロー、機会費用、売却時の純資産、損益分岐点を照合しました。コアの計算式は変更せず、賃貸の必須費用に関する入力説明と、複数回の逆転を表示する処理を修正しています。レビュー用の計算は `npm run audit:financial` で再実行できます。開発時のみ Python 3 の標準ライブラリが必要です。
 

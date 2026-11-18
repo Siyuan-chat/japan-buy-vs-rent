@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "pluginRoot": "C:\\Users\\Siyuan_ye\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{691a5c6a-377d-4764-9aef-30f91cda7c5e}\\Temp\\bvr-mcp-zip-c6f97bb6847b480bb6e4827a61355ff7",
+  "entrySha256": "2b2fc8bb2eb431418857852486099d0893a0e45c46143f644772cf88b8bbc64b",
+  "version": {
+    "pluginVersion": "0.2.0-dev.1",
+    "engineVersion": "0.1.0",
+    "schemaVersion": "1",
+    "transport": "stdio"
+  },
+  "toolNames": [
+    "bvr_version",
+    "bvr_validate",
+    "bvr_freeze",
+    "bvr_analyze",
+    "bvr_scenario"
+  ],
+  "resourceReadable": true,
+  "engineEquality": true,
+  "scenarioCount": 7,
+  "inputHash": "03f270841934920013e576a1267eaaff654470f7f5ddc30aa226a340c719ac80",
+  "decision": {
+    "month": 120,
+    "mortgageBalanceYen": 47937397.730043516,
+    "propertyValueYen": 64000000,
+    "sellingCostsYen": 2020000,
+    "saleProceedsYen": 14042602.269956484,
+    "buyPortfolioYen": 10751331.034753088,
+    "rentPortfolioYen": 15922437.905635076,
+    "buyNetWorthYen": 24793933.304709572,
+    "rentNetWorthYen": 15922437.905635076,
+    "buyMinusRentYen": 8871495.399074497,
+    "buyEconomicCostYen": 14556939.408381034,
+    "rentEconomicCostYen": 24400000,
+    "buyHousingOutflowYen": 221662.84731947878,
+    "rentHousingOutflowYen": 200000,
+    "mortgagePaymentYen": 180662.84731947878,
+    "interestYen": 40064.99631753788,
+    "principalYen": 140597.8510019409,
+    "sharedHousingBudgetYen": 221662.84731947878
+  },
+  "noExternalApiKey": true
+}

@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-18",
+  "status": "PASS_OBSERVED",
+  "pluginVersion": "0.2.0-dev.1",
+  "engineVersion": "0.1.0",
+  "schemaVersion": "1",
+  "coreAndSchemasUnchanged": true,
+  "protocol": {
+    "sdk": "@modelcontextprotocol/sdk 1.32.2",
+    "transport": "stdio",
+    "toolCount": 5,
+    "resourceCount": 10,
+    "automatedIntegrationTests": 5,
+    "checks": [
+      "initialize/list/read/call",
+      "full/compact engine equality",
+      "custom/preset scenario equality",
+      "incomplete/conflicting case blocking",
+      "tamper and invalid-argument rejection",
+      "error recovery",
+      "dependency-free copied bundle"
+    ]
+  },
+  "host": {
+    "installed": true,
+    "enabled": true,
+    "inventoryObserved": true,
+    "toolNames": [
+      "bvr_analyze",
+      "bvr_version",
+      "bvr_scenario",
+      "bvr_freeze",
+      "bvr_validate"
+    ],
+    "noModelTurnStarted": true,
+    "currentChatToolInventoryNotRefreshed": true
+  },
+  "installedBundleSha256": "2b2fc8bb2eb431418857852486099d0893a0e45c46143f644772cf88b8bbc64b",
+  "zipSha256": "97e6d9d8a79569f6e76cad402ef0025a57c592aeb005269050f6dfa36ad0eb23",
+  "installedAndExtractedZipBothPass": true,
+  "initialRefreshIssue": "Windows rejected replacing the same-version prototype cache; final dev.1 installed into a new immutable cache directory.",
+  "archive": [
+    {
+      "path": "installed-smoke.json",
+      "bytes": 1418,
+      "sha256": "6878a296f6fe535154f348350367f28d1f1a4df17379b0ef9a60c10d81226316"
+    },
+    {
+      "path": "installed-calls.json",
+      "bytes": 23492,
+      "sha256": "7bf4f88a1024bd790ab6bd3cf717840b553662728adbc9d0bde6b325c3a47927"
+    },
+    {
+      "path": "zip-smoke.json",
+      "bytes": 1497,
+      "sha256": "efe50747169869f2e73cbeaf314be30ddd2ce745d7af57ab37a377a86bdd7072"
+    },
+    {
+      "path": "codex-host.json",
+      "bytes": 269,
+      "sha256": "af90b8199fe25d8d80aab0dc2ade2120c7bddce9cfcc05fb840097cad66c05bf"
+    }
+  ]
+}
