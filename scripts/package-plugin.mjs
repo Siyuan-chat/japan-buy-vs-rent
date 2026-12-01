@@ -9,7 +9,7 @@ function copy(relative) {
   const target=join(plugin,relative);mkdirSync(resolve(target,'..'),{recursive:true});copyFileSync(join(root,relative),target);
   included.add(relative);
 }
-for(const f of ['plugin.json','mcp.json','docs/financial-model-review.md','docs/mcp.md'])copy(f);
+for(const f of ['LICENSE.md','plugin.json','mcp.json','docs/financial-model-review.md','docs/mcp.md'])copy(f);
 for(const folder of ['dist/mcp','schemas','references'])for(const f of readdirSync(join(root,folder),{withFileTypes:true}).filter(f=>f.isFile()))copy(folder+'/'+f.name);
 function check(folder,prefix='') {
   for(const item of readdirSync(folder,{withFileTypes:true})) {
