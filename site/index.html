@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="日本の自宅購入と賃貸を、物件情報・毎月の支出・将来の純資産で比較。ローカルで動く Web ツールと AI エージェント向け MCP。">
+  <meta name="theme-color" content="#126453">
+  <title>Japan Buy vs Rent — 日本の「買う・借りる」を比較</title>
+  <link rel="canonical" href="https://siyuan-chat.github.io/japan-buy-vs-rent/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="wrap">
+    <a class="brand" href="./" aria-label="Japan Buy vs Rent ホーム"><span class="mark" aria-hidden="true">家</span>Japan Buy vs Rent</a>
+    <nav aria-label="メインナビゲーション"><a href="#how">比較のしくみ</a><a href="#start">使い方</a><a href="https://github.com/Siyuan-chat/japan-buy-vs-rent">GitHub ↗</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap">
+      <div>
+        <p class="eyebrow">日本の自宅購入・賃貸比較</p>
+        <h1>「買う・借りる」を、<br>その先の資産まで。</h1>
+        <p class="lead">月々の支払いだけでは見えない違いを。<br>物件の価格、住む期間、売却時のローン残高、手元資金の運用まで、同じ条件で比較します。</p>
+        <div class="actions"><a class="button primary" href="#start">ローカルで使い始める <span aria-hidden="true">↓</span></a><a class="button" href="https://github.com/Siyuan-chat/japan-buy-vs-rent#readme">README を読む ↗</a></div>
+        <p class="caption">Node.js 20+ · API キー不要 · 日本語の Web 画面</p>
+      </div>
+      <aside class="comparison" aria-label="比較に含める項目">
+        <div class="comparison-title"><span>比較するのは、住居費とその先。</span><span class="tag">計算のしくみ</span></div>
+        <div class="paths">
+          <div><h2>買う</h2><p>頭金・購入諸費用</p><span class="down" aria-hidden="true">↓</span><p>ローン返済・維持費</p><span class="down" aria-hidden="true">↓</span><p class="outcome">売却後の資産<br>＋ 運用資産</p></div>
+          <div><h2>借りる</h2><p>賃貸初期費用</p><span class="down" aria-hidden="true">↓</span><p>家賃・毎月の必須費用</p><span class="down" aria-hidden="true">↓</span><p class="outcome">手元に残る<br>運用資産</p></div>
+        </div>
+        <p class="comparison-foot">同じ初期資金から開始。毎月の住居費の差額は運用へ。</p>
+      </aside>
+    </section>
+    <div class="strip"><div class="wrap"><span>物件 URL から調査</span><span>出典と推定条件を表示</span><span>条件を変えて感度分析</span><span>同じ入力から再計算</span></div></div>
+    <section id="how" class="wrap section">
+      <div class="section-heading"><p class="eyebrow">HOW IT WORKS</p><h2>物件情報を、比較できる形に。</h2><p>取得した事実と推定した費用を分け、結果の根拠をたどれるようにします。</p></div>
+      <ol class="steps">
+        <li><span class="number">01</span><h3>物件を読み取る</h3><p>SUUMO の中古マンション、三菱地所の住まいリレーのマンション詳細 URL に対応。価格・面積・築年・管理費などを読み取ります。</p></li>
+        <li><span class="number">02</span><h3>比較条件をそろえる</h3><p>同棟・近隣の賃貸募集を調査。不明な費用には、方法と幅を示した推定値を使います。頭金や金利など、決まっている条件も反映できます。</p></li>
+        <li><span class="number">03</span><h3>期間ごとの違いを見る</h3><p>支出、売却後の純資産、購入と賃貸の優劣が逆転する時点を確認。金利や家賃、運用利回りを変えた結果も比較します。</p></li>
+      </ol>
+    </section>
+    <section id="start" class="start-section">
+      <div class="wrap start-grid">
+        <div><p class="eyebrow">GET STARTED</p><h2>まずは、自分の PC で。</h2><p>このサイトはプロジェクトの紹介・利用案内です。物件の取得と分析は、PC 上で起動する Web ツールで行います。</p><p>Node.js 20 以降と Git を用意し、ターミナルで次のコマンドを実行してください。ビルド済みファイルを同梱しているため、利用だけなら依存関係のインストールは不要です。</p><a class="text-link" href="https://nodejs.org/">Node.js を入手する ↗</a></div>
+        <div class="terminal"><div class="terminal-head">ターミナル</div><pre><code>git clone https://github.com/Siyuan-chat/japan-buy-vs-rent.git
+cd japan-buy-vs-rent
+npm start</code></pre><div class="terminal-foot">起動後、ブラウザーで<br><code>http://127.0.0.1:4173</code> を開きます。</div></div>
+      </div>
+    </section>
+    <section class="wrap section ways">
+      <div class="section-heading"><p class="eyebrow">YOUR WORKFLOW</p><h2>いつもの作業環境から。</h2></div>
+      <div class="ways-grid"><article><h3>Web 画面</h3><p>物件 URL を貼って比較。手入力や保存した JSON の読み込みにも対応します。結果は根拠と一緒に保存できます。</p><a class="text-link" href="https://github.com/Siyuan-chat/japan-buy-vs-rent/blob/master/docs/web-tool.md">Web ツールの使い方 ↗</a></article><article><h3>AI エージェント</h3><p>MCP と Agent Skill を提供。対応 URL は一つのツール呼び出しで調査から分析まで実行します。画像や PDF はホストが読み取って整理します。</p><a class="text-link" href="https://github.com/Siyuan-chat/japan-buy-vs-rent/blob/master/docs/mcp.md">MCP の導入方法 ↗</a></article><article><h3>CLI・計算ライブラリ</h3><p>JSON 入力を検証・固定して再計算。Web と MCP に共通の TypeScript 計算コアを、独自のワークフローにも組み込めます。</p><a class="text-link" href="https://github.com/Siyuan-chat/japan-buy-vs-rent/blob/master/docs/core-engine.md">Core API を読む ↗</a></article></div>
+    </section>
+    <section class="wrap notes"><div><h2>結果を読むときに</h2><p>固定金利・自己居住用の比較モデルです。標準条件では土地価値を一定とし、建物部分を残存期間に応じて減価させます。将来の売却価格の予測ではありません。住宅ローン控除や投資への課税、融資審査は含みません。</p><a href="https://github.com/Siyuan-chat/japan-buy-vs-rent/blob/master/references/financial-model.md">計算モデルの定義 ↗</a></div><div><h2>データの扱いと検証</h2><p>計算はローカルで行い、個人の資金条件を物件サイトへ送信しません。URL 分析は公開ページへアクセスします。計算式の独立照合や実際の操作確認は、実施日と範囲を付けて公開しています。</p><a href="https://github.com/Siyuan-chat/japan-buy-vs-rent/blob/master/VALIDATION.md">検証記録を見る ↗</a></div></section>
+  </main>
+  <footer class="wrap"><div><strong>Japan Buy vs Rent</strong><p>日本の住まい選びに、比較できる根拠を。</p></div><div><a href="https://github.com/Siyuan-chat/japan-buy-vs-rent/blob/master/LICENSE.md">PolyForm Noncommercial 1.0.0</a><p>非商用利用向け。商用利用には別途許可が必要です。</p></div></footer>
+</body>
+</html>

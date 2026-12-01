@@ -1,5 +1,7 @@
 # Japan Buy vs Rent
 
+[プロジェクトホームページ](https://siyuan-chat.github.io/japan-buy-vs-rent/) · [使い始める](https://siyuan-chat.github.io/japan-buy-vs-rent/#start)
+
 **日本の「買う・借りる」を、物件情報と将来の純資産から比較するローカルツールです。**
 
 対応する物件 URL を貼ると、物件情報の取得、同棟・近隣の賃料調査、費用の補完、購入・賃貸の比較まで実行します。月々の支払いだけでなく、頭金や諸費用、売却時のローン残高、手元資金の運用も含めて、保有期間ごとの違いを確認できます。
