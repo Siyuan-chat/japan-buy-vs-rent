@@ -4,6 +4,15 @@ on:
     branches: [master]
     paths:
       - 'site/**'
+      - 'web/**'
+      - 'src/**'
+      - 'dist/core/**'
+      - 'schemas/**'
+      - 'references/**'
+      - 'scripts/build-pages.mjs'
+      - 'tests/pages.test.mjs'
+      - 'package*.json'
+      - 'LICENSE.md'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
@@ -21,10 +30,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build and verify browser calculator
+        run: node --test tests/pages.test.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: artifacts/pages
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

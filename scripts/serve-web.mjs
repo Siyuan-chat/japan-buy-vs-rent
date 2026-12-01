@@ -21,7 +21,7 @@ const server=createServer(async(req,res)=>{
   }
   if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end();return;}
   if(path==='/')path='/web/index.html';
-  const allowed=['/web/index.html','/web/style.css','/web/app.js','/web/form-model.js'].includes(path)||/^\/dist\/core\/[a-z-]+\.js$/.test(path);
+  const allowed=['/web/index.html','/web/style.css','/web/app.js','/web/form-model.js','/web/transport.js'].includes(path)||/^\/dist\/core\/[a-z-]+\.js$/.test(path);
   if(!allowed){res.writeHead(404);res.end();return;}
   try{const data=await readFile(resolve(root,'.'+path));const ext=path.slice(path.lastIndexOf('.'));res.writeHead(200,{...headers,'Content-Type':mime[ext]??'application/octet-stream'});res.end(req.method==='HEAD'?undefined:data);}catch{res.writeHead(404);res.end();}
 });

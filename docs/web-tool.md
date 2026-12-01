@@ -1,3 +1,9 @@
+# オンライン比較ツール
+
+[GitHub Pages で開く](https://siyuan-chat.github.io/japan-buy-vs-rent/calculator/)。価格と面積の手入力、保存 JSON の読込、費用補完、月次比較、感度分析、JSON 保存をブラウザー内で実行します。入力は外部へ送信・自動保存しません。物件 URL の自動調査はローカル版・MCP を利用してください。
+
+`npm run build:pages` は既存の計算・補完コードと Web 画面から `artifacts/pages/` を生成します。ブラウザー向けには JSON 資料を同梱し、SHA-256 の実装のみ置き換えます。`tests/pages.test.mjs` で固定入力のハッシュ、全月の数値、補完、感度分析、保存 JSON の再計算と入力エラーを Node 版と照合します。Pages ワークフローはこの照合が通った成果物を公開します。
+
 # ローカル Web ツール：物件URLから自動分析
 
 プロジェクトのディレクトリで起動します。

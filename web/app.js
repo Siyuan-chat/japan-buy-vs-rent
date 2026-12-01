@@ -1,3 +1,4 @@
+import {browserMode,compare} from './transport.js';
 import {groups,fields,parseForm,syntheticExample,valueAt,readImport} from './form-model.js';
 const $=id=>document.getElementById(id),yen=n=>'¥'+Math.round(n).toLocaleString('ja-JP'),duration=m=>m===0?'開始時':+(m/12).toFixed(2)+' 年（'+m+' か月）';
 const labels=Object.fromEntries(fields.map(([,label,,path])=>[path,label]));
@@ -30,20 +31,18 @@ $('calculator').addEventListener('input',()=>{syncUrlMode();invalidate();clearEr
 $('calculator').addEventListener('submit',async event=>{
  event.preventDefault();clearErrors();invalidate();let parsed;
  const url=$('listing-url').value.trim(),values=Object.fromEntries(new FormData(event.currentTarget));
- if(!url&&!$('manual-tools').open&&!origin.startsWith('synthetic')&&origin!=='imported'){report({message:'物件URLを入力してください。'});$('listing-url').focus();return;}
+ if(!browserMode&&!url&&!$('manual-tools').open&&!origin.startsWith('synthetic')&&origin!=='imported'){report({message:'物件URLを入力してください。'});$('listing-url').focus();return;}
  const personalKeys=['downPaymentYen','annualMortgageRate','mortgageTermYears','holdingPeriodYears','initialLiquidAssetsYen','annualAlternativeReturn'];
  try{parsed=url?parseForm(Object.fromEntries(personalKeys.map(k=>[k,values[k]])),undefined,[],false):parseForm(values,base,rentComparables);}catch{report({message:'読み込んだ JSON の構造を確認してください。'});return;}
  if(!parsed.ok){report(parsed.error);return;}
  const current=revision;pending=new AbortController();$('compare').disabled=true;$('form-status').textContent=url?'物件ページを読み取り、同棟・近隣の賃貸募集を確認しています…':'不足条件の補完と比較を実行しています…';
  try{
-  const response=await fetch(url?'/api/analyze-url':'/api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(url?{url,overrides:parsed.request.propertyCase}:parsed.request),signal:pending.signal});
-  const data=await response.json();if(current!==revision)return;
-  if(!response.ok||!data.ok){report(serverIssue(data.error));return;}
+  const data=await compare(parsed.request,url,pending.signal);if(current!==revision)return;
   exported={...data,inputKind:url?'listing-url':origin,request:data.request??parsed.request};render(data);$('form-status').className='success';$('form-status').textContent='自動補完・減価計算・感度分析が完了しました。';
- }catch(error){if(current!==revision||error.name==='AbortError')return;report({message:'ローカルサーバーに接続できません。起動状態を確認して再実行してください。'});}
+ }catch(error){if(current!==revision||error.name==='AbortError')return;report(error.code||error.detail?serverIssue(error):{message:browserMode?'計算できませんでした。入力値と JSON の内容を確認してください。':'ローカルサーバーに接続できません。起動状態を確認して再実行してください。'});}
  finally{if(current===revision){pending=null;$('compare').disabled=false;}}
 });
-function reset(){invalidate();clearErrors();$('calculator').reset();document.querySelector('details.group').open=false;base={property:{},sources:[],evidence:[]};rentComparables=[];origin='manual';$('case-file').value='';$('listing-url').value='';syncUrlMode();$('manual-tools').open=false;$('case-kind').textContent='物件URLを貼り付けて比較してください。分かる個人条件だけ追加できます。';$('import-status').textContent='保存済みの物件・比較JSONを再利用できます。';}
+function reset(){invalidate();clearErrors();$('calculator').reset();document.querySelector('details.group').open=false;base={property:{},sources:[],evidence:[]};rentComparables=[];origin='manual';$('case-file').value='';$('listing-url').value='';syncUrlMode();$('manual-tools').open=browserMode;$('case-kind').textContent=browserMode?'購入価格と専有面積を入力してください。分かる費用や条件も追加できます。':'物件URLを貼り付けて比較してください。分かる個人条件だけ追加できます。';$('import-status').textContent='保存済みの物件・比較JSONを再利用できます。';}
 function loadExample(){reset();$('manual-tools').open=true;origin='synthetic';for(const [key,value]of Object.entries(syntheticExample))$(key).value=String(value);$('case-kind').textContent='架空のサンプル · 実物件や市場の標準値ではありません。';$('calculator').requestSubmit();}
 $('example').onclick=loadExample;$('example-empty').onclick=loadExample;$('clear').onclick=()=>{reset();$('purchasePriceYen').focus();};
 $('case-file').addEventListener('change',async event=>{
@@ -137,3 +136,5 @@ function drawChart(series,holding){
 
 $('preview-json').onclick=()=>{if(!exported)return;$('json-output').value=JSON.stringify(exported,null,2);$('json-panel').hidden=false;};
 $('download').onclick=()=>{if(!exported)return;$('preview-json').click();const blob=new Blob([JSON.stringify(exported,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='buy-vs-rent-comparison.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);};
+
+if(browserMode){$('listing-url').disabled=true;$('manual-tools').open=true;$('manual-tools').after($('fields'));}
