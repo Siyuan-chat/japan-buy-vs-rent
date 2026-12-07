@@ -1,0 +1,84 @@
+name: Live Pages acceptance
+on:
+  push:
+    branches: [acceptance/live-pages-20261207]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install playwright==1.56.0 && python -m playwright install chromium --with-deps
+      - name: Exercise the public calculator
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright, expect
+
+          out = Path("live-evidence")
+          out.mkdir()
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page(viewport={"width": 1280, "height": 900})
+              page.goto("https://siyuan-chat.github.io/japan-buy-vs-rent/calculator/", wait_until="networkidle")
+              requests = []
+              page.on("request", lambda req: requests.append((req.method, req.url)))
+              page.get_by_role("button", name="架空のサンプルで試す").click()
+              result = page.get_by_role("heading", name="この条件では賃貸が有利")
+              expect(result).to_be_visible()
+              result.scroll_into_view_if_needed()
+              page.screenshot(path=out / "desktop.png")
+              page.set_viewport_size({"width": 390, "height": 844})
+              result.scroll_into_view_if_needed()
+              page.screenshot(path=out / "mobile.png")
+              assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+              with page.expect_download() as download:
+                  page.locator("#download").click()
+              saved = out / "comparison.json"
+              download.value.save_as(saved)
+              assert saved.read_text() == page.locator("#json-output").input_value()
+              original = json.loads(saved.read_text())
+              page.get_by_role("button", name="クリア", exact=True).click()
+              file = page.locator("#case-file")
+              file.set_input_files({"name":"bad.json","mimeType":"application/json","buffer":b"{"})
+              expect(page.locator("#form-status")).to_contain_text("JSON ファイルを読み取れません")
+              file.set_input_files(str(saved.resolve()))
+              expect(page.locator("#import-status")).to_contain_text("comparison.json")
+              page.locator("#compare").click()
+              expect(result).to_be_visible()
+              page.locator("#preview-json").click()
+              replay = json.loads(page.locator("#json-output").input_value())
+              for key in ("result", "sensitivity"):
+                  assert original[key] == replay[key], key
+              assert not [r for r in requests if r[1].startswith(("http:", "https:"))], requests
+              price = page.get_by_role("spinbutton", name="購入価格 * 万円", exact=True)
+              expect(price).to_have_value("6400")
+              page.reload()
+              expect(price).to_have_value("")
+              expect(result).to_be_hidden()
+              browser.close()
+      - name: Compare with the release Node engine
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {comparePlanning} from './src/node/web-comparison.mjs';
+          const saved = JSON.parse(readFileSync('live-evidence/comparison.json', 'utf8'));
+          const reference = comparePlanning(saved.request);
+          assert.deepEqual(saved.result, reference.result);
+          assert.deepEqual(saved.sensitivity, reference.sensitivity);
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-pages-evidence
+          path: live-evidence/
