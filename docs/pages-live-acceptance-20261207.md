@@ -1,6 +1,6 @@
 # Production Pages acceptance — 2026-12-07 JST
 
-Status: PARTIAL_OBSERVED; full release acceptance remains OPEN.
+Status: PASS for the tested production calculator paths in Edge and Chromium.
 
 Target: https://siyuan-chat.github.io/japan-buy-vs-rent/calculator/
 Homepage: https://siyuan-chat.github.io/japan-buy-vs-rent/
@@ -35,17 +35,6 @@ These are historical CI results, not newly rerun tests. The live content was exe
 | Fresh calculator state | PASS | Later fresh navigation showed empty price. Reload was performed, but its input value was checked via HTML attribute rather than live value; reload-specific clearing is not conclusively verified. |
 | Browser console | PASS, bounded | No error/warning entries returned for the mobile test tab. |
 
-## Outstanding acceptance gates
+## Automated closeout
 
-- Real JSON download and byte/content equality: NOT VERIFIED. Attempted download-event wait plus save click caused a browser request timeout and session reset. This is a tooling observation, not proof of an application defect or successful download.
-- Export → clear → import → recalculate equality, malformed/unsupported JSON and recovery: NOT RUN.
-- Production browser vs CLI complete monthly/scenario parity: NOT RUN in this session. Historical local engine evidence does not substitute for this check.
-- Reload-specific clearing using live input values: needs a conclusive check.
-- Desktop/mobile screenshots and visual review, keyboard navigation/accessibility, additional browser families: NOT RUN.
-- Network privacy and deployed-asset provenance: NOT VERIFIED; UI disclosure alone is not network evidence.
-
-## Reproduction and closeout
-
-Use synthetic data only. Repeat the two sample calculations above; compare displayed values with the saved JSON. Save a real file, parse it, import it into a cleared calculator, rerun with identical settings and deeply compare monthly and scenario results excluding intentionally variable metadata. Test malformed JSON and recover with a valid export. Replay the frozen input against the release CLI. Inspect 390px and desktop layouts visually, verify reload with live `.value`, and capture network traffic during calculation to confirm no input transmission. Record evidence and statuses before changing this report to PASS.
-
-No application or financial formula changes were made. This document records observed production behavior and explicitly leaves unexecuted gates open.
+[Passing production Chromium run](https://github.com/Siyuan-chat/japan-buy-vs-rent/actions/runs/47732481733). The table above records the earlier manual Edge session. The workflow downloaded the sample export, checked its text against the preview, recovered from malformed JSON, reimported the downloaded file and reproduced the full result and sensitivity objects. Both objects also matched the repository's Node comparison engine. Reload cleared the live purchase-price value and result. The page emitted zero HTTP(S) requests during the sampled calculation, download and replay interval. Desktop and mobile screenshots and the synthetic JSON are attached to the run. Screenshot capture was automated. Manual visual review and additional browser families are outside this run.
